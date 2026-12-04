@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Freedom Fighters Upcoming Events</title>
 <meta name="description" content="Flyers, calendar, Zoom link and upcoming events for Team #SJKC1000">
 <meta property="og:type" content="website">
@@ -12,6 +12,14 @@
 <meta property="og:image" content="https://khatri-santosh.github.io/freedom-fighters/thumb.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1330">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FF Events">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style id="css">
@@ -20,10 +28,9 @@
    PICTURE: featured promo ticket with a 3-month qualification track
    COLOUR and TYPE: Freedom Fighters navy + gold, flyer's forest green for the promo; Sora + Inter
    LAYOUT: one phone-width column, sticky tab bar, sections by tab */
-:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#0b1126);--card:light-dark(#fff,#131c3a);--ink:light-dark(#121a33,#eef0f7);--mut:light-dark(#5b6478,#a3abc2);--line:light-dark(#e3e1da,#253055);--navy:#0e1a3a;--gold:#d4a93c;--gold2:light-dark(#9a7420,#e6c26a);--green:#1f4d3a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a1330;--card:#131f45;--ink:#eef1f8;--mut:#a6aec6;--line:#25325e;--navy:#0e1a3a;--gold:#d4a93c;--gold2:#ecc96f;--green:#1f4d3a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(700px 420px at 100% -80px,#24408f55,transparent 70%),var(--bg) fixed;-webkit-tap-highlight-color:transparent;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
@@ -32,15 +39,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* header */
-header{background:var(--navy);color:#fff;padding:22px 0 0}
+header{color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 4px}
 .brand{display:flex;gap:14px;align-items:center}
 .logo{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24356b,#0a1430);border:2px solid var(--gold);display:grid;place-items:center;flex:none}
 .brand h1{font-size:24px}.brand p{margin:2px 0 0;color:#c9cfe2;font-size:14px}
-nav{display:flex;gap:4px;overflow-x:auto;margin-top:18px;scrollbar-width:none}
-nav a{flex:none;color:#c9cfe2;text-decoration:none;padding:12px 14px;font-weight:600;border-bottom:3px solid transparent}
-nav a[aria-current=true]{color:#fff;border-color:var(--gold)}
-.bar{position:sticky;top:0;z-index:5;background:var(--navy)}
-main.wrap{padding-top:22px;padding-bottom:40px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,1fr);background:#0b1533ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff1a;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:52px;color:#8f99b8;text-decoration:none;font-size:12px;font-weight:600;border-radius:12px}
+.tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current=true]{color:var(--gold)}.tabbar a[aria-current=true] svg{filter:drop-shadow(0 0 8px #d4a93c88)}
+main.wrap{padding-top:10px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+section{animation:fi .25s ease-out}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.hello{color:var(--mut);font-size:15px;margin:2px 0 14px}
+.next{display:block;border-radius:22px;padding:18px 20px;background:linear-gradient(135deg,#e6bd55,#b8871f);color:#1a1405;box-shadow:0 14px 34px -16px #d4a93c99;margin-bottom:16px}
+.next .k{font-size:12px;font-weight:800;letter-spacing:.12em}.next h3{font-size:24px;margin:6px 0 4px;color:#120d02}.next p{margin:0;font-weight:600;font-size:15px}
+.next .in{float:right;background:#1a1405;color:#f3d98a;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+.inst{display:flex;gap:12px;align-items:center;background:#16234d;border:1px solid #d4a93c66;border-radius:18px;padding:12px 14px;margin-bottom:16px}
+.inst .ic{width:44px;height:44px;border-radius:12px;flex:none;background:#0e1a3a;border:1.5px solid var(--gold);display:grid;place-items:center}
+.inst b{display:block}.inst span{font-size:13px;color:var(--mut)}.inst button{margin-left:auto;flex:none}
+.steps{display:grid;gap:10px;margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:center;counter-increment:s}.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;display:grid;place-items:center;flex:none}
 section>h2{font-size:22px;margin:4px 0 14px}
 .note{font-size:13px;color:var(--mut)}
 /* promo */
@@ -72,9 +89,12 @@ section>h2{font-size:22px;margin:4px 0 14px}
   <div><h1>Freedom Fighters</h1><p>Team #SJKC1000 · #JYT10000 noticeboard</p></div>
  </div>
 </header>
-<div class="bar"><nav class="wrap" id="nav">
- <a href="#upcoming">Upcoming</a><a href="#calendar">Calendar</a><a href="#flyers">Flyers</a><a href="#topics">Topics</a>
-</nav></div>
+<nav class="tabbar" id="nav" aria-label="Sections">
+ <a href="#upcoming"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a href="#calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a>
+ <a href="#flyers"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 10"/></svg>Flyers</a>
+ <a href="#topics"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Topics</a>
+</nav>
 
 <style>
 /* weekly */
@@ -122,7 +142,7 @@ section>h2{font-size:22px;margin:4px 0 14px}
 /* admin + footer */
 .adm{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .gold{background:var(--gold);border-color:var(--gold);color:#1d1606}
-footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:20px 0 calc(100px + env(safe-area-inset-bottom));font-size:14px;color:var(--mut)}
 footer .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none}
 dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
@@ -136,6 +156,9 @@ input,textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border
 
 <main class="wrap">
  <section id="s-upcoming">
+  <p class="hello" id="hello"></p>
+  <div id="inst"></div>
+  <div id="next"></div>
   <div id="promo"></div>
   <h2 style="margin-top:28px">Every week</h2>
   <div class="wk" id="wk"></div>
@@ -252,7 +275,30 @@ function openPop(key){
 }
 $('pop').addEventListener('click',e=>{if(e.target===$('pop')||e.target.id==='popx'||e.target.id==='popc2')$('pop').close()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.open){e.preventDefault();openPop(e.target.dataset.open)}});
-function render(){promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
+function nextUp(){
+ const c=[];(S.weekly||[]).forEach(w=>{const n=nextOcc(w);if(n)c.push({d:n,k:'w:'+w.id,t:w.title,s:[w.time,w.place].filter(Boolean).join(' · ')})});
+ S.events.filter(e=>!e.span&&e.date>=T).forEach(e=>c.push({d:pd(e.date),k:'e:'+e.id,t:e.title,s:[e.time,e.place].filter(Boolean).join(' · ')}));
+ c.sort((a,b)=>a.d-b.d||(a.k[0]==='e'?-1:1));const x=c[0];if(!x){$('next').innerHTML='';return}
+ const dd=Math.round((x.d-today)/864e5),lab=dd===0?'Today':dd===1?'Tomorrow':'In '+dd+' days';
+ $('next').innerHTML=`<div class="next" data-open="${esc(x.k)}" tabindex="0" role="button"><span class="in">${lab}</span><div class="k">NEXT UP · ${esc(DAYS[x.d.getDay()].toUpperCase())} ${x.d.getDate()} ${MON[x.d.getMonth()].toUpperCase()}</div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p></div>`;
+ const hr=new Date().getHours();$('hello').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+', team 👋 Here’s what’s on.';
+}
+let dp=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+function inst(){
+ let hide=false;try{hide=localStorage.getItem('ffInstHide')==='1'}catch{}
+ if(standalone()||hide||!(dp||ios)||!PWA){$('inst').innerHTML='';return}
+ $('inst').innerHTML=`<div class="inst"><div class="ic"><svg width="24" height="20" viewBox="0 0 26 22"><path d="M5 1h16l5 6-13 15L0 7z" fill="#d4a93c"/></svg></div><div><b>Get the app</b><span>Add to your home screen — opens like an app</span></div><button class="gold" id="instb">Install</button><button class="x" id="instx" aria-label="Dismiss" style="color:var(--mut)">✕</button></div>`;
+}
+document.addEventListener('click',async e=>{
+ if(e.target.id==='instx'){try{localStorage.setItem('ffInstHide','1')}catch{};inst();return}
+ if(e.target.id!=='instb')return;
+ if(dp){dp.prompt();try{await dp.userChoice}catch{};dp=null;inst();return}
+ $('popc').innerHTML=`<button class="xx" id="popx" aria-label="Close">✕</button><div class="in" style="padding-top:24px"><h2>Install on iPhone</h2><p>Open this page in <b>Safari</b>, then:</p><ol class="steps"><li>Tap the Share button <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg> at the bottom</li><li>Scroll down and tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b> — the Freedom Fighters icon appears on your home screen</li></ol><p class="note">Opened from WhatsApp? Tap ••• or the compass icon to open in Safari first.</p><div class="acts"><button id="popc2">Got it</button></div></div>`;
+ $('pop').showModal();
+});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;inst()});
+function render(){nextUp();inst();promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
 function route(){const v=(location.hash||'#upcoming').slice(1);const ok=['upcoming','calendar','flyers','topics'].includes(v)?v:'upcoming';
  for(const s of['upcoming','calendar','flyers','topics'])$('s-'+s).classList.toggle('hide',s!==ok);
  for(const a of $('nav').children)a.setAttribute('aria-current',a.getAttribute('href')==='#'+ok)}
@@ -301,6 +347,8 @@ $('wa').onclick=e=>{e.preventDefault()};
 $('wa').href='https://wa.me/?text='+encodeURIComponent('Freedom Fighters team board — flyers, calendar & upcoming events: '+(S.url||location.href.split('#')[0]));
 $('wa').onclick=null;
 const BODY=(()=>{const parts=[];for(const el of document.body.children){if(el.id==='state'||el.id==='app')break;parts.push(el.outerHTML)}return parts.join('')})();
+const PWA=/github\.io$/.test(location.hostname);
+if(PWA&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 addEventListener('hashchange',route);route();render();
 if(window.claude&&claude.use)claude.use('artifact').then(a=>{artifact=a}).catch(()=>{});
 }
