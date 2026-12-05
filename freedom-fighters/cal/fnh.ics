@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Friday Night Hangout (FNH)
+BEGIN:VEVENT
+UID:w-fnh@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Friday Night Hangout (FNH)
+DTSTART:20261211T200000
+DTEND:20261211T220000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+LOCATION:Homebush
+DESCRIPTION:Dress: Business casual\nGrow soft and technical skills\nLearn
+  the ins and outs of business\nHave fun!\nMore: https://khatri-santosh.gi
+ thub.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Friday Night Hangout (FNH) starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

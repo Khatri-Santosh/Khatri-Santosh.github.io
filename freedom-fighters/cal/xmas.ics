@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SJKC Christmas & NY Party
+BEGIN:VEVENT
+UID:e-xmas@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:SJKC Christmas & NY Party
+DTSTART:20261212T170000
+DTEND:20261212T190000
+LOCATION:Grand Palace Function Centre\, Auburn
+DESCRIPTION:Food\, drinks\, dance and games. Theme / dress code: Hawaiian
+ . RSVP ASAP.\nMore: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SJKC Christmas & NY Party starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

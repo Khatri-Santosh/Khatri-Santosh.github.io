@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Summer Entrepreneurship Convention
+BEGIN:VEVENT
+UID:e-conv@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Summer Entrepreneurship Convention
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270215
+LOCATION:NCC Canberra
+DESCRIPTION:Team 1 Global — connect\, learn\, grow\, celebrate.\nMore: 
+ https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Summer Entrepreneurship Convention is tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

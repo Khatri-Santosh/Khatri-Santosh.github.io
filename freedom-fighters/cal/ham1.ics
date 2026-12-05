@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:HAM / SAM
+BEGIN:VEVENT
+UID:e-ham1@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:HAM / SAM
+DTSTART:20261229T200000
+DTEND:20261229T220000
+DESCRIPTION:Last Tuesday of the month\, so no EW this night.\nMore: https
+ ://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HAM / SAM starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

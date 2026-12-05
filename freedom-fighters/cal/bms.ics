@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BMS — Business Mindset Session
+BEGIN:VEVENT
+UID:e-bms@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:BMS — Business Mindset Session
+DTSTART:20270109T183000
+DTEND:20270109T220000
+LOCATION:Sydney\, venue TBA
+DESCRIPTION:Sydney session with Santosh & Jyoti (also running in Canberra
+ \, Perth\, Adelaide\, Melbourne and Darwin). Cost $35. Business attire on
+ ly. Scan the QR code on the flyer for tickets.\nMore: https://khatri-sant
+ osh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:BMS — Business Mindset Session starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

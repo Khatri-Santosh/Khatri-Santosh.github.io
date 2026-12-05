@@ -113,13 +113,19 @@ section>h2{font-size:22px;margin:4px 0 14px}
 [data-open]{cursor:pointer}
 .ev[data-open]:hover h3,.wc[data-open]:hover h3{text-decoration:underline;text-decoration-color:var(--gold)}
 .more{font-size:13px;font-weight:600;color:var(--gold2);margin-top:6px;display:inline-block}
-#pop{width:min(560px,96vw);max-height:92vh;overflow:auto}
-#pop img{width:100%;display:block;border-radius:18px 18px 0 0;background:#111}
-#pop .in{padding:18px 20px 20px;display:grid;gap:8px}
-#pop h2{font-size:24px}#pop .w{font-weight:600;color:var(--gold2)}#pop p{margin:0}
+#pop{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 40px);margin:auto;overflow:auto;overscroll-behavior:contain}
+#pop img{width:100%;max-height:44vh;object-fit:contain;display:block;border-radius:18px 18px 0 0;background:#08102a}
+#pop .in{padding:16px 18px 18px;display:grid;gap:7px;font-size:15px}
+#pop h2{font-size:21px}#pop .w{font-weight:600;color:var(--gold2)}#pop p{margin:0}
 #pop ul{margin:0;padding-left:18px}
 #pop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#pop .xx{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:2;background:#000a;color:#fff;border:0;border-radius:99px;width:44px;padding:0;font-size:20px}
+#pop .xx{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;background:#0a1330e6;color:#fff;border:2px solid var(--gold);border-radius:99px;width:44px;height:44px;padding:0;font-size:18px;box-shadow:0 4px 14px #0008}
+.rem{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--gold);color:#1a1405;font-weight:700;text-decoration:none}
+.soon{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:30;max-width:520px;margin:0 auto;background:linear-gradient(135deg,#e6bd55,#b8871f);color:#1a1405;border-radius:18px;padding:14px 16px;box-shadow:0 16px 40px -10px #000c;display:grid;gap:4px;animation:sd .35s ease-out}
+@keyframes sd{from{transform:translateY(-120%)}}
+.soon b{font-family:Sora,Inter;font-size:18px}.soon .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.soon .r>*{min-height:40px}
+.soon button{background:#1a1405;color:#f3d98a;border:0}.soon .zoom{margin:0;min-height:40px}
+.calall{display:flex;gap:10px;align-items:center;margin:-4px 0 14px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:no-preference){#pop[open]{animation:pu .22s ease-out}@keyframes pu{from{transform:translateY(24px) scale(.97);opacity:0}}}
 /* calendar */
 .calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
@@ -166,6 +172,7 @@ input,textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border
   <h2 style="margin-top:28px">Every week</h2>
   <div class="wk" id="wk"></div>
   <h2 style="margin-top:28px">Upcoming events</h2>
+  <div id="calall"></div>
   <div id="list"></div>
  </section>
  <section id="s-calendar" class="hide">
@@ -195,6 +202,7 @@ input,textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border
 <dialog id="pop" aria-label="Details"><div id="popc"></div></dialog>
 <dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
 <div class="toast hide" id="toast" role="status"></div>
+<div class="soon hide" id="soon" role="alert"></div>
 
 <script type="application/json" id="state">{"updated": "2026-12-05", "url": "https://khatri-santosh.github.io/freedom-fighters/", "promo": {"title": "Kianniny Bush Cottage", "when": "Trip in March/April 2027, depending on venue availability", "blurb": "Back to our favourite Kianniny Bush Cottage. Qualify across 3 consecutive months to secure your spot. Easiest qualification ever \u2014 let's have fun, gang!", "qStart": "2026-12-01", "qEnd": "2027-02-28", "criteria": ["Single: 100 PV + 2MG1 for 3 consecutive months", "Couple: 150 PV couple + 2MG1 for 3 consecutive months"], "flyer": "kian"}, "weekly": [{"id": "ew", "title": "Entrepreneurship Workshop (EW)", "short": "EW", "dow": 2, "time": "8 pm \u2013 10 pm", "place": "Merrylands", "dress": "Business formal", "about": ["Learn the business overview", "Special training on different topics", "Meet and socialise with leaders"], "zoom": "https://us02web.zoom.us/j/9538186666?pwd=HFq9zRJKAqHxt2a39R2qaJaYQEXpg7.1", "skipLast": true, "flyer": "ew"}, {"id": "fnh", "title": "Friday Night Hangout (FNH)", "short": "FNH", "dow": 5, "time": "8 pm \u2013 10 pm", "place": "Homebush", "dress": "Business casual", "about": ["Grow soft and technical skills", "Learn the ins and outs of business", "Have fun!"], "zoom": "", "skipLast": false, "flyer": "fnh"}, {"id": "nbh", "title": "Network Building Hangout (NBH)", "short": "NBH", "dow": 0, "time": "6:30 pm \u2013 8:30 pm", "place": "Upline Platinum's place", "dress": "", "about": ["Use your learnings to build your network", "Practise public speaking and communication"], "zoom": "", "skipLast": false, "flyer": "nbh"}], "events": [{"id": "q1", "title": "Kianniny qualification window", "date": "2026-12-01", "end": "2027-02-28", "time": "", "place": "", "note": "December, January & February \u2014 hit the criteria every month.", "tag": "Promotion", "span": true, "flyer": "kian"}, {"id": "xmas", "title": "SJKC Christmas & NY Party", "date": "2026-12-12", "time": "5:00 pm", "place": "Grand Palace Function Centre, Auburn", "note": "Food, drinks, dance and games. Theme / dress code: Hawaiian. RSVP ASAP.", "tag": "Social", "flyer": "xmas"}, {"id": "bali", "title": "Bronze Trip Bali", "date": "2026-12-20", "end": "2026-12-24", "time": "", "place": "Bali", "note": "For all Bronze qualifiers (qualifying period Jan\u2013Nov 2026). Special guests: Rashmi & Smita Jyotiprakash.", "tag": "Trip", "flyer": "bali"}, {"id": "bms", "title": "BMS \u2014 Business Mindset Session", "date": "2027-01-09", "time": "6:30 pm \u2013 10:00 pm", "place": "Sydney, venue TBA", "note": "Sydney session with Santosh & Jyoti (also running in Canberra, Perth, Adelaide, Melbourne and Darwin). Cost $35. Business attire only. Scan the QR code on the flyer for tickets.", "tag": "Training", "flyer": "bmssyd"}, {"id": "conv", "title": "Summer Entrepreneurship Convention", "date": "2027-02-12", "end": "2027-02-14", "time": "", "place": "NCC Canberra", "note": "Team 1 Global \u2014 connect, learn, grow, celebrate.", "tag": "Convention", "flyer": "conv"}, {"id": "ffxmas", "title": "Freedom Fighters Christmas Celebration", "date": "2026-12-26", "time": "6 pm onwards", "place": "", "note": "", "tag": "Social", "flyer": "save"}, {"id": "ham1", "title": "HAM / SAM", "date": "2026-12-29", "time": "8 pm \u2013 10 pm", "place": "", "note": "Last Tuesday of the month, so no EW this night.", "tag": "Training", "flyer": "save"}, {"id": "go615", "title": "Go 6/15 Leadership weekend", "date": "2027-04-16", "time": "", "place": "", "note": "Achieve more. Lead bigger. Qualify by 31 March: 3 partner honouring legs + 7 IBOships attending associations. First 190 seats only, with tickets.", "tag": "Promotion", "end": "2027-04-18", "flyer": "go615"}], "flyers": [{"id": "save", "title": "Upcoming events \u2014 save the dates", "img": "f/save.jpg", "date": "2026-12-05"}, {"id": "xmas", "title": "SJKC Christmas & NY Party \u2014 Sat 12 Dec", "img": "f/xmas.jpg", "date": "2026-12-05"}, {"id": "kian", "title": "Kianniny Bush Cottage promotion", "img": "f/kian.jpg", "date": "2026-12-05"}, {"id": "bmssyd", "title": "BMS Sydney \u2014 Santosh & Jyoti, 9 Jan", "img": "f/bmssyd.jpg", "date": "2026-12-05"}, {"id": "bms1", "title": "BMS \u2014 Canberra & Sydney", "img": "f/bms1.jpg", "date": "2026-12-05"}, {"id": "bms2", "title": "BMS \u2014 Perth & Adelaide", "img": "f/bms2.jpg", "date": "2026-12-05"}, {"id": "bms3", "title": "BMS \u2014 Melbourne & Darwin", "img": "f/bms3.jpg", "date": "2026-12-05"}, {"id": "conv", "title": "Summer Entrepreneurship Convention \u2014 12\u201314 Feb", "img": "f/conv.jpg", "date": "2026-12-05"}, {"id": "go615", "title": "Go 6/15 Leadership", "img": "f/go615.jpg", "date": "2026-12-05"}, {"id": "bali", "title": "Bronze Trip Bali \u2014 20\u201324 Dec", "img": "f/bali.jpg", "date": "2026-12-05"}, {"id": "ew", "title": "Entrepreneurship Workshop (EW) \u2014 Tuesdays", "img": "f/ew.jpg", "date": "2026-12-05"}, {"id": "fnh", "title": "Friday Night Hangout (FNH) \u2014 Fridays", "img": "f/fnh.jpg", "date": "2026-12-05"}, {"id": "nbh", "title": "Network Building Hangout (NBH) \u2014 Sundays", "img": "f/nbh.jpg", "date": "2026-12-05"}], "topics": [{"id": "t1", "title": "How to qualify for Kianniny Bush Cottage", "body": "Qualification months: December, January and February.\nSingle: 100 PV + 2MG1 for 3 consecutive months.\nCouple: 150 PV couple + 2MG1 for 3 consecutive months.\nTrip in March/April depending on venue availability. Let's work hard to be part of this promotion!", "date": "2026-12-04"}, {"id": "t2", "title": "Go 6/15 Leadership \u2014 Achieve more. Lead bigger.", "body": "Qualification criteria:\n1. 3 partner honouring legs\n2. 7 IBOships attending associations\n3. Qualified till 31 March\nThis weekend is exclusively for the first 190 seats, with tickets only.", "date": "2026-12-05"}, {"id": "t3", "title": "EW Zoom link (never changes)", "body": "Join Tuesday EW from anywhere using the same Zoom link every week. Tap \"Join on Zoom\" on the EW card under Every week. No EW on the last Tuesday of the month.", "date": "2026-12-05"}]}</script>
 <script id="app">
@@ -262,15 +270,17 @@ function tps(){
  const t=[...S.topics].sort((a,b)=>b.date.localeCompare(a.date));
  $('tps').innerHTML=t.length?t.map(x=>`<article class="tp"><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p><div class="note">${esc(fmt(x.date))}</div>${delBtn('topics',x.id)}</article>`).join(''):'<div class="empty">No topics yet.</div>';
 }
+const tms=s=>[...String(s||'').matchAll(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/gi)].map(m=>{let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+(+m[2]||0)});
+const remBtn=(id,timed)=>PWA?`<a class="rem" href="cal/${esc(id)}.ics">⏰ ${timed?'Remind me 45 min before':'Add to my calendar'}</a>`:'';
 const imgOf=id=>{const f=S.flyers.find(x=>x.id===id);return f&&/^(data:image\/|f\/[\w-]+\.jpg$)/.test(String(f.img))?f.img:''};
 const zoomBtn=z=>/^https:\/\//.test(z||'')?`<a class="zoom" href="${esc(z)}" target="_blank" rel="noopener">Join on Zoom</a>`:'';
 function openPop(key){
  const[t,id]=key.split(':');let img='',h='';
  if(t==='e'){const e=S.events.find(x=>x.id===id);if(!e)return;img=imgOf(e.flyer);
   const when=fmt(e.date)+(e.end?' – '+fmt(e.end):'');const d=pd(e.date);
-  h=`<h2>${esc(e.title)}</h2><div class="w">${esc(DAYS[d.getDay()])}, ${esc(when)}${e.time?' · '+esc(e.time):''}</div>${e.place?`<p>📍 ${esc(e.place)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}${e.tag?`<div><span class="tag">${esc(e.tag)}</span></div>`:''}`}
+  h=`<h2>${esc(e.title)}</h2><div class="w">${esc(DAYS[d.getDay()])}, ${esc(when)}${e.time?' · '+esc(e.time):''}</div>${e.place?`<p>📍 ${esc(e.place)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}${e.tag?`<div><span class="tag">${esc(e.tag)}</span></div>`:''}<div class="acts">${e.span?'':remBtn(e.id,tms(e.time).length>0)}</div>`}
  if(t==='w'){const w=(S.weekly||[]).find(x=>x.id===id);if(!w)return;img=imgOf(w.flyer);const n=nextOcc(w);
-  h=`<h2>${esc(w.title)}</h2><div class="w">Every ${esc(DAYS[+w.dow])} · ${esc(w.time)}</div>${n?`<p>Next: ${esc(DAYS[n.getDay()])} ${esc(fmt(iso(n)))}</p>`:''}${w.place?`<p>📍 ${esc(w.place)}</p>`:''}${w.dress?`<p>Dress code: ${esc(w.dress)}</p>`:''}${w.skipLast?`<p>No session on the last ${esc(DAYS[+w.dow])} of the month.</p>`:''}${(w.about||[]).length?`<ul>${w.about.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}<div class="acts">${zoomBtn(w.zoom)}</div>`}
+  h=`<h2>${esc(w.title)}</h2><div class="w">Every ${esc(DAYS[+w.dow])} · ${esc(w.time)}</div>${n?`<p>Next: ${esc(DAYS[n.getDay()])} ${esc(fmt(iso(n)))}</p>`:''}${w.place?`<p>📍 ${esc(w.place)}</p>`:''}${w.dress?`<p>Dress code: ${esc(w.dress)}</p>`:''}${w.skipLast?`<p>No session on the last ${esc(DAYS[+w.dow])} of the month.</p>`:''}${(w.about||[]).length?`<ul>${w.about.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}<div class="acts">${remBtn(w.id,true)}${zoomBtn(w.zoom)}</div>`}
  if(t==='f'){const f=S.flyers.find(x=>x.id===id);if(!f)return;img=imgOf(id);h=`<h2>${esc(f.title)}</h2><p class="note">Posted ${esc(fmt(f.date))}</p>`}
  if(t==='p'){const p=S.promo;img=imgOf(p.flyer);h=`<h2>${esc(p.title)}</h2><div class="w">${esc(p.when)}</div><p>${esc(p.blurb)}</p><ul>${(p.criteria||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="note">Qualify ${esc(fmt(p.qStart))} – ${esc(fmt(p.qEnd))}</p>`}
  $('popc').innerHTML=`<button class="xx" id="popx" aria-label="Close">✕</button>${img?`<img src="${esc(img)}" alt="">`:''}<div class="in">${h}<div class="acts"><button id="popc2">Close</button></div></div>`;
@@ -301,7 +311,22 @@ document.addEventListener('click',async e=>{
  $('pop').showModal();
 });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;inst()});
-function render(){nextUp();inst();promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
+function soon(){
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes(),c=[];
+ (S.weekly||[]).forEach(w=>{if(occurs(w,today)){const t=tms(w.time)[0];if(t!=null)c.push({k:'w:'+w.id+':'+T,t:w.title,st:t,time:w.time,place:w.place,zoom:w.zoom,o:'w:'+w.id})}});
+ S.events.forEach(e=>{if(e.date===T&&!e.span){const t=tms(e.time)[0];if(t!=null)c.push({k:'e:'+e.id,t:e.title,st:t,time:e.time,place:e.place,zoom:'',o:'e:'+e.id})}});
+ let seen={};try{seen=JSON.parse(localStorage.getItem('ffSoon')||'{}')}catch{}
+ const x=c.filter(i=>i.st-nm<=45&&i.st-nm>=-10&&!seen[i.k]).sort((a,b)=>a.st-b.st)[0];
+ if(!x){$('soon').classList.add('hide');return}
+ const m=x.st-nm;
+ $('soon').innerHTML=`<span style="font-size:13px;font-weight:800;letter-spacing:.1em">⏰ ${m>0?'STARTING IN '+m+' MIN':'STARTING NOW'}</span><b>${esc(x.t)}</b><span>${esc([x.time,x.place].filter(Boolean).join(' · '))}</span><div class="r">${zoomBtn(x.zoom)}<button data-sopen="${esc(x.o)}">Details</button><button data-sx="${esc(x.k)}">Dismiss</button></div>`;
+ $('soon').classList.remove('hide');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sx],[data-sopen]');if(!b)return;
+ if(b.dataset.sopen){openPop(b.dataset.sopen);return}
+ let seen={};try{seen=JSON.parse(localStorage.getItem('ffSoon')||'{}')}catch{};seen[b.dataset.sx]=1;try{localStorage.setItem('ffSoon',JSON.stringify(seen))}catch{};$('soon').classList.add('hide')});
+setInterval(soon,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon()});
+function render(){nextUp();inst();soon();$('calall').innerHTML=PWA?'<a class="rem" href="cal/all.ics" style="min-height:40px;font-size:14px">⏰ Add all events + reminders to my calendar</a>':'';promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
 function route(){const v=(location.hash||'#upcoming').slice(1);const ok=['upcoming','calendar','flyers','topics'].includes(v)?v:'upcoming';
  for(const s of['upcoming','calendar','flyers','topics'])$('s-'+s).classList.toggle('hide',s!==ok);
  for(const a of $('nav').children)a.setAttribute('aria-current',a.getAttribute('href')==='#'+ok)}

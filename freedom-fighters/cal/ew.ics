@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Entrepreneurship Workshop (EW)
+BEGIN:VEVENT
+UID:w-ew@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Entrepreneurship Workshop (EW)
+DTSTART:20261208T200000
+DTEND:20261208T220000
+RRULE:FREQ=MONTHLY;BYDAY=TU;BYSETPOS=1,2,3,-2
+LOCATION:Merrylands
+DESCRIPTION:Dress: Business formal\nLearn the business overview\nSpecial 
+ training on different topics\nMeet and socialise with leaders\nZoom: http
+ s://us02web.zoom.us/j/9538186666?pwd=HFq9zRJKAqHxt2a39R2qaJaYQEXpg7.1\nMo
+ re: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://us02web.zoom.us/j/9538186666?pwd=HFq9zRJKAqHxt2a39R2qaJaYQEXp
+ g7.1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Entrepreneurship Workshop (EW) starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

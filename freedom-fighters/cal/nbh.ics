@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Network Building Hangout (NBH)
+BEGIN:VEVENT
+UID:w-nbh@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Network Building Hangout (NBH)
+DTSTART:20261206T183000
+DTEND:20261206T203000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+LOCATION:Upline Platinum's place
+DESCRIPTION:Use your learnings to build your network\nPractise public spe
+ aking and communication\nMore: https://khatri-santosh.github.io/freedom-f
+ ighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Network Building Hangout (NBH) starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

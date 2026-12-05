@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bronze Trip Bali
+BEGIN:VEVENT
+UID:e-bali@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Bronze Trip Bali
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261225
+LOCATION:Bali
+DESCRIPTION:For all Bronze qualifiers (qualifying period Jan–Nov 2026).
+  Special guests: Rashmi & Smita Jyotiprakash.\nMore: https://khatri-santo
+ sh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bronze Trip Bali is tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Go 6/15 Leadership weekend
+BEGIN:VEVENT
+UID:e-go615@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Go 6/15 Leadership weekend
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+DESCRIPTION:Achieve more. Lead bigger. Qualify by 31 March: 3 partner hon
+ ouring legs + 7 IBOships attending associations. First 190 seats only\, w
+ ith tickets.\nMore: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Go 6/15 Leadership weekend is tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

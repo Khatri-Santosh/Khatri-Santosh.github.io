@@ -1,0 +1,175 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Freedom Fighters events
+BEGIN:VEVENT
+UID:w-ew@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Entrepreneurship Workshop (EW)
+DTSTART:20261208T200000
+DTEND:20261208T220000
+RRULE:FREQ=MONTHLY;BYDAY=TU;BYSETPOS=1,2,3,-2
+LOCATION:Merrylands
+DESCRIPTION:Dress: Business formal\nLearn the business overview\nSpecial 
+ training on different topics\nMeet and socialise with leaders\nZoom: http
+ s://us02web.zoom.us/j/9538186666?pwd=HFq9zRJKAqHxt2a39R2qaJaYQEXpg7.1\nMo
+ re: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://us02web.zoom.us/j/9538186666?pwd=HFq9zRJKAqHxt2a39R2qaJaYQEXp
+ g7.1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Entrepreneurship Workshop (EW) starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-fnh@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Friday Night Hangout (FNH)
+DTSTART:20261211T200000
+DTEND:20261211T220000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+LOCATION:Homebush
+DESCRIPTION:Dress: Business casual\nGrow soft and technical skills\nLearn
+  the ins and outs of business\nHave fun!\nMore: https://khatri-santosh.gi
+ thub.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Friday Night Hangout (FNH) starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w-nbh@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Network Building Hangout (NBH)
+DTSTART:20261206T183000
+DTEND:20261206T203000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+LOCATION:Upline Platinum's place
+DESCRIPTION:Use your learnings to build your network\nPractise public spe
+ aking and communication\nMore: https://khatri-santosh.github.io/freedom-f
+ ighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Network Building Hangout (NBH) starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-xmas@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:SJKC Christmas & NY Party
+DTSTART:20261212T170000
+DTEND:20261212T190000
+LOCATION:Grand Palace Function Centre\, Auburn
+DESCRIPTION:Food\, drinks\, dance and games. Theme / dress code: Hawaiian
+ . RSVP ASAP.\nMore: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SJKC Christmas & NY Party starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-bali@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Bronze Trip Bali
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261225
+LOCATION:Bali
+DESCRIPTION:For all Bronze qualifiers (qualifying period Jan–Nov 2026).
+  Special guests: Rashmi & Smita Jyotiprakash.\nMore: https://khatri-santo
+ sh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bronze Trip Bali is tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-bms@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:BMS — Business Mindset Session
+DTSTART:20270109T183000
+DTEND:20270109T220000
+LOCATION:Sydney\, venue TBA
+DESCRIPTION:Sydney session with Santosh & Jyoti (also running in Canberra
+ \, Perth\, Adelaide\, Melbourne and Darwin). Cost $35. Business attire on
+ ly. Scan the QR code on the flyer for tickets.\nMore: https://khatri-sant
+ osh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:BMS — Business Mindset Session starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-conv@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Summer Entrepreneurship Convention
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270215
+LOCATION:NCC Canberra
+DESCRIPTION:Team 1 Global — connect\, learn\, grow\, celebrate.\nMore: 
+ https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Summer Entrepreneurship Convention is tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-ffxmas@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Freedom Fighters Christmas Celebration
+DTSTART:20261226T180000
+DTEND:20261226T200000
+DESCRIPTION:More: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Freedom Fighters Christmas Celebration starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-ham1@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:HAM / SAM
+DTSTART:20261229T200000
+DTEND:20261229T220000
+DESCRIPTION:Last Tuesday of the month\, so no EW this night.\nMore: https
+ ://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HAM / SAM starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e-go615@freedom-fighters
+DTSTAMP:20261205T014801Z
+SUMMARY:Go 6/15 Leadership weekend
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+DESCRIPTION:Achieve more. Lead bigger. Qualify by 31 March: 3 partner hon
+ ouring legs + 7 IBOships attending associations. First 190 seats only\, w
+ ith tickets.\nMore: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Go 6/15 Leadership weekend is tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
