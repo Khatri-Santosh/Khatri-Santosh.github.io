@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Amway Christmas Cheer at Castle Hill
+BEGIN:VEVENT
+UID:e-chcheer@freedom-fighters
+DTSTAMP:20261206T074601Z
+SUMMARY:Amway Christmas Cheer at Castle Hill
+DTSTART:20261219T100000
+DTEND:20261219T140000
+LOCATION:Castle Hill Experience Centre
+DESCRIPTION:Celebrate the festive season! Lucky door prize\, Deluxe Chris
+ tmas Hamper giveaway\, complimentary sample bag with any 100 PV spend (wh
+ ile stocks last)\, festive refreshments incl. XS mocktails and a hydratio
+ n station\, festive beauty tips and foundation matching\, and a Christmas
+  colouring-in station for the kids. Bring the family!\nMore: https://khat
+ ri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amway Christmas Cheer at Castle Hill starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
