@@ -125,6 +125,28 @@ section>h2{font-size:22px;margin:4px 0 14px}
 @keyframes sd{from{transform:translateY(-120%)}}
 .soon b{font-family:Sora,Inter;font-size:18px}.soon .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.soon .r>*{min-height:40px}
 .soon button{background:#1a1405;color:#f3d98a;border:0}.soon .zoom{margin:0;min-height:40px}
+/* fight popup */
+#kp{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px);overflow:auto;padding:0;border-radius:26px;background:#071a12;color:#fff;border:2px solid var(--gold);box-shadow:0 0 0 6px #d4a93c22,0 30px 80px #000}
+#kp::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.kh{position:relative;padding:26px 22px 20px;background:linear-gradient(180deg,#07120dcc,#071a12 85%),var(--kimg) center/cover;text-align:center}
+.kh .k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;color:#1a1405;background:var(--gold);border-radius:99px;padding:5px 12px}
+.kh h2{font-size:clamp(34px,10vw,46px);line-height:.95;margin:14px 0 8px;text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 4px 24px #000}
+.kh h2 em{font-style:normal;color:var(--gold)}
+.kh .line{font-size:17px;font-weight:600;color:#f3e6c0;max-width:34ch;margin:0 auto}
+.kb{padding:4px 20px 20px;display:grid;gap:14px}
+.kt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kt div{border-radius:14px;padding:10px 6px;text-align:center;background:#ffffff12;border:1px solid #ffffff1f}
+.kt b{display:block;font-family:Sora;font-size:16px}.kt span{font-size:12px;color:#cfe3d4}
+.kt .now{background:var(--gold);color:#1a1405;border-color:var(--gold)}.kt .now span{color:#3b2c08}.kt .done{opacity:.5}
+.kc{display:flex;justify-content:center;gap:22px;text-align:center}
+.kc b{display:block;font-family:Sora;font-size:40px;line-height:1;color:var(--gold)}.kc span{font-size:13px;color:#cfe3d4}
+.kq{background:#00000040;border-radius:14px;padding:12px 14px;font-size:15px;display:grid;gap:4px}
+.kgo{min-height:56px;border:0;border-radius:16px;font-size:19px;font-weight:800;background:linear-gradient(135deg,#f0c75a,#c8941f);color:#1a1405;box-shadow:0 10px 30px -8px #d4a93caa;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 14px 40px -6px #d4a93cdd}}
+.kl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.kl a,.kl button{font-size:14px}
+.kx{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border-radius:99px;background:#000a;color:#fff;border:2px solid var(--gold)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .calall{display:flex;gap:10px;align-items:center;margin:-4px 0 14px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:no-preference){#pop[open]{animation:pu .22s ease-out}@keyframes pu{from{transform:translateY(24px) scale(.97);opacity:0}}}
 /* calendar */
@@ -203,6 +225,7 @@ input,textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border
 <dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
 <div class="toast hide" id="toast" role="status"></div>
 <div class="soon hide" id="soon" role="alert"></div>
+<dialog id="kp" aria-label="Kianniny promotion"><div id="kpc"></div></dialog>
 
 <script type="application/json" id="state">{"updated": "2026-12-05", "url": "https://khatri-santosh.github.io/freedom-fighters/", "promo": {"title": "Kianniny Bush Cottage", "when": "Trip in March/April 2027, depending on venue availability", "blurb": "Back to our favourite Kianniny Bush Cottage. Qualify across 3 consecutive months to secure your spot. Easiest qualification ever \u2014 let's have fun, gang!", "qStart": "2026-12-01", "qEnd": "2027-02-28", "criteria": ["Single: 100 PV + 2MG1 for 3 consecutive months", "Couple: 150 PV couple + 2MG1 for 3 consecutive months"], "flyer": "kian"}, "weekly": [{"id": "ew", "title": "Entrepreneurship Workshop (EW)", "short": "EW", "dow": 2, "time": "8 pm \u2013 10 pm", "place": "Merrylands", "dress": "Business formal", "about": ["Learn the business overview", "Special training on different topics", "Meet and socialise with leaders"], "zoom": "https://us02web.zoom.us/j/9538186666?pwd=HFq9zRJKAqHxt2a39R2qaJaYQEXpg7.1", "skipLast": true, "flyer": "ew"}, {"id": "fnh", "title": "Friday Night Hangout (FNH)", "short": "FNH", "dow": 5, "time": "8 pm \u2013 10 pm", "place": "Homebush", "dress": "Business casual", "about": ["Grow soft and technical skills", "Learn the ins and outs of business", "Have fun!"], "zoom": "", "skipLast": false, "flyer": "fnh"}, {"id": "nbh", "title": "Network Building Hangout (NBH)", "short": "NBH", "dow": 0, "time": "6:30 pm \u2013 8:30 pm", "place": "Upline Platinum's place", "dress": "", "about": ["Use your learnings to build your network", "Practise public speaking and communication"], "zoom": "", "skipLast": false, "flyer": "nbh"}], "events": [{"id": "q1", "title": "Kianniny qualification window", "date": "2026-12-01", "end": "2027-02-28", "time": "", "place": "", "note": "December, January & February \u2014 hit the criteria every month.", "tag": "Promotion", "span": true, "flyer": "kian"}, {"id": "xmas", "title": "SJKC Christmas & NY Party", "date": "2026-12-12", "time": "5:00 pm", "place": "Grand Palace Function Centre, Auburn", "note": "Food, drinks, dance and games. Theme / dress code: Hawaiian. RSVP ASAP.", "tag": "Social", "flyer": "xmas"}, {"id": "bali", "title": "Bronze Trip Bali", "date": "2026-12-20", "end": "2026-12-24", "time": "", "place": "Bali", "note": "For all Bronze qualifiers (qualifying period Jan\u2013Nov 2026). Special guests: Rashmi & Smita Jyotiprakash.", "tag": "Trip", "flyer": "bali"}, {"id": "bms", "title": "BMS \u2014 Business Mindset Session", "date": "2027-01-09", "time": "6:30 pm \u2013 10:00 pm", "place": "Sydney, venue TBA", "note": "Sydney session with Santosh & Jyoti (also running in Canberra, Perth, Adelaide, Melbourne and Darwin). Cost $35. Business attire only. Scan the QR code on the flyer for tickets.", "tag": "Training", "flyer": "bmssyd"}, {"id": "conv", "title": "Summer Entrepreneurship Convention", "date": "2027-02-12", "end": "2027-02-14", "time": "", "place": "NCC Canberra", "note": "Team 1 Global \u2014 connect, learn, grow, celebrate.", "tag": "Convention", "flyer": "conv"}, {"id": "ffxmas", "title": "Freedom Fighters Christmas Celebration", "date": "2026-12-26", "time": "6 pm onwards", "place": "", "note": "", "tag": "Social", "flyer": "save"}, {"id": "ham1", "title": "HAM / SAM", "date": "2026-12-29", "time": "8 pm \u2013 10 pm", "place": "", "note": "Last Tuesday of the month, so no EW this night.", "tag": "Training", "flyer": "save"}, {"id": "go615", "title": "Go 6/15 Leadership weekend", "date": "2027-04-16", "time": "", "place": "", "note": "Achieve more. Lead bigger. Qualify by 31 March: 3 partner honouring legs + 7 IBOships attending associations. First 190 seats only, with tickets.", "tag": "Promotion", "end": "2027-04-18", "flyer": "go615"}], "flyers": [{"id": "save", "title": "Upcoming events \u2014 save the dates", "img": "f/save.jpg", "date": "2026-12-05"}, {"id": "xmas", "title": "SJKC Christmas & NY Party \u2014 Sat 12 Dec", "img": "f/xmas.jpg", "date": "2026-12-05"}, {"id": "kian", "title": "Kianniny Bush Cottage promotion", "img": "f/kian.jpg", "date": "2026-12-05"}, {"id": "bmssyd", "title": "BMS Sydney \u2014 Santosh & Jyoti, 9 Jan", "img": "f/bmssyd.jpg", "date": "2026-12-05"}, {"id": "bms1", "title": "BMS \u2014 Canberra & Sydney", "img": "f/bms1.jpg", "date": "2026-12-05"}, {"id": "bms2", "title": "BMS \u2014 Perth & Adelaide", "img": "f/bms2.jpg", "date": "2026-12-05"}, {"id": "bms3", "title": "BMS \u2014 Melbourne & Darwin", "img": "f/bms3.jpg", "date": "2026-12-05"}, {"id": "conv", "title": "Summer Entrepreneurship Convention \u2014 12\u201314 Feb", "img": "f/conv.jpg", "date": "2026-12-05"}, {"id": "go615", "title": "Go 6/15 Leadership", "img": "f/go615.jpg", "date": "2026-12-05"}, {"id": "bali", "title": "Bronze Trip Bali \u2014 20\u201324 Dec", "img": "f/bali.jpg", "date": "2026-12-05"}, {"id": "ew", "title": "Entrepreneurship Workshop (EW) \u2014 Tuesdays", "img": "f/ew.jpg", "date": "2026-12-05"}, {"id": "fnh", "title": "Friday Night Hangout (FNH) \u2014 Fridays", "img": "f/fnh.jpg", "date": "2026-12-05"}, {"id": "nbh", "title": "Network Building Hangout (NBH) \u2014 Sundays", "img": "f/nbh.jpg", "date": "2026-12-05"}], "topics": [{"id": "t1", "title": "How to qualify for Kianniny Bush Cottage", "body": "Qualification months: December, January and February.\nSingle: 100 PV + 2MG1 for 3 consecutive months.\nCouple: 150 PV couple + 2MG1 for 3 consecutive months.\nTrip in March/April depending on venue availability. Let's work hard to be part of this promotion!", "date": "2026-12-04"}, {"id": "t2", "title": "Go 6/15 Leadership \u2014 Achieve more. Lead bigger.", "body": "Qualification criteria:\n1. 3 partner honouring legs\n2. 7 IBOships attending associations\n3. Qualified till 31 March\nThis weekend is exclusively for the first 190 seats, with tickets only.", "date": "2026-12-05"}, {"id": "t3", "title": "EW Zoom link (never changes)", "body": "Join Tuesday EW from anywhere using the same Zoom link every week. Tap \"Join on Zoom\" on the EW card under Every week. No EW on the last Tuesday of the month.", "date": "2026-12-05"}]}</script>
 <script id="app">
@@ -226,7 +249,7 @@ function promo(){
  $('promo').innerHTML=`<div class="promo" data-open="p:1" tabindex="0" role="button"><div class="k">Featured promotion · ${esc(p.when)}</div><h3>${esc(p.title)}</h3><div>${esc(p.blurb)}</div>
  <div class="track">${months.map(m=>{const end=new Date(m.getFullYear(),m.getMonth()+1,0);const st=end<today?'done':(m<=today?'now':'');return`<div class="mo ${st}"><b>${MON[m.getMonth()]}</b><span>${st==='done'?'Done':st==='now'?'This month':m.getFullYear()}</span></div>`}).join('')}</div>
  <ul class="crit">${(p.criteria||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
- <div class="cd"><div><b>${left}</b>days left to qualify</div><div><b>${months.length}</b>months in a row</div></div><div style="margin-top:12px;font-weight:600;color:#f3d98a">Tap to see the flyer ›</div></div>`;
+ <div class="cd"><div><b>${left}</b>days left to qualify</div><div><b>${months.length}</b>months in a row</div></div><div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="gold" data-fight="1" style="min-height:40px">🔥 Fight for it</button><span style="font-weight:600;color:#f3d98a">Tap card for the flyer ›</span></div></div>`;
 }
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const occurs=(w,d)=>d.getDay()===+w.dow&&!(w.skipLast&&d.getDate()+7>new Date(d.getFullYear(),d.getMonth()+1,0).getDate());
@@ -322,10 +345,47 @@ function soon(){
  $('soon').innerHTML=`<span style="font-size:13px;font-weight:800;letter-spacing:.1em">⏰ ${m>0?'STARTING IN '+m+' MIN':'STARTING NOW'}</span><b>${esc(x.t)}</b><span>${esc([x.time,x.place].filter(Boolean).join(' · '))}</span><div class="r">${zoomBtn(x.zoom)}<button data-sopen="${esc(x.o)}">Details</button><button data-sx="${esc(x.k)}">Dismiss</button></div>`;
  $('soon').classList.remove('hide');
 }
+document.addEventListener('click',e=>{if(e.target.closest('[data-fight]')){e.stopPropagation();fight(true);return}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sx],[data-sopen]');if(!b)return;
  if(b.dataset.sopen){openPop(b.dataset.sopen);return}
  let seen={};try{seen=JSON.parse(localStorage.getItem('ffSoon')||'{}')}catch{};seen[b.dataset.sx]=1;try{localStorage.setItem('ffSoon',JSON.stringify(seen))}catch{};$('soon').classList.add('hide')});
 setInterval(soon,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon()});
+const FIGHT=[
+ ['Month 1 of 3','The trip is <em>won in December.</em>','Start strong. Every great result starts with one decision — make it today.'],
+ ['Month 2 of 3','Don’t <em>break the chain.</em>','One month down. Champions don’t stop halfway — keep the fire burning.'],
+ ['Final month','Finish <em>what you started.</em>','Two months of hard work are on the line. This is where legends are made.']];
+function kMonths(){const p=S.promo||{};if(!p.qStart)return[];const a=[];const qs=pd(p.qStart),qe=pd(p.qEnd);for(let d=new Date(qs.getFullYear(),qs.getMonth(),1);d<=qe;d.setMonth(d.getMonth()+1))a.push(new Date(d));return a}
+function fight(force){
+ const p=S.promo;if(!p||!p.title||!p.qStart)return;
+ if(!force&&(T<p.qStart||T>p.qEnd))return;
+ let last='';try{last=localStorage.getItem('ffFight')||''}catch{}
+ if(!force&&last===T)return;
+ const ms=kMonths(),cur=Math.max(0,ms.findIndex(m=>m.getFullYear()===today.getFullYear()&&m.getMonth()===today.getMonth()));
+ const f=FIGHT[Math.min(cur,FIGHT.length-1)];
+ const eom=new Date(today.getFullYear(),today.getMonth()+1,0),dm=Math.round((eom-today)/864e5)+1,dl=Math.max(0,Math.round((pd(p.qEnd)-today)/864e5));
+ const img=imgOf(p.flyer);
+ $('kpc').innerHTML=`<div class="kh" style="--kimg:${img?`url('${esc(img)}')`:'none'}"><button class="kx" id="kpx" aria-label="Close">✕</button><span class="k">🔥 ${esc(f[0].toUpperCase())} · ${MON[today.getMonth()].toUpperCase()}</span><h2>Fight for<br><em>Kianniny</em></h2><p class="line">${f[1]}</p></div>
+ <div class="kb"><p style="margin:0;text-align:center;color:#e6efe9">${f[2]}</p>
+ <div class="kt">${ms.map((m,i)=>`<div class="${i<cur?'done':i===cur?'now':''}"><b>${MON[m.getMonth()]}</b><span>${i<cur?'Done ✓':i===cur?'This month':'Next'}</span></div>`).join('')}</div>
+ <div class="kc"><div><b>${dm}</b><span>days left to hit<br>${MON[today.getMonth()]} PV</span></div><div><b>${dl}</b><span>days left to<br>qualify</span></div></div>
+ <div class="kq">${(p.criteria||[]).map(c=>`<div>✅ ${esc(c)}</div>`).join('')}</div>
+ <button class="kgo" id="kgo">I’m in — let’s fight! 🔥</button>
+ <div class="kl">${PWA?'<a class="rem" href="cal/kianniny.ics" style="min-height:40px">⏰ Remind me each month</a>':''}<button id="kpd" style="min-height:40px">See the flyer</button></div></div>`;
+ $('kp').showModal();try{localStorage.setItem('ffFight',T)}catch{}
+}
+function confetti(){const c=document.createElement('div');c.className='conf';const col=['#d4a93c','#f3d98a','#2fb36b','#ffffff','#3b5bdb'];
+ c.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${col[i%5]};animation-delay:${Math.random()*.5}s;animation-duration:${1.2+Math.random()}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+async function notifyMe(title,body){
+ try{if(!('Notification' in window))return false;let perm=Notification.permission;if(perm==='default')perm=await Notification.requestPermission();if(perm!=='granted')return false;
+  const reg=await navigator.serviceWorker?.getRegistration?.();const opt={body,icon:'icon-192.png',badge:'icon-192.png',tag:'kianniny'};
+  if(reg)await reg.showNotification(title,opt);else new Notification(title,opt);return true}catch{return false}}
+document.addEventListener('click',async e=>{const id=e.target.id;
+ if(id==='kpx'||e.target===$('kp')){$('kp').close();return}
+ if(id==='kpd'){$('kp').close();openPop('p:1');return}
+ if(id==='kgo'){confetti();e.target.textContent='You’re in! 💪 See you at Kianniny';
+  try{localStorage.setItem('ffFightIn','1')}catch{}
+  const ok=await notifyMe('🔥 You’re in — Fight for Kianniny!','Hit your PV + 2MG1 every month: Dec, Jan & Feb. Let’s go, team!');
+  setTimeout(()=>{if($('kp').open)$('kp').close();if(!ok)toast('You’re in! Tap “Remind me each month” to get alerts.')},1800)}});
 function render(){nextUp();inst();soon();$('calall').innerHTML=PWA?'<a class="rem" href="cal/all.ics" style="min-height:40px;font-size:14px">⏰ Add all events + reminders to my calendar</a>':'';promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
 function route(){const v=(location.hash||'#upcoming').slice(1);const ok=['upcoming','calendar','flyers','topics'].includes(v)?v:'upcoming';
  for(const s of['upcoming','calendar','flyers','topics'])$('s-'+s).classList.toggle('hide',s!==ok);
@@ -377,7 +437,7 @@ $('wa').onclick=null;
 const BODY=(()=>{const parts=[];for(const el of document.body.children){if(el.id==='state'||el.id==='app')break;parts.push(el.outerHTML)}return parts.join('')})();
 const PWA=/github\.io$/.test(location.hostname);
 if(PWA&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-addEventListener('hashchange',route);route();render();
+addEventListener('hashchange',route);route();render();setTimeout(()=>{if(!document.querySelector('dialog[open]'))fight(false)},1200);
 if(window.claude&&claude.use)claude.use('artifact').then(a=>{artifact=a}).catch(()=>{});
 }
 </script>

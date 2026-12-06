@@ -1,0 +1,135 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fight for Kianniny
+BEGIN:VEVENT
+UID:kian-20261215@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:💪 Kianniny halfway check — December PV on track?
+DTSTART:20261215T090000
+DTEND:20261215T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:💪 Kianniny halfway check — December PV on track?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kian-20261229@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:⏳ 3 days left to hit December PV — Fight for Kianniny!
+DTSTART:20261229T090000
+DTEND:20261229T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ 3 days left to hit December PV — Fight for Kianniny!
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kian-20270101@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:🔥 Fight for Kianniny — Month 2 of 3 starts (January)
+DTSTART:20270101T090000
+DTEND:20270101T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Fight for Kianniny — Month 2 of 3 starts (January)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kian-20270115@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:💪 Kianniny halfway check — January PV on track?
+DTSTART:20270115T090000
+DTEND:20270115T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:💪 Kianniny halfway check — January PV on track?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kian-20270129@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:⏳ 3 days left to hit January PV — Fight for Kianniny!
+DTSTART:20270129T090000
+DTEND:20270129T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ 3 days left to hit January PV — Fight for Kianniny!
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kian-20270201@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:🔥 Fight for Kianniny — Final month starts (February)
+DTSTART:20270201T090000
+DTEND:20270201T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🔥 Fight for Kianniny — Final month starts (February)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kian-20270215@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:💪 Kianniny halfway check — February PV on track?
+DTSTART:20270215T090000
+DTEND:20270215T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:💪 Kianniny halfway check — February PV on track?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kian-20270226@freedom-fighters
+DTSTAMP:20261206T011802Z
+SUMMARY:⏳ 3 days left to hit February PV — Fight for Kianniny!
+DTSTART:20270226T090000
+DTEND:20270226T091500
+DESCRIPTION:Single: 100 PV + 2MG1 for 3 consecutive months | Couple: 150 
+ PV couple + 2MG1 for 3 consecutive months\nhttps://khatri-santosh.github.
+ io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ 3 days left to hit February PV — Fight for Kianniny!
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
