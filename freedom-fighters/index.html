@@ -207,6 +207,16 @@ section>h2{font-size:22px;margin:4px 0 14px}
 .agi .tm{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
 .agi b{display:block;font-size:15px;font-weight:600}.agi span{font-size:13px;color:var(--mut)}
 .agi .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#5c7cfa;vertical-align:1px}.agi .dot.e{background:var(--gold)}
+.ft{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:20px;padding:14px;margin-bottom:24px;background:linear-gradient(135deg,#1f5a43,#0f2e22);border:1.5px solid var(--gold);box-shadow:0 14px 30px -18px #d4a93c99}
+.ft .th{width:76px;height:96px;border-radius:12px;background:#0b1a14 var(--fimg) center top/cover;border:1px solid #ffffff22}
+.ft .lb{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a1405;background:var(--gold);border-radius:6px;padding:2px 7px;display:inline-block}
+.ft h3{font-size:19px;color:#fff;margin:6px 0 2px}.ft p{margin:0;font-size:13px;color:#cfe3d4}
+.ft .ms{display:flex;gap:5px;margin-top:8px}.ft .ms span{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:#ffffff14;color:#dfeee6}.ft .ms span.now{background:var(--gold);color:#1a1405}.ft .ms span.done{opacity:.5}
+.ft .dl{text-align:center;line-height:1}.ft .dl b{display:block;font-size:30px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}.ft .dl span{font-size:11px;color:#cfe3d4;text-transform:uppercase;letter-spacing:.05em}
+.agi.wl b{font-weight:500;color:#c3cadf;font-size:14px}.agi.wl .tm{opacity:.8}
+.agi.ev{background:linear-gradient(90deg,#d4a93c26,#d4a93c08);border-left:3px solid var(--gold);border-radius:10px;padding:8px 10px;margin:3px 0}
+.agi.ev b{font-size:16px;font-weight:700;color:#fff}.agi.ev .tm{color:var(--gold2);font-weight:700}
+.agi .pill{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1a1405;background:var(--gold);border-radius:5px;padding:1px 6px}
 .calall{display:flex;gap:10px;align-items:center;margin:-4px 0 14px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:no-preference){#pop[open]{animation:pu .22s ease-out}@keyframes pu{from{transform:translateY(24px) scale(.97);opacity:0}}}
 /* calendar */
@@ -476,16 +486,16 @@ function nextUp(){const x=items()[0];
  const lab=ms<=0?'Live now':dd>0?`Starts in ${dd}d ${hh}h`:hh>0?`Starts in ${hh}h ${mm}m`:`Starts in ${mm}m`;
  $('next').innerHTML=`<div class="nx2" data-open="${esc(x.k)}" tabindex="0" role="button"><div><div class="l">Next up · ${esc(DAYS[d.getDay()].slice(0,3))} ${d.getDate()} ${MON[d.getMonth()]}</div><h3>${esc(x.t)}</h3><p>${esc([x.time,x.place].filter(Boolean).join(' · '))}</p><span class="in">${lab}</span></div>${x.img?`<div class="t" style="--timg:url('${esc(x.img)}')"></div>`:'<div></div>'}</div>`;}
 function promo(){const p=S.promo;if(!p||!p.title||!p.qStart||T>p.qEnd){$('promo').innerHTML='';return}
- const left=Math.max(0,Math.round((pd(p.qEnd)-today)/864e5));
- $('promo').innerHTML=`<div class="pr2" data-fight="1" role="button" tabindex="0"><div><b>${esc(p.title)} promotion</b><br><span>${left} days left to qualify</span></div><span class="go">View ›</span></div>`;}
+ const left=Math.max(0,Math.round((pd(p.qEnd)-today)/864e5)),ms=kMonths(),img=imgOf(p.flyer);
+ $('promo').innerHTML=`<div class="ft" data-fight="1" role="button" tabindex="0"><div class="th" style="--fimg:${img?`url('${esc(img)}')`:'none'}"></div><div><span class="lb">Featured promotion</span><h3>${esc(p.title)}</h3><p>${esc(p.when)}</p><div class="ms">${ms.map(m=>{const end=new Date(m.getFullYear(),m.getMonth()+1,0);return`<span class="${end<today?'done':m<=today?'now':''}">${MON[m.getMonth()]}</span>`}).join('')}</div></div><div class="dl"><b>${left}</b><span>days<br>left</span></div></div>`;}
 let agM=new Date(today.getFullYear(),today.getMonth(),1);
 function agenda(){const y=agM.getFullYear(),m=agM.getMonth();$('amt').textContent=agM.toLocaleString('en-AU',{month:'long',year:'numeric'});
  const last=new Date(y,m+1,0).getDate();let h='';
  for(let i=1;i<=last;i++){const d=new Date(y,m,i),k=iso(d);if(k<T)continue;
   const ws=(S.weekly||[]).filter(w=>occurs(w,d)).map(w=>{const wx=w.week&&w.week.date===k?w.week:null;return{k:'w:'+w.id,t:w.title,time:(wx&&wx.time)||w.time,place:wx?wx.title:w.place,e:0}});
-  const es=S.events.filter(e=>!e.span&&k>=e.date&&k<=(e.end||e.date)).map(e=>({k:'e:'+e.id,t:e.title,time:e.date===k?e.time:'',place:e.place,e:1,allday:!tms(e.time).length||e.date!==k}));
+  const first=iso(new Date(y,m,1))>T?iso(new Date(y,m,1)):T;const es=S.events.filter(e=>!e.span&&(e.date===k||(k===first&&e.date<k&&(e.end||e.date)>=k))).map(e=>({k:'e:'+e.id,t:e.title,time:e.date===k?e.time:'',place:[e.place,e.end?'until '+pd(e.end).getDate()+' '+MON[pd(e.end).getMonth()]:''].filter(Boolean).join(' · '),e:1,tag:e.tag,allday:!tms(e.time).length||e.date!==k}));
   const all=[...ws,...es].sort((a,b)=>(tms(a.time)[0]??-1)-(tms(b.time)[0]??-1));if(!all.length)continue;
-  h+=`<div class="agd${k===T?' td':''}"><div class="dn"><span>${k===T?'Today':DAYS[d.getDay()].slice(0,3)}</span><b>${i}</b></div><div>${all.map(x=>`<div class="agi" data-open="${esc(x.k)}" tabindex="0" role="button"><div class="tm">${esc(x.allday?'All day':(String(x.time).split(/[–-]/)[0]||'').trim())}</div><div><b><i class="dot${x.e?' e':''}"></i>${esc(x.t)}</b>${x.place?`<span>${esc(x.place)}</span>`:''}</div></div>`).join('')}</div></div>`}
+  h+=`<div class="agd${k===T?' td':''}"><div class="dn"><span>${k===T?'Today':DAYS[d.getDay()].slice(0,3)}</span><b>${i}</b></div><div>${all.map(x=>`<div class="agi ${x.e?'ev':'wl'}" data-open="${esc(x.k)}" tabindex="0" role="button"><div class="tm">${esc(x.allday?'All day':(String(x.time).split(/[–-]/)[0]||'').trim())}</div><div><b>${x.e?'':'<i class="dot"></i>'}${esc(x.t)}</b>${x.place?`<span>${esc(x.place)}</span>`:''}${x.e&&x.tag?`<br><span class="pill">${esc(x.tag)}</span>`:''}</div></div>`).join('')}</div></div>`}
  $('ag').className='ag';$('ag').innerHTML=h||'<p class="note" style="padding:16px 0">Nothing scheduled for the rest of this month.</p>';
  $('amp').disabled=y===today.getFullYear()&&m===today.getMonth();}
 document.addEventListener('click',e=>{if(e.target.id==='amp'){agM.setMonth(agM.getMonth()-1);agenda()}if(e.target.id==='anm'){agM.setMonth(agM.getMonth()+1);agenda()}});
