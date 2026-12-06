@@ -370,7 +370,7 @@ function fight(force){
  <div class="kc"><div><b>${dm}</b><span>days left to hit<br>${MON[today.getMonth()]} PV</span></div><div><b>${dl}</b><span>days left to<br>qualify</span></div></div>
  <div class="kq">${(p.criteria||[]).map(c=>`<div>✅ ${esc(c)}</div>`).join('')}</div>
  <button class="kgo" id="kgo">I’m in — let’s fight! 🔥</button>
- <div class="kl">${PWA?'<a class="rem" href="cal/kianniny.ics" style="min-height:40px">⏰ Remind me 7 am &amp; 7 pm</a>':''}<button id="kpd" style="min-height:40px">See the flyer</button></div></div>`;
+ <div class="kl">${PWA?'<a class="rem" href="cal/kianniny.ics" style="min-height:40px">⏰ Remind me every morning</a>':''}<button id="kpd" style="min-height:40px">See the flyer</button></div></div>`;
  $('kp').showModal();try{localStorage.setItem('ffFight',T)}catch{}
 }
 function confetti(){const c=document.createElement('div');c.className='conf';const col=['#d4a93c','#f3d98a','#2fb36b','#ffffff','#3b5bdb'];
@@ -385,7 +385,7 @@ document.addEventListener('click',async e=>{const id=e.target.id;
  if(id==='kgo'){confetti();e.target.textContent='You’re in! 💪 See you at Kianniny';
   try{localStorage.setItem('ffFightIn','1')}catch{}
   const ok=await notifyMe('🔥 You’re in — Fight for Kianniny!','Hit your PV + 2MG1 every month: Dec, Jan & Feb. Let’s go, team!');
-  setTimeout(()=>{if($('kp').open)$('kp').close();if(!ok)toast('You’re in! Tap “Remind me 7 am & 7 pm” to get daily alerts.')},1800)}});
+  setTimeout(()=>{if($('kp').open)$('kp').close();if(!ok)toast('You’re in! Tap “Remind me every morning” for a 7 am alert.')},1800)}});
 function badge(){try{if(!('setAppBadge' in navigator))return;const end=new Date(today);end.setDate(end.getDate()+7);let n=0;
  for(let d=new Date(today);d<end;d.setDate(d.getDate()+1)){const k=iso(d);n+=(S.weekly||[]).filter(w=>occurs(w,d)).length+S.events.filter(e=>!e.span&&e.date===k).length}
  n>0?navigator.setAppBadge(n).catch(()=>{}):navigator.clearAppBadge().catch(()=>{})}catch{}}
