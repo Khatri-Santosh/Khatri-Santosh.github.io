@@ -216,6 +216,8 @@ section>h2{font-size:22px;margin:4px 0 14px}
 .agi.wl b{font-weight:500;color:#c3cadf;font-size:14px}.agi.wl .tm{opacity:.8}
 .agi.ev{background:linear-gradient(90deg,#d4a93c26,#d4a93c08);border-left:3px solid var(--gold);border-radius:10px;padding:8px 10px;margin:3px 0}
 .agi.ev b{font-size:16px;font-weight:700;color:#fff}.agi.ev .tm{color:var(--gold2);font-weight:700}
+.agi.ev:has(.fth){grid-template-columns:64px minmax(0,1fr) 52px}
+.fth{width:52px;height:66px;border-radius:8px;background:#08102a var(--fimg) center top/cover;border:1px solid #d4a93c66;align-self:center;box-shadow:0 4px 10px -4px #000}
 .agi .pill{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1a1405;background:var(--gold);border-radius:5px;padding:1px 6px}
 .calall{display:flex;gap:10px;align-items:center;margin:-4px 0 14px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:no-preference){#pop[open]{animation:pu .22s ease-out}@keyframes pu{from{transform:translateY(24px) scale(.97);opacity:0}}}
@@ -493,9 +495,9 @@ function agenda(){const y=agM.getFullYear(),m=agM.getMonth();$('amt').textConten
  const last=new Date(y,m+1,0).getDate();let h='';
  for(let i=1;i<=last;i++){const d=new Date(y,m,i),k=iso(d);if(k<T)continue;
   const ws=(S.weekly||[]).filter(w=>occurs(w,d)).map(w=>{const wx=w.week&&w.week.date===k?w.week:null;return{k:'w:'+w.id,t:w.title,time:(wx&&wx.time)||w.time,place:wx?wx.title:w.place,e:0}});
-  const first=iso(new Date(y,m,1))>T?iso(new Date(y,m,1)):T;const es=S.events.filter(e=>!e.span&&(e.date===k||(k===first&&e.date<k&&(e.end||e.date)>=k))).map(e=>({k:'e:'+e.id,t:e.title,time:e.date===k?e.time:'',place:[e.place,e.end?'until '+pd(e.end).getDate()+' '+MON[pd(e.end).getMonth()]:''].filter(Boolean).join(' · '),e:1,tag:e.tag,allday:!tms(e.time).length||e.date!==k}));
+  const first=iso(new Date(y,m,1))>T?iso(new Date(y,m,1)):T;const es=S.events.filter(e=>!e.span&&(e.date===k||(k===first&&e.date<k&&(e.end||e.date)>=k))).map(e=>({k:'e:'+e.id,t:e.title,time:e.date===k?e.time:'',place:[e.place,e.end?'until '+pd(e.end).getDate()+' '+MON[pd(e.end).getMonth()]:''].filter(Boolean).join(' · '),e:1,tag:e.tag,img:imgOf(e.flyer),allday:!tms(e.time).length||e.date!==k}));
   const all=[...ws,...es].sort((a,b)=>(tms(a.time)[0]??-1)-(tms(b.time)[0]??-1));if(!all.length)continue;
-  h+=`<div class="agd${k===T?' td':''}"><div class="dn"><span>${k===T?'Today':DAYS[d.getDay()].slice(0,3)}</span><b>${i}</b></div><div>${all.map(x=>`<div class="agi ${x.e?'ev':'wl'}" data-open="${esc(x.k)}" tabindex="0" role="button"><div class="tm">${esc(x.allday?'All day':(String(x.time).split(/[–-]/)[0]||'').trim())}</div><div><b>${x.e?'':'<i class="dot"></i>'}${esc(x.t)}</b>${x.place?`<span>${esc(x.place)}</span>`:''}${x.e&&x.tag?`<br><span class="pill">${esc(x.tag)}</span>`:''}</div></div>`).join('')}</div></div>`}
+  h+=`<div class="agd${k===T?' td':''}"><div class="dn"><span>${k===T?'Today':DAYS[d.getDay()].slice(0,3)}</span><b>${i}</b></div><div>${all.map(x=>`<div class="agi ${x.e?'ev':'wl'}" data-open="${esc(x.k)}" tabindex="0" role="button"><div class="tm">${esc(x.allday?'All day':(String(x.time).split(/[–-]/)[0]||'').trim())}</div><div><b>${x.e?'':'<i class="dot"></i>'}${esc(x.t)}</b>${x.place?`<span>${esc(x.place)}</span>`:''}${x.e&&x.tag?`<br><span class="pill">${esc(x.tag)}</span>`:''}</div>${x.e&&x.img?`<div class="fth" style="--fimg:url('${esc(x.img)}')"></div>`:''}</div>`).join('')}</div></div>`}
  $('ag').className='ag';$('ag').innerHTML=h||'<p class="note" style="padding:16px 0">Nothing scheduled for the rest of this month.</p>';
  $('amp').disabled=y===today.getFullYear()&&m===today.getMonth();}
 document.addEventListener('click',e=>{if(e.target.id==='amp'){agM.setMonth(agM.getMonth()-1);agenda()}if(e.target.id==='anm'){agM.setMonth(agM.getMonth()+1);agenda()}});
