@@ -204,7 +204,7 @@ section>h2{font-size:22px;margin:4px 0 14px}
 .agd .dn{text-align:center;line-height:1.1}.agd .dn b{display:block;font-size:20px;font-weight:700}.agd .dn span{font-size:12px;color:var(--mut);text-transform:uppercase}
 .agd.td .dn b{color:var(--gold)}
 .agi{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:5px 0;cursor:pointer}
-.agi .tm{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
+.agi .tm{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;padding-top:2px;overflow-wrap:anywhere}
 .agi b{display:block;font-size:15px;font-weight:600}.agi span{font-size:13px;color:var(--mut)}
 .agi .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#5c7cfa;vertical-align:1px}.agi .dot.e{background:var(--gold)}
 .ft{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:20px;padding:14px;margin-bottom:24px;background:linear-gradient(135deg,#1f5a43,#0f2e22);border:1.5px solid var(--gold);box-shadow:0 14px 30px -18px #d4a93c99}
@@ -497,7 +497,7 @@ function agenda(){const y=agM.getFullYear(),m=agM.getMonth();$('amt').textConten
   const ws=(S.weekly||[]).filter(w=>occurs(w,d)).map(w=>{const wx=w.week&&w.week.date===k?w.week:null;return{k:'w:'+w.id,t:w.title,time:(wx&&wx.time)||w.time,place:wx?wx.title:w.place,e:0}});
   const first=iso(new Date(y,m,1))>T?iso(new Date(y,m,1)):T;const es=S.events.filter(e=>!e.span&&(e.date===k||(k===first&&e.date<k&&(e.end||e.date)>=k))).map(e=>({k:'e:'+e.id,t:e.title,time:e.date===k?e.time:'',place:[e.place,e.end?'until '+pd(e.end).getDate()+' '+MON[pd(e.end).getMonth()]:''].filter(Boolean).join(' · '),e:1,tag:e.tag,img:imgOf(e.flyer),allday:!tms(e.time).length||e.date!==k}));
   const all=[...ws,...es].sort((a,b)=>(tms(a.time)[0]??-1)-(tms(b.time)[0]??-1));if(!all.length)continue;
-  h+=`<div class="agd${k===T?' td':''}"><div class="dn"><span>${k===T?'Today':DAYS[d.getDay()].slice(0,3)}</span><b>${i}</b></div><div>${all.map(x=>`<div class="agi ${x.e?'ev':'wl'}" data-open="${esc(x.k)}" tabindex="0" role="button"><div class="tm">${esc(x.allday?'All day':(String(x.time).split(/[–-]/)[0]||'').trim())}</div><div><b>${x.e?'':'<i class="dot"></i>'}${esc(x.t)}</b>${x.place?`<span>${esc(x.place)}</span>`:''}${x.e&&x.tag?`<br><span class="pill">${esc(x.tag)}</span>`:''}</div>${x.e&&x.img?`<div class="fth" style="--fimg:url('${esc(x.img)}')"></div>`:''}</div>`).join('')}</div></div>`}
+  h+=`<div class="agd${k===T?' td':''}"><div class="dn"><span>${k===T?'Today':DAYS[d.getDay()].slice(0,3)}</span><b>${i}</b></div><div>${all.map(x=>`<div class="agi ${x.e?'ev':'wl'}" data-open="${esc(x.k)}" tabindex="0" role="button"><div class="tm">${esc(x.allday?'All day':((String(x.time).match(/\d{1,2}(?::\d{2})?\s*(?:am|pm)/i)||[String(x.time)])[0]).trim())}</div><div><b>${x.e?'':'<i class="dot"></i>'}${esc(x.t)}</b>${x.place?`<span>${esc(x.place)}</span>`:''}${x.e&&x.tag?`<br><span class="pill">${esc(x.tag)}</span>`:''}</div>${x.e&&x.img?`<div class="fth" style="--fimg:url('${esc(x.img)}')"></div>`:''}</div>`).join('')}</div></div>`}
  $('ag').className='ag';$('ag').innerHTML=h||'<p class="note" style="padding:16px 0">Nothing scheduled for the rest of this month.</p>';
  $('amp').disabled=y===today.getFullYear()&&m===today.getMonth();}
 document.addEventListener('click',e=>{if(e.target.id==='amp'){agM.setMonth(agM.getMonth()-1);agenda()}if(e.target.id==='anm'){agM.setMonth(agM.getMonth()+1);agenda()}});
