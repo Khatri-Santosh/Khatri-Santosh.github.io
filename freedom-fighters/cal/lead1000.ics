@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SJKC 1000 PV & Above Leadership
+BEGIN:VEVENT
+UID:e-lead1000@freedom-fighters
+DTSTAMP:20261206T065905Z
+SUMMARY:SJKC 1000 PV & Above Leadership
+DTSTART:20261213T200000
+DTEND:20261213T213000
+LOCATION:Zoom
+DESCRIPTION:For SJKC 1000 PV and above. Lead · Impact · Vision · Succe
+ ss. 8:00–9:30 pm AEDT on Zoom.\nMore: https://khatri-santosh.github.io/
+ freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SJKC 1000 PV & Above Leadership starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
