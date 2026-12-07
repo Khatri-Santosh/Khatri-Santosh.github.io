@@ -6,11 +6,12 @@ METHOD:PUBLISH
 X-WR-CALNAME:Friday Night Hangout (FNH)
 BEGIN:VEVENT
 UID:w-fnh@freedom-fighters
-DTSTAMP:20261206T085307Z
+DTSTAMP:20261207T005222Z
 SUMMARY:Friday Night Hangout (FNH)
-DTSTART:20261211T200000
-DTEND:20261211T220000
+DTSTART:20261218T200000
+DTEND:20261218T220000
 RRULE:FREQ=WEEKLY;BYDAY=FR
+EXDATE:20261211T200000
 LOCATION:Homebush
 DESCRIPTION:Dress: Business casual\nGrow soft and technical skills\nLearn
   the ins and outs of business\nHave fun!\nMore: https://khatri-santosh.gi

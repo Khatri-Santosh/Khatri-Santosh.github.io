@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dance practice (instead of FNH)
+BEGIN:VEVENT
+UID:e-dance1211@freedom-fighters
+DTSTAMP:20261207T005222Z
+SUMMARY:Dance practice (instead of FNH)
+DTSTART:20261211T190000
+DTEND:20261211T210000
+LOCATION:SN place\, 9/36-40 Newman Street\, Merrylands
+DESCRIPTION:No FNH this Friday — we’re doing dance practice instead. 
+ 7 pm onwards at SN place.\nMore: https://khatri-santosh.github.io/freedom
+ -fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dance practice (instead of FNH) starts in 45 minutes
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
