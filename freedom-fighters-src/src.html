@@ -364,8 +364,14 @@ function cal(){
  const k=sel,es=k?S.events.filter(e=>k>=e.date&&k<=(e.end||e.date)):[],wks=k?(S.weekly||[]).filter(w=>occurs(w,pd(k))):[];
  $('dayl').innerHTML=k?(`<h3 style="margin:12px 0 0">${fmt(k)}</h3>`+(es.length||wks.length?wks.map(wkRow).join('')+es.map(evRow).join(''):'<p class="note">Nothing on this day.</p>')):'<p class="note">Tap a day to see what’s on.</p>';
 }
-function fly(){
- $('fly').innerHTML=S.flyers.length?S.flyers.map(f=>`<figure data-open="f:${esc(f.id)}" tabindex="0" role="button"><img src="${f.img.startsWith('data:image/')?esc(f.img):''}" alt="${esc(f.title)}" loading="lazy"><figcaption><span><b>${esc(f.title)}</b><br><span class="note">Posted ${esc(fmt(f.date))}</span></span>${delBtn('flyers',f.id)}</figcaption></figure>`).join(''):'<div class="empty" style="flex:1">No flyers yet.</div>';
+function flyUntil(f){if(f.until)return f.until;const d=[];
+ S.events.forEach(e=>{if(e.flyer===f.id)d.push(e.end||e.date)});
+ (S.weekly||[]).forEach(w=>{if(w.week&&w.week.flyer===f.id)d.push(w.week.date)});
+ if(S.promo&&S.promo.flyer===f.id&&S.promo.qEnd)d.push(S.promo.qEnd);
+ return d.length?d.sort().pop():null}
+const visFly=()=>S.flyers.filter(f=>{const u=flyUntil(f);return !u||u>=T});
+function fly(){const FL=visFly();
+ $('fly').innerHTML=FL.length?FL.map(f=>`<figure data-open="f:${esc(f.id)}" tabindex="0" role="button"><img src="${f.img.startsWith('data:image/')?esc(f.img):''}" alt="${esc(f.title)}" loading="lazy"><figcaption><span><b>${esc(f.title)}</b><br><span class="note">Posted ${esc(fmt(f.date))}</span></span>${delBtn('flyers',f.id)}</figcaption></figure>`).join(''):'<div class="empty" style="flex:1">No flyers yet.</div>';
 }
 function tps(){
  const t=[...S.topics].sort((a,b)=>b.date.localeCompare(a.date));
