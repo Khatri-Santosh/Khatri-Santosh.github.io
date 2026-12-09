@@ -539,6 +539,15 @@ function say(q){q=String(q||'').trim();if(!q)return;const m=$('chm');m.insertAdj
  if(!top||top.sc<2.5){const sm=(S.faq||[]).find(f=>f.k.includes('dont know'));h=`<div class="mb b"><h4>Not sure about that one</h4><ul><li>Try different words, or tap a topic below.</li>${sm?`<li>${esc(sm.a[0])}</li>`:''}</ul></div>`}
  else h=bot(top.f,r.slice(1,3).filter(x=>x.sc>=2.5).map(x=>x.f));
  setTimeout(()=>{m.insertAdjacentHTML('beforeend',h);m.scrollTop=m.scrollHeight},250);m.scrollTop=m.scrollHeight}
+function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);R.push(row)}return R}
+function faqFrom(rows){return rows.slice(1).filter(r=>r[0]&&r[0].trim()&&(r[2]||'').trim()&&!/^\s*no\s*$/i.test(r[3]||'')).map(r=>({q:r[0].trim(),k:(r[1]||'').split(',').map(x=>x.trim()).filter(Boolean),a:(r[2]||'').split(/\n+/).map(x=>x.trim()).filter(Boolean)}))}
+try{const c=JSON.parse(localStorage.getItem('ffFaq')||'null');if(c&&c.length)S.faq=c}catch{}
+async function loadSheet(){if(!S.faqSheet)return;try{const r=await fetch('https://docs.google.com/spreadsheets/d/'+encodeURIComponent(S.faqSheet)+'/gviz/tq?tqx=out:csv&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();if(/^\s*</.test(t))return;
+ const L=faqFrom(parseCSV(t));if(!L.length)return;S.faq=L;try{localStorage.setItem('ffFaq',JSON.stringify(L))}catch{};if($('chips'))$('chips').innerHTML=L.map(f=>`<button type="button" data-ask="${esc(f.q)}">${esc(f.q)}</button>`).join('')}catch{}}
+loadSheet();
 function openChat(){const m=$('chm');if(!m.childElementCount)m.innerHTML=`<div class="mb b"><h4>Hi! I'm your Objection Coach</h4><ul><li>Type what your prospect said — e.g. "I'm too busy" or "Is it a pyramid?" — and I'll show how to handle it.</li><li>Remember: the person who asks questions leads the conversation. Stay calm and confident.</li></ul></div>`;
  $('chips').innerHTML=(S.faq||[]).map(f=>`<button type="button" data-ask="${esc(f.q)}">${esc(f.q)}</button>`).join('');}
 $('chf').addEventListener('submit',e=>{e.preventDefault();const v=$('chi').value;$('chi').value='';say(v)});
