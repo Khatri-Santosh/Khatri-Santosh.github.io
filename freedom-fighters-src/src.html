@@ -251,6 +251,7 @@ body.oncoach main.wrap{padding-top:calc(8px + env(safe-area-inset-top));padding-
 .mb.b.pro .alt span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-right:2px}
 .mb.b.pro .alt button{min-height:30px;font-size:12px;border-radius:8px;padding:0 10px;background:#0c1535;border:1px solid #2a386c;color:var(--ink)}
 .ps{margin:0 0 6px;font-size:14.5px}
+.fb{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;color:var(--mut)}.fb button{min-height:30px;width:38px;padding:0;border-radius:8px;background:#0c1535;border:1px solid #2a386c;font-size:15px}
 .mb.u{border-radius:14px;border-bottom-right-radius:4px}
 .wel{padding:8px 2px 4px}.wel b{display:block;font-size:20px;font-weight:700}.wel span{font-size:14px;color:var(--mut)}
 .sug{display:block!important;margin-top:8px;border:1px solid #243266;border-radius:14px;overflow:hidden;background:#0f1a3f}
@@ -573,8 +574,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
  if(ok&&b.classList.contains('cp')){b.classList.add('ok');const sp=b.querySelector('span');if(sp){sp.textContent='Copied';setTimeout(()=>{b.classList.remove('ok');sp.textContent='Copy'},1800)}}},true);
 const STOP=new Set('a an the is it are do does i you we me my your this that to of for and or in on with what how can will be am so if just about'.split(' '));
 const norm=t=>String(t||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+let LEARN={};try{LEARN=JSON.parse(localStorage.getItem('ffLearn')||'{}')}catch{}
+const toks=q=>norm(q).split(' ').filter(w=>w&&!STOP.has(w));
+function learnedBoost(tk,fq){let b=0;for(const[k,v]of Object.entries(LEARN)){if(v!==fq)continue;const lt=k.split(' ');const hit=lt.filter(w=>tk.includes(w)).length;if(lt.length&&hit/lt.length>=.6)b=Math.max(b,6)}return b}
 function match(q){const n=' '+norm(q)+' ',tk=n.trim().split(' ').filter(w=>w&&!STOP.has(w));
- return (S.faq||[]).map(f=>{let sc=0;for(const k of f.k){const kn=norm(k);if(!kn)continue;if(kn.includes(' ')){if(n.includes(' '+kn+' '))sc+=4}else if(tk.includes(kn))sc+=3;else if(tk.some(w=>w.length>3&&(w.startsWith(kn)||kn.startsWith(w))))sc+=1.5}
+ return (S.faq||[]).map(f=>{let sc=learnedBoost(tk,f.q);for(const k of f.k){const kn=norm(k);if(!kn)continue;if(kn.includes(' ')){if(n.includes(' '+kn+' '))sc+=4}else if(tk.includes(kn))sc+=3;else if(tk.some(w=>w.length>3&&(w.startsWith(kn)||kn.startsWith(w))))sc+=1.5;else if(kn.length>=5&&tk.some(w=>w.length>=5&&lev(w,kn)<=1))sc+=2.5}
   for(const w of tk)if(w.length>3&&norm(f.q).split(' ').includes(w))sc+=1;return{f,sc}}).sort((a,b)=>b.sc-a.sc)}
 const OPEN=['Good one — I hear this a lot.','Great question. Here’s how I’d handle it.','Ah, this one comes up all the time.','Nice — let’s work through it together.','Totally normal objection. Here’s my approach.'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -587,11 +592,14 @@ function stepOf(x){x=String(x).trim();let lab='',body=x;const m=x.match(/^([A-Z]
  let h=esc(body).replace(/&quot;(.+?)&quot;/g,'<span class="say">“$1”</span>').replace(/“([^”]+)”/g,(a,b)=>a.startsWith('<')?a:'<span class="say">“'+b+'”</span>');
  return{lab,h}}
 function bot(f,alts){const st=f.a.map(stepOf);
- return`<div class="mb b pro"><div class="tt">${esc(f.q)}</div><ol class="steps2">${st.map(x=>`<li>${x.lab?`<b>${esc(x.lab)}</b>`:''}<div>${x.h}</div></li>`).join('')}</ol>${alts&&alts.length?`<div class="alt"><span>Related</span>${alts.map(a=>`<button type="button" data-ask="${esc(a.q)}">${esc(a.q)}</button>`).join('')}</div>`:''}</div>`}
+ return`<div class="mb b pro"><div class="tt">${esc(f.q)}</div><ol class="steps2">${st.map(x=>`<li>${x.lab?`<b>${esc(x.lab)}</b>`:''}<div>${x.h}</div></li>`).join('')}</ol><div class="fb" data-fq="${esc(f.q)}"><span>Was this helpful?</span><button type="button" data-fb="up" aria-label="Helpful">👍</button><button type="button" data-fb="down" aria-label="Not helpful">👎</button></div>${alts&&alts.length?`<div class="alt"><span>Related</span>${alts.map(a=>`<button type="button" data-ask="${esc(a.q)}">${esc(a.q)}</button>`).join('')}</div>`:''}</div>`}
 function botOld(f,alts){return`<div class="mb b"><h4>${esc(f.q)}</h4><ul>${f.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${alts&&alts.length?`<div class="alt">Related: ${alts.map(a=>`<a href="#" data-ask="${esc(a.q)}" style="color:var(--gold2)">${esc(a.q)}</a>`).join(' · ')}</div>`:''}</div>`}
-function logQ(q,m){if(!/^https:\/\/script\.google\.com\//.test(S.coachLog||''))return;try{fetch(S.coachLog,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({q:String(q).slice(0,300),m:m||''})}).catch(()=>{})}catch{}}
+function logQ(q,m,t,v){if(!/^https:\/\/script\.google\.com\//.test(S.coachLog||''))return;try{fetch(S.coachLog,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t:t||'q',q:String(q).slice(0,300),m:m||'',v:v||''})}).catch(()=>{})}catch{}}
+let lastQ=null;
 function say(q){q=String(q||'').trim();if(!q)return;const m=$('chm');const sg=m.querySelector('.sug');if(sg)sg.remove();m.insertAdjacentHTML('beforeend',`<div class="row u"><div class="mb u">${esc(q)}</div></div>`);
- const r=match(q),top=r[0];let h;const isAsk=(S.faq||[]).some(f=>f.q===q);if(!isAsk)logQ(q,top&&top.sc>=2.5?top.f.q:'');
+ const r=match(q),top=r[0];let h;const isAsk=(S.faq||[]).some(f=>f.q===q);
+ if(!isAsk){logQ(q,top&&top.sc>=2.5?top.f.q:'');lastQ={q,weak:!top||top.sc<5,at:Date.now(),m:top&&top.sc>=2.5?top.f.q:''}}
+ else if(lastQ&&lastQ.weak&&Date.now()-lastQ.at<180000&&q!==lastQ.m){const key=toks(lastQ.q).join(' ');if(key){LEARN[key]=q;try{localStorage.setItem('ffLearn',JSON.stringify(LEARN))}catch{};logQ(lastQ.q,q,'learn')}lastQ=null}
  if(!top||top.sc<2.5){const sm=(S.faq||[]).find(f=>f.k.includes('dont know'));h=`<div class="mb b pro"><div class="tt">No matching topic yet</div><p class="ps">Try rephrasing, or choose a topic below.</p>${/^https:/.test(S.coachLog||'')?'<p class="ps">I’ve passed this question to the team so an answer can be added.</p>':''}${sm?`<p class="ps"><b>Safe response:</b> ${esc(sm.a[0].replace(/^The SMART way:\s*/,''))}</p>`:''}</div>`}
  else h=bot(top.f,r.slice(1,3).filter(x=>x.sc>=2.5).map(x=>x.f));
  m.insertAdjacentHTML('beforeend','<div class="row" id="typ"><div class="ba"></div><div class="typing"><span></span><span></span><span></span></div></div>');setTimeout(()=>{const t=$('typ');if(t)t.remove();m.insertAdjacentHTML('beforeend','<div class="row"><div class="ba"></div>'+h+'</div>');const us=m.querySelectorAll('.row.u');const lu=us[us.length-1];m.scrollTop=lu?lu.offsetTop-m.offsetTop-8:m.scrollHeight;if(!$('chips').childElementCount)$('chips').innerHTML=(S.faq||[]).map(f=>`<button type="button" data-ask="${esc(f.q)}">${esc(f.q)}</button>`).join('')},800);m.scrollTop=m.scrollHeight}
@@ -610,6 +618,7 @@ function openChat(){const m=$('chm');$('chn').textContent=(S.faq||[]).length;
   m.innerHTML=`<div class="wel"><b>Hi, I’m Eagle.</b><span>Tell me what your prospect said, or choose a common objection below.</span></div><div class="sug"><div class="sh2">Common objections</div>${top.map(f=>`<button type="button" data-ask="${esc(f.q)}"><span>${esc(f.q)}</span><i>›</i></button>`).join('')}</div>`}
  $('chips').innerHTML='';}
 $('chf').addEventListener('submit',e=>{e.preventDefault();const v=$('chi').value;$('chi').value='';say(v)});
+document.addEventListener('click',e=>{const fb=e.target.closest('[data-fb]');if(fb){const box=fb.parentElement,fq=box.dataset.fq,v=fb.dataset.fb;logQ(lastQ&&lastQ.m===fq?lastQ.q:fq,fq,'fb',v);box.innerHTML=v==='up'?'<span>Thanks — glad it helped.</span>':'<span>Thanks — noted. Try rephrasing, or pick a related topic.</span>';return}});
 document.addEventListener('click',e=>{if(e.target.closest('#coachc')){location.hash='coach';return}const a=e.target.closest('[data-ask]');if(a){e.preventDefault();say(a.dataset.ask);return}if(e.target.closest('#chclr')){$('chm').innerHTML='';$('chi').value='';openChat();toast('Chat cleared')}});openChat();
 function render(){badge();strip();car();agenda();links();nextUp();inst();soon();$('calall').innerHTML=PWA?'<a class="rem" href="cal/all.ics" style="min-height:40px;font-size:14px">⏰ Add all events + reminders to my calendar</a>':'';promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
 function route(){const v=(location.hash||'#upcoming').slice(1);const ok=['upcoming','calendar','flyers','coach','topics'].includes(v)?v:'upcoming';
