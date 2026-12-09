@@ -217,7 +217,8 @@ body.oncoach main.wrap{padding-top:calc(8px + env(safe-area-inset-top));padding-
 .chh .av{width:44px;height:44px;border-radius:50%;flex:none;border:2px solid var(--gold);background:#0e1a3a center/cover;background-image:var(--eagle)}
 .chh .nm b{display:block;font-size:17px;line-height:1.2}.chh .nm span{font-size:12px;color:var(--mut)}
 .chh .nm i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fcf7f;margin-right:5px;vertical-align:1px}.chh .nm em{font-style:normal}
-.chh button{margin-left:auto;width:42px;min-height:42px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+.chh button{margin-left:auto;min-height:38px;padding:0 14px;border-radius:10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);background:#121d44;border:1px solid #2c3a6c}
+.chh button:active{background:#1b2a5c}
 .chm{flex:1;overflow:auto;padding:16px 2px 8px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain;scroll-behavior:smooth}
 .row{display:flex;gap:8px;align-items:flex-end}.row.u{justify-content:flex-end}
 .row .ba{width:28px;height:28px;border-radius:50%;flex:none;border:1.5px solid var(--gold);background:#0e1a3a center/cover;background-image:var(--eagle)}
@@ -318,7 +319,7 @@ input,textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border
   <div class="fnav"><button id="fp" aria-label="Previous flyer">‹</button><button id="fn" aria-label="Next flyer">›</button></div>
  </section>
  <section id="s-coach" class="hide">
-  <div id="chat"><div class="chh"><div class="av"></div><div class="nm"><b>Objection Coach</b><span><i></i>Based on team training · <em id="chn"></em> topics</span></div><button id="chclr" type="button" aria-label="New chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div><div class="chm" id="chm"></div><div class="chips" id="chips"></div><form class="chf" id="chf"><input id="chi" placeholder="What did your prospect say?" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send" class="snd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
+  <div id="chat"><div class="chh"><div class="av"></div><div class="nm"><b>Objection Coach</b><span><i></i>Based on team training · <em id="chn"></em> topics</span></div><button id="chclr" type="button" aria-label="Clear chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Clear</button></div><div class="chm" id="chm"></div><div class="chips" id="chips"></div><form class="chf" id="chf"><input id="chi" placeholder="What did your prospect say?" autocomplete="off" enterkeyhint="send"><button type="submit" aria-label="Send" class="snd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
  </section>
  <section id="s-topics" class="hide">
   <h2>Business Resources</h2>
@@ -608,7 +609,7 @@ function openChat(){const m=$('chm');$('chn').textContent=(S.faq||[]).length;
   m.innerHTML=`<div class="wel"><b>How can I help?</b><span>Type what your prospect said, or choose a common objection.</span></div><div class="sug"><div class="sh2">Common objections</div>${top.map(f=>`<button type="button" data-ask="${esc(f.q)}"><span>${esc(f.q)}</span><i>›</i></button>`).join('')}</div>`}
  $('chips').innerHTML='';}
 $('chf').addEventListener('submit',e=>{e.preventDefault();const v=$('chi').value;$('chi').value='';say(v)});
-document.addEventListener('click',e=>{if(e.target.closest('#coachc')){location.hash='coach';return}const a=e.target.closest('[data-ask]');if(a){e.preventDefault();say(a.dataset.ask);return}if(e.target.id==='chclr'){$('chm').innerHTML='';openChat()}});openChat();
+document.addEventListener('click',e=>{if(e.target.closest('#coachc')){location.hash='coach';return}const a=e.target.closest('[data-ask]');if(a){e.preventDefault();say(a.dataset.ask);return}if(e.target.closest('#chclr')){$('chm').innerHTML='';$('chi').value='';openChat();toast('Chat cleared')}});openChat();
 function render(){badge();strip();car();agenda();links();nextUp();inst();soon();$('calall').innerHTML=PWA?'<a class="rem" href="cal/all.ics" style="min-height:40px;font-size:14px">⏰ Add all events + reminders to my calendar</a>':'';promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
 function route(){const v=(location.hash||'#upcoming').slice(1);const ok=['upcoming','calendar','flyers','coach','topics'].includes(v)?v:'upcoming';
  for(const s of['upcoming','calendar','flyers','coach','topics'])$('s-'+s).classList.toggle('hide',s!==ok);
