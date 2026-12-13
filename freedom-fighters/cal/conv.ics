@@ -3,20 +3,25 @@ VERSION:2.0
 PRODID:-//Freedom Fighters//Upcoming Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Summer Entrepreneurship Convention
+X-WR-CALNAME:T1G Summer Entrepreneurship Convention 2027
 BEGIN:VEVENT
 UID:e-conv@freedom-fighters
-DTSTAMP:20261213T072842Z
-SUMMARY:Summer Entrepreneurship Convention
+DTSTAMP:20261213T073048Z
+SUMMARY:T1G Summer Entrepreneurship Convention 2027
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270215
 LOCATION:NCC Canberra
-DESCRIPTION:Team 1 Global — connect\, learn\, grow\, celebrate.\nMore: 
- https://khatri-santosh.github.io/freedom-fighters/
+DESCRIPTION:Kick off 2027 with a weekend of connection\, inspiration\, gr
+ owth and impact. Exclusive guest speakers: founders Emerald David & Esthe
+ r Zhang from Edmonton\, Canada\, sharing their journey building a family 
+ business. Three days to recharge your vision\, elevate your thinking and 
+ strengthen relationships. Early bird tickets are live — don't leave it 
+ to the last minute.\nMore: https://khatri-santosh.github.io/freedom-fight
+ ers/
 URL:https://khatri-santosh.github.io/freedom-fighters/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Summer Entrepreneurship Convention is tomorrow
+DESCRIPTION:T1G Summer Entrepreneurship Convention 2027 is tomorrow
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
