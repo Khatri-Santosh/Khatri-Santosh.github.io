@@ -101,6 +101,8 @@ section>h2{font-size:22px;margin:4px 0 14px}
 #pop .in{padding:16px 18px 18px;display:grid;gap:7px;font-size:15px}
 #pop h2{font-size:21px}#pop .w{font-weight:600;color:var(--gold2)}#pop p{margin:0}
 #pop ul{margin:0;padding-left:18px}
+#pop .pv{width:100%;border-radius:12px;background:#000;display:block;max-height:40vh}
+#pop .vl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
 #pop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #pop .xx{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;background:#0a1330e6;color:#fff;border:2px solid var(--gold);border-radius:99px;width:44px;height:44px;padding:0;font-size:18px;box-shadow:0 4px 14px #0008}
 .rem{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--gold);color:#1a1405;font-weight:700;text-decoration:none}
@@ -419,17 +421,18 @@ const remBtn=(id,timed)=>PWA?`<a class="rem" href="cal/${esc(id)}.ics">⏰ ${tim
 const imgOf=id=>{const f=S.flyers.find(x=>x.id===id);return f&&String(f.img).startsWith('data:image/')?f.img:''};
 const zoomBtn=z=>/^https:\/\//.test(z||'')?`<a class="zoom" href="${esc(z)}" target="_blank" rel="noopener">Join on Zoom</a><button class="cpz" data-copy="${esc(z)}" style="min-height:44px">Copy Zoom link</button>`:'';
 function openPop(key){
- const[t,id]=key.split(':');let img='',h='';
- if(t==='e'){const e=S.events.find(x=>x.id===id);if(!e)return;img=imgOf(e.flyer);
+ const[t,id]=key.split(':');let img='',h='',vid='';
+ if(t==='e'){const e=S.events.find(x=>x.id===id);if(!e)return;img=imgOf(e.flyer);vid=/^v\/[\w-]+\.mp4$/.test(e.video||'')?`<video class="pv" controls playsinline preload="none" ${/^v\/[\w-]+\.jpg$/.test(e.poster||'')?`poster="${esc(e.poster)}"`:''}><source src="${esc(e.video)}" type="video/mp4"></video>`:'';
   const when=fmt(e.date)+(e.end?' – '+fmt(e.end):'');const d=pd(e.date);
   h=`<h2>${esc(e.title)}</h2><div class="w">${esc(DAYS[d.getDay()])}, ${esc(when)}${e.time?' · '+esc(e.time):''}</div>${e.place?`<p>📍 ${esc(e.place)}</p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}${e.tag?`<div><span class="tag">${esc(e.tag)}</span></div>`:''}<div class="acts">${/^https:\/\//.test(e.link||'')?`<a class="zoom" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.linkText||'Open link')}</a><button class="cpz" data-copy="${esc(e.link)}" style="min-height:44px">Copy link</button>`:''}${e.span?'':remBtn(e.id,tms(e.time).length>0)}</div>`}
  if(t==='w'){const w=(S.weekly||[]).find(x=>x.id===id);if(!w)return;const wx=wkNow(w);img=imgOf(wx&&wx.flyer||w.flyer);const n=nextOcc(w);
   h=`<h2>${esc(w.title)}</h2>${wx?`<div class="w">🌟 This week · ${esc(DAYS[pd(wx.date).getDay()])} ${esc(fmt(wx.date))}${wx.time?' · '+esc(wx.time):''}</div><p><b>${esc(wx.title)}</b></p>${wx.place?`<p>📍 ${esc(wx.place)}</p>`:''}${wx.note?`<p>${esc(wx.note)}</p>`:''}<hr style="border:0;border-top:1px solid var(--line);width:100%;margin:6px 0">`:''}<div class="w">Every ${esc(DAYS[+w.dow])} · ${esc(w.time)}</div>${n?`<p>Next: ${esc(DAYS[n.getDay()])} ${esc(fmt(iso(n)))}</p>`:''}${w.place?`<p>📍 ${esc(w.place)}</p>`:''}${w.dress?`<p>Dress code: ${esc(w.dress)}</p>`:''}${w.skipLast?`<p>No session on the last ${esc(DAYS[+w.dow])} of the month.</p>`:''}${(w.about||[]).length?`<ul>${w.about.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}<div class="acts">${remBtn(w.id,true)}${zoomBtn(w.zoom)}</div>`}
  if(t==='f'){const f=S.flyers.find(x=>x.id===id);if(!f)return;img=imgOf(id);h=`<h2>${esc(f.title)}</h2><p class="note">Posted ${esc(fmt(f.date))}</p>`}
  if(t==='p'){const p=S.promo;img=imgOf(p.flyer);h=`<h2>${esc(p.title)}</h2><div class="w">${esc(p.when)}</div><p>${esc(p.blurb)}</p><ul>${(p.criteria||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="note">Qualify ${esc(fmt(p.qStart))} – ${esc(fmt(p.qEnd))}</p>`}
- $('popc').innerHTML=`<button class="xx" id="popx" aria-label="Close">✕</button>${img?`<img src="${esc(img)}" alt="">`:''}<div class="in">${h}<div class="acts"><button id="popc2">Close</button></div></div>`;
+ $('popc').innerHTML=`<button class="xx" id="popx" aria-label="Close">✕</button>${img?`<img src="${esc(img)}" alt="">`:''}<div class="in">${vid?`<div class="vl">Watch the promo</div>${vid}`:''}${h}<div class="acts"><button id="popc2">Close</button></div></div>`;
  $('pop').showModal();$('pop').scrollTop=0;
 }
+$('pop').addEventListener('close',()=>{const v=$('pop').querySelector('video');if(v)v.pause()});
 $('pop').addEventListener('click',e=>{if(e.target===$('pop')||e.target.id==='popx'||e.target.id==='popc2')$('pop').close()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.open){e.preventDefault();openPop(e.target.dataset.open)}});
 function nextUpOld(){

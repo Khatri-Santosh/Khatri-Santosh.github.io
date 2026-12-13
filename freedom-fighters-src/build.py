@@ -44,5 +44,6 @@ open(OUT+'index.html','w').write(h)
 for f in ['thumb.png','share.png','share.jpg','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest','sw.js']:
     shutil.copy(f,OUT+f)
 s=re.search(r'<script id="app">(.*?)</script>',h,re.S).group(1);open('/tmp/app.js','w').write(s)
+shutil.copytree(str(pathlib.Path(__file__).resolve().parent/'media'),OUT+'v',dirs_exist_ok=True)
 import ics;ics.build(json.load(open('state.json')),OUT+'cal/',U)
 print('built',len(h)//1024,'KB')
