@@ -4,10 +4,10 @@
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EVERY=['2–4 Stories with a sticker (poll, slider, question or Add Yours)','Reply to every DM, Story reply and comment','Leave 10 real comments on accounts you like','Log your Story numbers on the Dashboard'];
 const DATED={
- '2026-12-15':{t:'Fix and set up',a:['Before 7pm: tap Mention on last night\'s coffee Story and add Oliver Brown','Open pinned posts #2 and #3 and send Claude their captions or dates','Story: Building Daily checklist (9–5 ✅ / gym ✅ / plan ✅)']},
+ '2026-12-15':{t:'Fix and set up',a:['Before 7pm: tap Mention on last night\'s coffee Story and add Oliver Brown','Open pinned posts #2 and #3 and send Claude their captions or dates','Story: Building Daily checklist (9–5 ✅ / gym ✅ / plan ✅)','8pm EW: capture 1 Story (stage or crowd) + write down 1 line from the speaker']},
  '2026-12-16':{t:'Profile day',a:['Name field: "Santosh | Sydney life + 9–5 / 5–9"','Rewrite bio: who you are · what you post · a call to action','Make a "Bali 2026" Highlight cover','Story teaser: poll "Guess where we\'re going for Christmas? ✈️"']},
  '2026-12-17':{t:'Countdown',a:['Story with a Countdown sticker: "Bali trip" (followers can set a reminder)','Charge the power bank; buy a waterproof phone pouch for the ATV and boat','Free up phone storage: you\'ll film a lot']},
- '2026-12-18':{t:'Ready to go',a:['Story: "1 day to go" (reshare your countdown)','Make a blank "6 days in Bali" carousel template in Canva','Download offline maps and music','Re-read the Bali shot list (Bali shots tab)']},
+ '2026-12-18':{t:'Ready to go',a:['Story: "1 day to go" (reshare your countdown)','Make a blank "6 days in Bali" carousel template in Canva','Download offline maps and music','Re-read the Bali shot list (Bali shots tab)','8pm FNH: team photo + 1 Story; tag the leaders so they can reshare']},
  '2026-12-19':{t:'Bali · Arrive',a:['Story: plane window + location sticker','Story: Building Daily checklist (Landed ✅ Checked in ✅ Sunset ✅)','Film a 3–5 sec sunset clip at Soleil / Suvaya / FINNS'],post:'p1'},
  '2026-12-20':{t:'Bali · Ubud adventure',a:['Film: ATV splash (slow-mo), zipline (buy the video), Cretya pool, Ulun Danu','5:30pm Bali: post the Ubud Reel from the car','Reply to comments for 15 min after posting'],post:'p2'},
  '2026-12-21':{t:'Bali · Gate of Heaven',a:['Film the mirror trick at Lempuyang for Stories','4pm Bali: post the Gate of Heaven carousel','Night Owl session: Story with the group (tag them)'],post:'p3'},
@@ -16,20 +16,20 @@ const DATED={
  '2026-12-24':{t:'Bali · Batur + fly home',a:['Plan 2–3 poses for the sunrise photographer','3:30pm Bali: post the Batur carousel','Airport Story: "Bye Bali" + question box "Where should we go next?"'],post:'p6'},
  '2026-12-25':{t:'Christmas',a:['6:30pm: post "Merry Christmas from us" and tag your partner','Story: Christmas wishes in your style'],post:'p7'},
  '2026-12-26':{t:'Rest + reply',a:['Reply to every Bali comment and DM','Pick the 10 best Bali photos for the guide carousel']},
- '2026-12-27':{t:'Kecak Reel',a:['7:30pm: post the Kecak fire dance Reel (original audio)'],post:'p8'},
+ '2026-12-27':{t:'Kecak Reel',a:['7:30pm: post the Kecak fire dance Reel (original audio)','8pm NBH: 15-sec "what I learned tonight" Story'],post:'p8'},
  '2026-12-28':{t:'Make the guide',a:['Build the "6 days in Bali" carousel in Canva (one slide a day)','Story: "Bali guide coming Tuesday 📌" teaser']},
- '2026-12-29':{t:'Growth post',a:['7:30pm: post the "6 days in Bali" guide carousel','Reshare it to Stories with "Save this for your trip 📌"'],post:'p9'},
+ '2026-12-29':{t:'Growth post',a:['7:30pm: post the "6 days in Bali" guide carousel','Reshare it to Stories with "Save this for your trip 📌"','8pm EW: speaker quote → quote card for Thursday\'s carousel'],post:'p9'},
  '2026-12-30':{t:'Results check',a:['Log views of every Bali post in the Story log / Your posts','Note which Bali post got the most saves and shares']},
  '2026-12-31':{t:'New Year',a:['6:30pm: post 2026 highlights → 2027 goals','Write your baseline row in the Tracker tab (followers, reach)'],post:'p10'}
 };
 const WEEK={ /* 0=Sun … 6=Sat, from January */
  1:{t:'Monday · plan + Story',a:['Check this week\'s 3 posts are drafted','Story: Building Daily checklist for the week ahead']},
- 2:{t:'Tuesday · Reel day',a:['7:30pm: post your Reel (Grow pillar)','Reply to every comment for 15 min after posting','Share the Reel to Stories with a poll']},
+ 2:{t:'Tuesday · Reel day + EW',a:['7:30pm: post your Reel (Grow pillar), then head to EW','8pm EW: 1 Story + write down the best line from the speaker','Reply to every comment for 15 min after posting','Share the Reel to Stories with a poll']},
  3:{t:'Wednesday · engage',a:['Story with a question box: ask your followers something','Spend 15 min commenting on Sydney and Nepali-in-Australia accounts']},
  4:{t:'Thursday · carousel day',a:['7:30pm: post your carousel (tips, a guide or lessons)','Reply for 15 min; reshare it to Stories with "Save this 📌"']},
- 5:{t:'Friday · weekend vibe',a:['Story: what\'s on this weekend (poll)','Catch up on all DMs']},
+ 5:{t:'Friday · FNH night',a:['8pm FNH: team photo + Story, tag the leaders','Story: what\'s on this weekend (poll)','Catch up on all DMs']},
  6:{t:'Saturday · create',a:['Film outdoors: 5–10 clips for next week\'s posts','Story from wherever you are, with a location sticker']},
- 0:{t:'Sunday · batch + post',a:['10am: 1-hour batch session (pick 3 ideas, film, edit, captions, drafts)','7:30pm: post your Reel or photo (Explore or Life)','Last Sunday of the month: Insights review + Tracker']}
+ 0:{t:'Sunday · batch + post + NBH',a:['8pm NBH: 15-sec "what I learned tonight" Story','10am: 1-hour batch session (pick 3 ideas, film, edit, captions, drafts)','7:30pm: post your Reel or photo (Explore or Life)','Last Sunday of the month: Insights review + Tracker']}
 };
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
 let off=0;

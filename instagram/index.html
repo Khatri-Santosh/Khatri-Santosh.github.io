@@ -255,6 +255,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
     <p class="note" style="margin-bottom:10px">Real photo examples with the text and sticker placed where they go. Pick 2–3 for tonight. <b>Add Yours</b> spreads furthest, because everyone who joins in shows your Story to their own followers.</p>
     <div class="shots" id="coffeeGrid"></div>
 
+    <h3 class="sub">🎤 FF events: content kit</h3>
+    <div class="card" id="ffKit"></div>
+
     <h3 class="sub">The Story formula for any outing</h3>
     <div class="card"><ol style="padding-left:18px;display:grid;gap:6px">
       <li><b>Arrive:</b> the sign or entrance, plus a location sticker and an @mention of the place.</li>
@@ -338,8 +341,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
 
 <script src="mocks.js?v=4"></script>
 <script src="ideas.js?v=3"></script>
-<script src="dash.js?v=11"></script>
-<script src="daily.js?v=2"></script>
+<script src="dash.js?v=12"></script>
+<script src="daily.js?v=4"></script>
 <script>
 /* ---------- storage (per device, best-effort) ---------- */
 const KEY='sanIotaIG.v1';
@@ -480,6 +483,18 @@ function renderLog(){const el=document.getElementById('storyLog');if(!el)return;
   <div><div class="note" style="font-weight:700;color:var(--pink)">Improve next time</div><ul style="padding-left:18px;font-size:13px">${l.fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
   <p style="margin-top:8px;font-size:13px"><b>Next:</b> ${esc(l.next)}</p></div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">');}
 
+
+const FF_KIT=[
+ {n:'Stage Story (every function)',when:'EW Tue · FNH Fri · NBH Sun, 8pm',how:'One 5-sec clip of the stage or the room filling up, with a location sticker. Add a poll: "Have you been to one of these?"',text:'Tuesday nights = growth nights ✅'},
+ {n:'Speaker quote card (carousel)',when:'Write it on Thursday from Tuesday\'s line',how:'Write down the single best line from the speaker. Next day, put it on a clean navy-and-gold card (your FF branding) with a photo of the room on slide 2.',text:'One line from tonight that I\'m taking into the week.\n\n[speaker line]\n\nWhat\'s the best advice you heard this year? 👇\n\n#growth #mindset #sydney #nepal #life'},
+ {n:'"What I learned tonight" talking Reel',when:'Sunday after NBH',how:'15–30 sec to camera in the car or at home: 3 lessons from the week\'s functions. Add on-screen captions.',text:'Three things I learned this week.\n.\n#growth #learning #sydney #nepal'},
+ {n:'Team photo + collab post',when:'FNH, once a month',how:'Group photo at the end of the night. Post as a carousel and invite 1–2 leaders as collaborators so it shows on their profiles too.',text:'Some bonds are not born. They are built. 🤝\n.\n#team #growth #sydney #nepal'},
+ {n:'Conference recap Reel',when:'Any big event (Summit, JYT, Night Owl)',how:'Montage: arrival → crowd → stage → your notes → team photo, 15–20 sec on trending audio. Your Summit carousel got 1,731 views, above your 1.4K benchmark.',text:'Rooms like this change how you think. 🔥\n.\n#summit #leadership #growth #sydney #nepal'},
+ {n:'Building Daily: function night',when:'Any function night',how:'Your checklist Story on a photo from the night.',text:'9–5 done ✅\nGym done ✅\nEW done ✅\n\nThe 5–9 builds the future.\n\nBuilding Daily ┃ Mind\n┃ Work\n┃ Vision'}
+];
+function renderFF(){const el=document.getElementById('ffKit');if(!el)return;
+ el.innerHTML=`<p class="note" style="margin-bottom:8px">Your weekly functions are 3 ready-made content nights. <b>Before posting:</b> ask people before showing their faces, and don't post income or earnings claims. Keep it about growth, learning and team.</p>`+FF_KIT.map((k,i)=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(k.n)}</b><div class="note">${esc(k.when)}</div></div><button class="btn ghost" data-ctext="${esc(k.text)}" style="padding:6px 11px;font-size:13px;flex:0 0 auto">Copy</button></div><p style="font-size:13px;margin-top:4px">${esc(k.how)}</p></div>`).join('');}
+
 /* ---------- render ---------- */
 let dayF='all';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -551,6 +566,7 @@ function render(){
   renderLog();
   renderDash();
   renderDaily();
+  renderFF();
 }
 function schedLi(p){const d=new Date(p.at);const [cls,lbl]=FMT[p.fmt];
   return `<li class="${S.done[p.id]?'isdone':''}">${chk(p.id)}<div class="d">${d.toLocaleDateString('en-AU',{weekday:'short',timeZone:p.at.endsWith('+08:00')?'Asia/Makassar':'Australia/Sydney'})}<b>${p.at.slice(8,10)} Dec</b></div><div class="t"><b><span class="tag ${cls}">${lbl}</span>${esc(p.title)}</b><span>${esc(p.when)}</span>${p.cap?`<div class="row" style="margin-top:6px"><button class="btn ghost" data-copy="${p.id}" style="padding:6px 11px;font-size:13px">Copy caption</button></div>`:''}</div></li>`}
