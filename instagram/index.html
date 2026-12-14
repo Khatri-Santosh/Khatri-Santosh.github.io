@@ -162,6 +162,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
 
 <nav class="views"><div class="wrap" role="tablist">
   <button role="tab" data-v="dash" aria-selected="true">Dashboard</button>
+  <button role="tab" data-v="story">Stories &amp; reach</button>
   <button role="tab" data-v="shots">Bali shots</button>
   <button role="tab" data-v="sched">Post schedule</button>
   <button role="tab" data-v="plan">6-month plan</button>
@@ -189,6 +190,48 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
       <li><b>Share to Stories</b> with a poll, quiz or question sticker.</li>
       <li><b>Reply to every comment</b> for 15 minutes and comment on 10 accounts you like.</li>
     </ol></div>
+  </section>
+
+  <!-- STORIES & REACH -->
+  <section class="view" id="v-story">
+    <h2 class="sec">Stories &amp; reach</h2>
+    <p class="lead">Your Story playbook for any day out, plus the hashtag, tag and settings rules that still work. Tick the frames as you post them.</p>
+
+    <h3 class="sub">Tonight · Mon 14 Dec · food outing</h3>
+    <div class="card"><ul class="todo" id="tonight"></ul>
+      <div class="row"><button class="btn ig" data-ct="foodcheck">Copy checklist story text</button></div>
+      <p class="note" style="margin-top:8px">Send the photos to Claude to get the checklist rendered on your photo as a 1080×1920 Story.</p>
+    </div>
+
+    <h3 class="sub">The Story formula for any outing</h3>
+    <div class="card"><ol style="padding-left:18px;display:grid;gap:6px">
+      <li><b>Arrive:</b> the sign or entrance, plus a location sticker and an @mention of the place.</li>
+      <li><b>Hero shot:</b> a 5–8 sec video close-up (steam, a cheese pull, the first bite, the view).</li>
+      <li><b>Interact:</b> a poll, emoji slider or quiz.</li>
+      <li><b>Your style:</b> a Building Daily ✅ checklist frame.</li>
+      <li><b>Close:</b> a rating slider or a question box ("Best place for ___ in Sydney? 👇").</li>
+    </ol><p class="note" style="margin-top:8px">Spread the frames across the evening, not all at once. Each new frame moves you back to the front of your followers' Story bar.</p></div>
+
+    <h3 class="sub">What gives a Story more reach</h3>
+    <div class="grid2">
+      <div class="card"><b>Biggest levers</b><ul style="padding-left:18px;margin-top:6px;display:grid;gap:4px">
+        <li>@mention the place and the people with you. They can reshare your Story with one tap.</li>
+        <li>Add a location sticker on at least one frame.</li>
+        <li>Use a poll, slider, quiz or question on every outing.</li>
+        <li>Reply to every Story reply. DM conversations help your reach the most.</li>
+      </ul></div>
+      <div class="card"><b>Hashtags (2026 rules)</b><ul style="padding-left:18px;margin-top:6px;display:grid;gap:4px">
+        <li><b>Posts and Reels:</b> 5 hashtags at most. Instagram enforces this limit.</li>
+        <li><b>Stories:</b> 1–2 at most. They add little reach; shrink them or hide them behind a GIF.</li>
+        <li>Be specific: #sydneyfood #nepaliinaustralia #sydneylife. Avoid broad ones like #love or #foodie.</li>
+      </ul></div>
+    </div>
+
+    <h3 class="sub">Settings to switch on (once)</h3>
+    <div class="card"><ul class="todo" id="settings"></ul></div>
+
+    <h3 class="sub">Your caption style: copy a template</h3>
+    <div class="card" id="styles"></div>
   </section>
 
   <!-- SHOTS -->
@@ -334,6 +377,24 @@ const IDEAS={
 };
 const MONTHS=['Baseline (31 Dec)','Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027'];
 
+
+const TONIGHT=['Arrival: sign or entrance + location sticker + @mention the restaurant','Food close-up: 5–8 sec video near warm light','Poll or emoji slider ("Momo or burger?" / "How hungry am I? 🤤")','Building Daily checklist frame (copy the text below)','Close: "Rate this place 1–10" slider or "Best place to eat in Sydney? 👇"'];
+const SETTINGS=['Story replies from Everyone (Settings → Messages and story replies)','Allow sharing Stories to messages (Settings → Sharing and reuse)','Professional account Insights checked weekly','Spam comments hidden on old posts'];
+const CT={
+ foodcheck:"9–5 done ✅\nGym done ✅\nGood food done ✅\n\nWork hard. Eat well. Repeat.\n\nBuilding Daily ┃ Work\n┃ Rest\n┃ Repeat",
+ long:"[One-line opening statement]\n\n[One reflective motivational paragraph: growth, restart, never too late, keep moving forward.]\n\n[Optional: one short question 👇]\n\n#grow #restart #sydney #nepal #life",
+ medium:"[One flowing sentence about building the life of your dreams: health, growth, success, balance.]\n.",
+ short:"[One or two short poetic lines, e.g. Blessed. Eternity in a moment.]\n.",
+ check:"[Thing] done ✅\n[Thing] done ✅\n[Thing] done ✅\n\n[One short motivational line.]\n\nBuilding Daily ┃ Mind\n┃ Work\n┃ Vision"
+};
+const STYLES=[['long','Long post','Big moments, Reels, guides'],['medium','Medium post','Carousels, everyday wins'],['short','Short post','Moody photos, quick posts'],['check','Building Daily Story','Daily ✅ checklist Story']];
+function renderStory(){
+  const t=document.getElementById('tonight');if(!t)return;
+  t.innerHTML=TONIGHT.map((a,j)=>`<li class="${S.done['t'+j]?'isdone':''}">${chk('t'+j)}<span>${esc(a)}</span></li>`).join('');
+  document.getElementById('settings').innerHTML=SETTINGS.map((a,j)=>`<li class="${S.done['st'+j]?'isdone':''}">${chk('st'+j)}<span>${esc(a)}</span></li>`).join('');
+  document.getElementById('styles').innerHTML=STYLES.map(([k,n,u])=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${n}</b><div class="note">${u}</div></div><button class="btn ghost" data-ct="${k}" style="padding:6px 11px;font-size:13px">Copy</button></div><pre style="white-space:pre-wrap;font:13px/1.45 Inter;color:var(--muted);margin-top:6px">${esc(CT[k])}</pre></div>`).join('').replace('<div style="padding:10px 0;border-top:1px solid var(--line)">','<div style="padding:0 0 10px">');
+}
+
 /* ---------- render ---------- */
 let dayF='all';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -376,8 +437,9 @@ function render(){
   $('#tl').innerHTML=PHASES.map((p,i)=>`<div class="ph ${i===cur?'now':i<cur?'done':''}"><small>${p.m}</small><b>${p.name}</b></div>`).join('');
 
   // this week: next 7 days of posts
+  const tonightLi=(new Date(now)).toDateString()===new Date('2026-12-14T12:00:00+11:00').toDateString()?`<li><div class="d">Mon<b>14 Dec</b></div><div class="t"><b><span class="tag story">Stories</span>Food outing: 5-frame Story plan</b><span>Open the Stories &amp; reach tab</span><div class="row" style="margin-top:6px"><button class="btn ghost" data-go="story" style="padding:6px 11px;font-size:13px">Open plan</button></div></div></li>`:'';
   const wk=POSTS.filter(p=>{const t=new Date(p.at).getTime();return t>now-864e5&&t<now+7*864e5});
-  $('#weekList').innerHTML=wk.length?wk.map(schedLi).join(''):`<li><div class="t"><b>Tue, Thu, Sun · 7:30pm</b><span>Weekly rhythm: see Post schedule</span></div></li>`;
+  $('#weekList').innerHTML=tonightLi+(wk.length?wk.map(schedLi).join(''):`<li><div class="t"><b>Tue, Thu, Sun · 7:30pm</b><span>Weekly rhythm: see Post schedule</span></div></li>`);
 
   // schedule
   $('#schedList').innerHTML=POSTS.map(schedLi).join('');
@@ -399,6 +461,7 @@ function render(){
   $('#ideaList').innerHTML=Object.entries(IDEAS).map(([k,arr],i)=>`<div class="card"><h4 style="font-family:Fraunces,serif;font-size:19px;margin-bottom:4px">${k}</h4><ul class="todo">${arr.map((a,j)=>`<li class="${S.done['i'+i+'_'+j]?'isdone':''}">${chk('i'+i+'_'+j)}<span>${esc(a)}</span></li>`).join('')}</ul></div>`).join('');
 
   renderTracker();
+  renderStory();
 }
 function schedLi(p){const d=new Date(p.at);const [cls,lbl]=FMT[p.fmt];
   return `<li class="${S.done[p.id]?'isdone':''}">${chk(p.id)}<div class="d">${d.toLocaleDateString('en-AU',{weekday:'short',timeZone:p.at.endsWith('+08:00')?'Asia/Makassar':'Australia/Sydney'})}<b>${p.at.slice(8,10)} Dec</b></div><div class="t"><b><span class="tag ${cls}">${lbl}</span>${esc(p.title)}</b><span>${esc(p.when)}</span>${p.cap?`<div class="row" style="margin-top:6px"><button class="btn ghost" data-copy="${p.id}" style="padding:6px 11px;font-size:13px">Copy caption</button></div>`:''}</div></li>`}
@@ -430,6 +493,7 @@ function renderTracker(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-go]');if(!b)return;
   if(b.dataset.t){toggle(b.dataset.t);return}
+  if(b.dataset.ct){copy(CT[b.dataset.ct]);return}
   if(b.dataset.copy){const p=POSTS.find(p=>p.id===b.dataset.copy);if(p)copy(p.cap);return}
   if(b.dataset.day){dayF=b.dataset.day;render();return}
   const v=b.dataset.v||b.dataset.go;
