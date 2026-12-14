@@ -214,6 +214,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
       <p class="note" style="margin-top:4px">Send the photos to Claude to get the checklist rendered on your photo as a 1080×1920 Story.</p>
     </div>
 
+    <h3 class="sub">📒 Story log + review</h3>
+    <div class="card" id="storyLog"></div>
+
     <h3 class="sub">🍽️ Tonight's food Story ideas</h3>
     <p class="note" style="margin-bottom:10px">Real photo examples with the text and stickers placed where they go. Photos: Unsplash (free to use).</p>
     <div class="shots" id="foodGrid"></div>
@@ -399,7 +402,8 @@ const IDEAS={
 const MONTHS=['Baseline (31 Dec)','Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027'];
 
 
-const TONIGHT=['☕ Café arrival: sign or cup in hand + location sticker + @mention the café','☕ Coffee hero: 5 sec video of the pour or latte art close-up + music sticker','☕ Poll: "Coffee after 5pm: yes or no?"','🍽️ Restaurant arrival: sign or table + location sticker + @mention the restaurant','🍽️ Food close-up: 5–8 sec video near warm light (steam, first bite)','✅ Building Daily checklist frame (copy the text below)','🍽️ Close: "Rate this place 1–10" slider or "Best place to eat in Sydney? 👇"'];
+const TONIGHT=['☕ Café arrival: sign or cup in hand + location sticker + @mention the café','☕ Coffee hero: 5 sec video of the pour or latte art close-up + music sticker','☕ Poll or Add Yours: "Your coffee order? ☕" (bright photo)','🍽️ Restaurant arrival: sign or table + location sticker + @mention the restaurant','🍽️ Food close-up: 5–8 sec video near warm light (steam, first bite)','✅ Building Daily checklist frame (copy the text below)','🍽️ Close: "Rate this place 1–10" slider or "Best place to eat in Sydney? 👇"'];
+const POSTED={t0:'Posted 7:13pm · location ✓, @mention still to add',t1:'Posted 7:13pm · latte art + music "Perfect cup of coffee"'};
 const SETTINGS=['Story replies from Everyone (Settings → Messages and story replies)','Allow sharing Stories to messages (Settings → Sharing and reuse)','Professional account Insights checked weekly','Spam comments hidden on old posts'];
 const CT={
  foodcheck:"9–5 done ✅\nCoffee done ✅\nGood food done ✅\n\nWork hard. Refuel. Repeat.\n\nBuilding Daily ┃ Work\n┃ Refuel\n┃ Repeat",
@@ -411,7 +415,7 @@ const CT={
 const STYLES=[['long','Long post','Big moments, Reels, guides'],['medium','Medium post','Carousels, everyday wins'],['short','Short post','Moody photos, quick posts'],['check','Building Daily Story','Daily ✅ checklist Story']];
 function renderStory(){
   const t=document.getElementById('tonight');if(!t)return;
-  t.innerHTML=TONIGHT.map((a,j)=>`<li class="${S.done['t'+j]?'isdone':''}">${chk('t'+j)}<span>${esc(a)}</span></li>`).join('');
+  t.innerHTML=TONIGHT.map((a,j)=>{const k='t'+j,pd=POSTED[k];return `<li class="${S.done[k]&&!pd?'isdone':''}">${pd?'<i class="chk on" style="font-style:normal">✓</i>':chk(k)}<span>${esc(a)}${pd?`<br><b class="pill2" style="background:var(--mint);color:var(--green);margin-top:4px">${esc(pd)}</b>`:''}</span></li>`}).join('');
   document.getElementById('settings').innerHTML=SETTINGS.map((a,j)=>`<li class="${S.done['st'+j]?'isdone':''}">${chk('st'+j)}<span>${esc(a)}</span></li>`).join('');
   document.getElementById('styles').innerHTML=STYLES.map(([k,n,u])=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>${n}</b><div class="note">${u}</div></div><button class="btn ghost" data-ct="${k}" style="padding:6px 11px;font-size:13px">Copy</button></div><pre style="white-space:pre-wrap;font:13px/1.45 Inter;color:var(--muted);margin-top:6px">${esc(CT[k])}</pre></div>`).join('').replace('<div style="padding:10px 0;border-top:1px solid var(--line)">','<div style="padding:0 0 10px">');
 }
@@ -430,6 +434,19 @@ function renderIdeaCards(){
   return `<h3 class="sub">${lab[pl]}</h3><div class="shots">${arr.map((c,j)=>{const id='i'+pi+'_'+j;
    return `<article class="shot ${c.r==='45'?'ratio45':'story916'} ${S.done[id]?'isdone':''}"><div class="pic">${PHOTOPIC({r:c.r,photo:c.photo,o:c.o,kind:c.kind})}<span class="badge">${esc(c.fmt)}</span><span class="done">${chk(id)}</span></div><div class="body"><h4>${esc(c.name)}</h4><dl><dt>How</dt><dd>${esc(c.how)}</dd></dl><div class="capbox">${esc(c.cap)}</div><div class="acts"><button class="btn ig" data-ctext="${esc(c.cap)}">Copy caption</button></div>${credit(c.photo)}</div></article>`}).join('')}</div>`}).join('');
 }
+
+
+const STORY_LOG=[
+ {when:'Mon 14 Dec · 7:13pm',where:'Oliver Brown, Strathfield',what:'Latte art from above, laptop corner. Text: "9-5 done ✅ / 5-9 starts now ☕💻". Music: Universal Purple Cheese, "Perfect cup of coffee". Location sticker.',
+  good:['On-brand 9–5 / 5–9 text in your style','Music sticker (helps people stay on the Story)','Location sticker: Oliver Brown Strathfield','Latte art is the hero of the shot'],
+  fix:['Photo is darker and zoomed in, so the cup is cut off on the left. Pinch out and use the brighter shot','No @mention yet: tap Mention on the posted Story and add Oliver Brown (only a mention lets them reshare you)','Nothing to tap: add a poll, slider or Add Yours on the next frame'],
+  next:'In 10–15 min: bright photo + Add Yours "Your coffee order? ☕". In about 1 hour: check Activity for views and reply to every DM.'}
+];
+function renderLog(){const el=document.getElementById('storyLog');if(!el)return;
+ el.innerHTML=STORY_LOG.map(l=>`<div><b>${esc(l.when)}</b> · <span class="note">${esc(l.where)}</span><p style="margin:6px 0;font-size:14px">${esc(l.what)}</p>
+  <div class="grid2" style="gap:10px"><div><div class="note" style="font-weight:700;color:var(--green)">What worked</div><ul style="padding-left:18px;font-size:13px">${l.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div><div class="note" style="font-weight:700;color:var(--pink)">Improve next time</div><ul style="padding-left:18px;font-size:13px">${l.fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <p style="margin-top:8px;font-size:13px"><b>Next:</b> ${esc(l.next)}</p></div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">');}
 
 /* ---------- render ---------- */
 let dayF='all';
@@ -473,7 +490,7 @@ function render(){
   $('#tl').innerHTML=PHASES.map((p,i)=>`<div class="ph ${i===cur?'now':i<cur?'done':''}"><small>${p.m}</small><b>${p.name}</b></div>`).join('');
 
   // this week: next 7 days of posts
-  const tonightLi=(new Date(now)).toDateString()===new Date('2026-12-14T12:00:00+11:00').toDateString()?`<li><div class="d">Mon<b>14 Dec</b></div><div class="t"><b><span class="tag story">Stories</span>Coffee, then food: 7-frame Story plan</b><span>Open the Stories &amp; reach tab</span><div class="row" style="margin-top:6px"><button class="btn ghost" data-go="story" style="padding:6px 11px;font-size:13px">Open plan</button></div></div></li>`:'';
+  const tonightLi=(new Date(now)).toDateString()===new Date('2026-12-14T12:00:00+11:00').toDateString()?`<li><div class="d">Mon<b>14 Dec</b></div><div class="t"><b><span class="tag story">Stories</span>Coffee, then food: 7-frame Story plan</b><span>Coffee Story posted 7:13pm ✓ · next: Add Yours, then dinner</span><div class="row" style="margin-top:6px"><button class="btn ghost" data-go="story" style="padding:6px 11px;font-size:13px">Open plan</button></div></div></li>`:'';
   const wk=POSTS.filter(p=>{const t=new Date(p.at).getTime();return t>now-864e5&&t<now+7*864e5});
   $('#weekList').innerHTML=tonightLi+(wk.length?wk.map(schedLi).join(''):`<li><div class="t"><b>Tue, Thu, Sun · 7:30pm</b><span>Weekly rhythm: see Post schedule</span></div></li>`);
 
@@ -499,6 +516,7 @@ function render(){
   renderTracker();
   renderStory();
   renderCoffee();
+  renderLog();
 }
 function schedLi(p){const d=new Date(p.at);const [cls,lbl]=FMT[p.fmt];
   return `<li class="${S.done[p.id]?'isdone':''}">${chk(p.id)}<div class="d">${d.toLocaleDateString('en-AU',{weekday:'short',timeZone:p.at.endsWith('+08:00')?'Asia/Makassar':'Australia/Sydney'})}<b>${p.at.slice(8,10)} Dec</b></div><div class="t"><b><span class="tag ${cls}">${lbl}</span>${esc(p.title)}</b><span>${esc(p.when)}</span>${p.cap?`<div class="row" style="margin-top:6px"><button class="btn ghost" data-copy="${p.id}" style="padding:6px 11px;font-size:13px">Copy caption</button></div>`:''}</div></li>`}
