@@ -3,8 +3,12 @@
    Story numbers come from the Story log: seeded entries + ones Santosh adds on his phone (saved in this browser). */
 (function(){
 const FEED_ASOF='15 Dec 2026';
+const VIEWS={"p/DfS69x5E5IB": 1100, "reel/Ddql6dMz9Ss": 855, "p/DbK9-H_k9C-": 1152, "p/DaVLYadzoLy": 1891, "p/DZPh1nEE2iF": 1646};
+/* Pinned posts Santosh boosted (seen in his grid; which captions they are is not confirmed yet) */
+const BOOSTED_PINNED=[{slot:'Pinned #2',views:174000},{slot:'Pinned #3',views:119000}];
+const GRID_OTHER=[{what:'Pinned #1 (photo, two people seated)',views:2418},{what:'Summit carousel',views:1731},{what:'"I Love You Forever" Reel',views:1224}];
 const FEED=[["2026-11-03","Carousel","Smile is free, confidence is earned.",6,"p/DfS69x5E5IB"],["2026-09-24","Reel","Life when I'm offline 🌅",2,"reel/Ddql6dMz9Ss"],["2026-07-24","Carousel","Standing tall, no matter what's behind me 😎",4,"p/DbK9-H_k9C-"],["2026-07-03","Photo","Wifey ❤️",5,"p/DaVLYadzoLy"],["2026-06-06","Carousel","Shift happens. Better when the sun is out.",21,"p/DZPh1nEE2iF"],["2026-05-10","Reel","Discipline > Motivation 🧠⚡",7,"reel/DYKGGEOzT5Z"],["2026-04-08","Reel","9-5 pays the bills. 5-9 builds the dream.",8,"reel/DW31uEwkxVx"],["2026-02-20","Photo","In love, and working on dreams together",6,"p/DU-NotliUT8"],["2026-01-24","Carousel","Another casual click 📸",8,"p/DT5GdZtkwzL"],["2025-09-29","Carousel","Vision without execution is delusion.",6,"p/DPLw9OyE8-i"],["2025-09-10","Reel","Don't limit yourself ✨",6,"reel/DObNo3Hk0ob"],["2025-08-24","Reel","From different ships to same boat now 📈",4,"reel/DNumOpG5lMH"],["2025-08-17","Reel","The only way to do great work is to love what you do",3,"reel/DNb8e0ETDM8"],["2025-05-17","Carousel","💚 ✨",1,"p/DJwkNLuTk2O"],["2024-08-22","Reel","Blessed 😇",5,"reel/C--Xy1CyVFm"],["2024-08-18","Reel","Retirement is a choice ✨",0,"reel/C-zJtuaSSZF"],["2023-11-23","Reel","Everyday Everywhere a little bit better",8,"reel/Cz-mkGwLxyh"],["2023-10-29","Photo","💫✨",3,"p/Cy-Fg1eL9QS"],["2023-07-16","Reel","✅ Got ✍️",4,"reel/Cuvzg6LOWtI"],["2023-03-25","Reel","Tick Tick BOOM 💥",2,"reel/CqM0lPQs5A8"],["2023-02-23","Reel","Consistency is the key!",5,"reel/CpBhVajtb0X"],["2022-07-03","Photo","🕴😇😉",6,"p/Cfib_BiLjX-"],["2022-06-30","Carousel","❄️ ⛄️",3,"p/CfbgZJeJxWo"],["2022-06-01","Carousel","(no caption)",3,"p/CeP5zrdL1Ms"],["2022-05-09","Carousel","To travel is to take a journey into yourself 🍀",0,"p/CdVQKJSLLQE"]]
- .map(([d,t,c,n,u])=>({d,t,c,n,u:'https://www.instagram.com/'+u+'/'})).sort((a,b)=>a.d<b.d?-1:1);
+ .map(([d,t,c,n,u])=>({d,t,c,n,u:'https://www.instagram.com/'+u+'/',v:VIEWS[u]??null})).sort((a,b)=>a.d<b.d?-1:1);
 const SEED_STORIES=[{id:'seed1',d:'2026-12-14',time:'19:13',title:'Coffee at Oliver Brown: "9-5 done / 5-9 starts now"',views:49,likes:8,likesPlus:true,replies:null,sticker:'none',mention:false,location:true,music:true}];
 
 const C={ink:'#1c1424',muted:'#6a6172',grid:'#ece6ef',bar:'#b9a6c9',accent:'#e1306c',plum:'#4b1f5e',good:'#1f7a4d',warn:'#b45309'};
@@ -43,12 +47,15 @@ function insights(){
  const today=iso(new Date()), F=feedAll(), out=[];
  const since=daysBetween(F[F.length-1].d,today);
  const gaps=[];for(let i=1;i<F.length;i++)gaps.push(daysBetween(F[i-1].d,F[i].d));
- const O=org(F), nb=F.length-O.length;
+ const O=org(F), nb=F.length-O.length+BOOSTED_PINNED.length;
  const y=+today.slice(0,4), thisY=O.filter(p=>+p.d.slice(0,4)===y), prevY=O.filter(p=>+p.d.slice(0,4)===y-1);
  const best=[...O].sort((a,b)=>b.n-a.n)[0];
  const yGaps=[];for(let i=1;i<F.length;i++)if(+F[i].d.slice(0,4)===y)yGaps.push(daysBetween(F[i-1].d,F[i].d));
  if(since>7)out.push(['bad','⏳',`<b>${since} days since your last feed post.</b> The algorithm shows new posts mainly to people who engaged recently, so a long gap restarts you from a smaller audience. Your Bali Reel on Sun 20 Dec ends this gap.`]);
  if(prevY.length)out.push([mean(thisY.map(p=>p.n))>=mean(prevY.map(p=>p.n))?'good':'bad','📈',`<b>${y} is your best year so far:</b> ${thisY.length} posts averaging ${fmt1(mean(thisY.map(p=>p.n)))} comments each, vs ${prevY.length} posts and ${fmt1(mean(prevY.map(p=>p.n)))} in ${y-1}. Without the one ${best.n}-comment post it's ${fmt1(mean(thisY.filter(p=>p!==best).map(p=>p.n)))}, still up.`]);
+ {const ov=[...O.filter(p=>p.v!=null).map(p=>p.v),...GRID_OTHER.map(g=>g.views)];if(ov.length){
+  const md=median(ov),bm=mean(BOOSTED_PINNED.map(b=>b.views));
+  out.splice(1,0,['','📊',`<b>Organic posts reach ${Math.min(...ov).toLocaleString()}–${Math.max(...ov).toLocaleString()} views (middle value ${Math.round(md).toLocaleString()}).</b> Your two boosted pinned posts show ${BOOSTED_PINNED.map(b=>Math.round(b.views/1000)+'K').join(' and ')}, about ${Math.round(bm/md)}× more. That's paid reach, so it's left out of every number here. Your real benchmark for a new post is about ${(Math.round(md/100)/10).toFixed(1)}K views.`]);}}
  out.unshift(nb?['','💸',`<b>${nb} boosted post${nb>1?'s':''} left out of the averages.</b> Paid reach isn't organic growth, so these numbers show only what your content earns by itself.`]:['bad','💸','<b>Did you boost any posts?</b> Tick them under "Your posts" below so the averages only count organic engagement.']);
  out.push(['','🗓️',`<b>You usually post about once a month.</b> The middle gap between posts in ${y} is ${median(yGaps)} days; the plan is every 2–3 days. Posting more often is the biggest lever you have.`]);
  out.push(['good','🏆',`<b>Best organic post: "${E(best.c)}"</b> (${best.t}, ${day(best.d).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})}) with ${best.n} comments, ${fmt1(best.n/median(O.map(p=>p.n)))}× your typical organic post. It's bright, outdoors and confident, so make more like it.`]);
@@ -119,11 +126,12 @@ function storyForm(){
 }
 function postList(){
  const F=feedAll().slice().reverse();
- return `<details class="card plist"><summary><b>Your posts</b> · tick the ones you boosted (${F.filter(isB).length} ticked)</summary>
- <div class="pl">${F.map(p=>`<label class="pr"><input type="checkbox" data-boost="${E(p.u||p.id)}" ${isB(p)?'checked':''}><span class="pd">${p.d.slice(8)}/${p.d.slice(5,7)}/${p.d.slice(2,4)}</span><span class="pt ${p.t.toLowerCase()}">${p.t}</span><span class="pc">${E(p.c)}</span><span class="pn">${p.n} 💬</span>${p.u?`<a href="${p.u}" target="_blank" rel="noopener" title="Open on Instagram">↗</a>`:''}</label>`).join('')}</div>
+ return `<details class="card plist"><summary><b>Your posts</b> · tick the ones you boosted (${F.filter(isB).length+BOOSTED_PINNED.length} boosted)</summary>
+ <div class="pl">${BOOSTED_PINNED.map(b=>`<div class="pr" style="cursor:default"><input type="checkbox" checked disabled><span class="pd">pinned</span><span class="pt reel">Boosted</span><span class="pc">${b.slot}: caption to confirm</span><span class="pn">${Math.round(b.views/1000)}K 👁</span><span></span></div>`).join('')}${F.map(p=>`<label class="pr"><input type="checkbox" data-boost="${E(p.u||p.id)}" ${isB(p)?'checked':''}><span class="pd">${p.d.slice(8)}/${p.d.slice(5,7)}/${p.d.slice(2,4)}</span><span class="pt ${p.t.toLowerCase()}">${p.t}</span><span class="pc">${E(p.c)}</span><span class="pn">${p.n} 💬${p.v!=null?`<br><span class="note">${p.v.toLocaleString()} 👁</span>`:''}</span>${p.u?`<a href="${p.u}" target="_blank" rel="noopener" title="Open on Instagram">↗</a>`:''}</label>`).join('')}</div>
  <p class="note">Ticked = paid boost. It's left out of the averages and shown as a hollow dot on the chart. Saved on this device.</p></details>`;
 }
 const CHANGES=[
+ ['15 Dec','Views added from your grid (5 posts + 3 others). Pinned #2 and #3 marked as boosted (174K and 119K views) and left out of the benchmarks.'],
  ['15 Dec','Boosted posts: tick them under "Your posts" so averages and insights count only organic engagement.'],
  ['15 Dec','Dashboard redesigned around your real Instagram data: KPI tiles, automatic insights, an engagement chart, posting gaps, an activity heatmap and a Story log (first entry: 49 views).'],
  ['14 Dec','Stories & reach tab: tonight\'s coffee → food plan, reach and hashtag rules, settings, caption templates, a Story log + review.'],
