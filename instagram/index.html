@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>@san_iota · Instagram Growth</title>
+<meta name="theme-color" content="#2a1238">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1424; --muted:#6a6172; --line:#e8e1ea; --paper:#fbf8f5; --card:#fff;
+  --plum:#2a1238; --plum-2:#4b1f5e; --pink:#e1306c; --orange:#f77737; --gold:#fcaf45; --sea:#2b8a9e; --mint:#d9f2e3; --green:#1f7a4d;
+  --ig:linear-gradient(45deg,#fcaf45 0%,#f77737 25%,#e1306c 55%,#833ab4 100%);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+header.hero{background:radial-gradient(120% 100% at 100% 0%,#833ab4 0%,var(--plum-2) 40%,var(--plum) 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 0 24px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--orange) 0%,rgba(247,119,55,0) 70%);opacity:.6}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:36px;line-height:1.05;margin:6px 0 8px;letter-spacing:-.01em}
+.hero p{opacity:.85;max-width:48ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px}
+@media(max-width:480px){.stat span{font-size:11px;line-height:1.25;display:block}.stat b{font-size:17px}}
+.stat b{display:block;font-size:19px;font-family:Fraunces,serif}
+.stat span{font-size:12px;opacity:.8}
+
+nav.views{position:sticky;top:0;z-index:20;background:rgba(251,248,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.views .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.views button{flex:0 0 auto;border:0;background:transparent;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;color:var(--muted);cursor:pointer}
+nav.views button[aria-selected=true]{background:var(--plum);color:#fff}
+
+section.view{display:none;padding:18px 0 calc(48px + env(safe-area-inset-bottom))}
+section.view.on{display:block}
+h2.sec{font-family:Fraunces,serif;font-size:24px;line-height:1.15;margin:6px 0 4px}
+p.lead{color:var(--muted);margin-bottom:14px}
+h3.sub{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px;font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+
+/* Next post */
+.next{background:var(--plum);color:#fff;border:0;position:relative;overflow:hidden}
+.next:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--ig)}
+.next .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:700}
+.next h3{font-family:Fraunces,serif;font-size:24px;margin:4px 0 2px;line-height:1.15}
+.next .when{opacity:.85}
+.next .cd{font-family:Fraunces,serif;font-size:30px;margin-top:10px}
+.next .cd small{font-family:Inter;font-size:12px;opacity:.7;margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;background:var(--ink);color:#fff}
+.btn.ig{background:var(--ig)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.next .btn.ghost{border-color:rgba(255,255,255,.3);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.meter{height:10px;background:#efe8f1;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--ig);border-radius:99px;transition:width .4s}
+.kpi b{font-family:Fraunces,serif;font-size:28px;display:block;line-height:1.1}
+.kpi span{color:var(--muted);font-size:13px}
+
+/* timeline */
+.tl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tl .ph{flex:1 0 92px;border-radius:14px;padding:10px;background:#f3eef5;border:1px solid var(--line)}
+.tl .ph small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.tl .ph b{font-size:14px}
+.tl .ph.now{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tl .ph.now small{color:#e9d6f5}
+.tl .ph.done{opacity:.55}
+
+/* schedule list */
+.sched{list-style:none}
+.sched li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched .d{flex:0 0 62px;font-weight:700;font-size:13px;color:var(--muted)}
+.sched .d b{display:block;font-family:Fraunces,serif;font-size:18px;color:var(--ink)}
+.sched .t{flex:1}
+.sched .t b{display:block}
+.sched .t span{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-right:4px;background:#f3eef5;color:var(--plum-2)}
+.tag.reel{background:#fde1ea;color:#a3164a}
+.tag.car{background:#fff0d6;color:#8a4b08}
+.tag.story{background:var(--mint);color:var(--green)}
+.chk{flex:0 0 26px;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;font-size:14px;color:#fff}
+.chk.on{background:var(--green);border-color:var(--green)}
+li.isdone .t b{text-decoration:line-through;opacity:.55}
+
+/* Shots */
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.filters button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.filters button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.shots{grid-template-columns:1fr}}
+.shot{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.shot .pic{position:relative;aspect-ratio:4/5;background:#ddd}
+.shot .pic svg{width:100%;height:100%;display:block}
+.shot .pic .badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.04em}
+.shot .pic .fmt{position:absolute;right:10px;top:10px;background:#fff;color:var(--ink);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.shot .pic .done{position:absolute;right:10px;bottom:10px}
+.shot .pic .done .chk{border-color:#fff;background:rgba(0,0,0,.35)}
+.shot .pic .done .chk.on{background:var(--green);border-color:var(--green)}
+@media(max-width:600px){.shot .pic{aspect-ratio:4/3.4}}
+.thirds .pic:after{content:"";position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(to right,transparent 33.1%,rgba(255,255,255,.55) 33.3%,transparent 33.5%,transparent 66.4%,rgba(255,255,255,.55) 66.6%,transparent 66.8%),
+ linear-gradient(to bottom,transparent 33.1%,rgba(255,255,255,.55) 33.3%,transparent 33.5%,transparent 66.4%,rgba(255,255,255,.55) 66.6%,transparent 66.8%)}
+.shot .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.shot h4{font-family:Fraunces,serif;font-size:18px;line-height:1.2}
+.shot .meta{font-size:12px;color:var(--muted);font-weight:600}
+.shot dl{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:3px 8px}
+.shot dt{font-weight:700;color:var(--plum-2)}
+.shot .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.shot .acts .btn{padding:7px 11px;font-size:13px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px;cursor:pointer}
+
+/* plan */
+.phase{border-left:4px solid var(--line);padding-left:14px;margin-bottom:18px}
+.phase.now{border-color:var(--pink)}
+.phase h4{font-family:Fraunces,serif;font-size:19px}
+.phase .goal{font-size:13px;color:var(--muted);margin-bottom:6px}
+.todo{list-style:none}
+.todo li{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+.todo li span{flex:1}
+.todo li.isdone span{text-decoration:line-through;opacity:.5}
+
+table.trk{width:100%;border-collapse:collapse;font-size:14px}
+table.trk th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.trk td{padding:6px 4px;border-bottom:1px solid var(--line)}
+table.trk input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;background:#fff}
+.chart svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">@san_iota · Dec 2026 → Jun 2027</div>
+    <h1>Instagram growth<br>command centre</h1>
+    <p>What to post next, the Bali shot list with sample photo ideas, the 6-month action plan and a tracker.</p>
+    <div class="stats">
+      <div class="stat"><b id="sPosts">0/10</b><span>Holiday posts</span></div>
+      <div class="stat"><b id="sShots">0/18</b><span>Bali shots</span></div>
+      <div class="stat"><b id="sPlan">0%</b><span>Action plan</span></div>
+      <div class="stat"><b id="sFoll">–</b><span>Followers</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="views"><div class="wrap" role="tablist">
+  <button role="tab" data-v="dash" aria-selected="true">Dashboard</button>
+  <button role="tab" data-v="shots">Bali shots</button>
+  <button role="tab" data-v="sched">Post schedule</button>
+  <button role="tab" data-v="plan">6-month plan</button>
+  <button role="tab" data-v="ideas">Idea bank</button>
+  <button role="tab" data-v="track">Tracker</button>
+</div></nav>
+
+<main class="wrap">
+  <!-- DASHBOARD -->
+  <section class="view on" id="v-dash">
+    <div class="card next" id="nextCard"></div>
+    <div class="grid2">
+      <div class="card kpi"><span>Holiday posts done</span><b id="kPosts">0 / 10</b><div class="meter"><i id="mPosts"></i></div><span class="note">Bali run: 19–31 Dec</span></div>
+      <div class="card kpi"><span>6-month action plan</span><b id="kPlan">0%</b><div class="meter"><i id="mPlan"></i></div><span class="note" id="kPlanNote"></span></div>
+    </div>
+    <h3 class="sub">Where you are in the 6 months</h3>
+    <div class="tl" id="tl"></div>
+    <h3 class="sub">This week</h3>
+    <div class="card"><ul class="sched" id="weekList"></ul></div>
+    <h3 class="sub">Every post: the checklist</h3>
+    <div class="card"><ol style="padding-left:18px;display:grid;gap:6px">
+      <li><b>Hook</b> in the first 2 seconds (Reel) or first line + cover slide.</li>
+      <li><b>2–4 lines</b> of story or value, then <b>end with a question</b>.</li>
+      <li><b>3–5 specific hashtags</b> (#balitravel, #sydneylife, #nepaliinaustralia), not #grateful.</li>
+      <li><b>Share to Stories</b> with a poll, quiz or question sticker.</li>
+      <li><b>Reply to every comment</b> for 15 minutes and comment on 10 accounts you like.</li>
+    </ol></div>
+  </section>
+
+  <!-- SHOTS -->
+  <section class="view" id="v-shots">
+    <h2 class="sec">Bali shot list</h2>
+    <p class="lead">One card per photo idea, with a sketch of the frame, the pose and when to shoot. Tap <b>See example</b> to open the Reel you saved for that spot. Tick a card once you've got the shot.</p>
+    <label class="toggle"><input type="checkbox" id="thirds"> Show rule-of-thirds grid on the sketches</label>
+    <div class="filters" id="dayFilter"></div>
+    <div class="shots" id="shotGrid"></div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="view" id="v-sched">
+    <h2 class="sec">Post schedule and captions</h2>
+    <p class="lead">Bali times are in Bali time (3 hours behind Sydney), so each post lands at 7–9pm in Sydney. Each one also has a Google Calendar reminder. Tap <b>Copy caption</b> and paste it into Instagram.</p>
+    <div class="card"><ul class="sched" id="schedList"></ul></div>
+    <h3 class="sub">From January: every week</h3>
+    <div class="card"><ul class="sched">
+      <li><div class="d">Sun<b>10am</b></div><div class="t"><b>Batch session (1 hour)</b><span>Pick 3 ideas, film, edit, write captions, save drafts</span></div></li>
+      <li><div class="d">Tue<b>7:30</b></div><div class="t"><b><span class="tag reel">Reel</span>Grow: the 5–9</b><span>Journey, gym, side projects, lessons</span></div></li>
+      <li><div class="d">Thu<b>7:30</b></div><div class="t"><b><span class="tag car">Carousel</span>Built to be saved</b><span>Tips, a guide or lessons</span></div></li>
+      <li><div class="d">Sun<b>7:30</b></div><div class="t"><b><span class="tag">Reel / photo</span>Explore or Life</b><span>Travel, Sydney, family, weekend</span></div></li>
+      <li><div class="d">Last Sun<b>8pm</b></div><div class="t"><b>Monthly Insights review</b><span>Fill in the Tracker tab</span></div></li>
+    </ul></div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="view" id="v-plan">
+    <h2 class="sec">6-month action plan</h2>
+    <p class="lead">Launch with the Bali content, find what works, widen reach, then double down. Tick the actions as you go; they save on this device.</p>
+    <div id="planList"></div>
+  </section>
+
+  <!-- IDEAS -->
+  <section class="view" id="v-ideas">
+    <h2 class="sec">Idea bank</h2>
+    <p class="lead">24 ideas across three pillars: <b>Grow</b> 40% · <b>Explore</b> 35% · <b>Life</b> 25%. Tick an idea once it's posted.</p>
+    <div id="ideaList"></div>
+  </section>
+
+  <!-- TRACKER -->
+  <section class="view" id="v-track">
+    <h2 class="sec">Monthly tracker</h2>
+    <p class="lead">On the last Sunday of each month, copy the numbers from Instagram → Professional dashboard → Insights. Start with the baseline on 31 December.</p>
+    <div class="card chart" id="chart"></div>
+    <div class="card" style="overflow-x:auto"><table class="trk" id="trk"></table></div>
+    <p class="note">Numbers are saved in this browser only. Screenshot Insights and send them to Claude for a full review.</p>
+  </section>
+</main>
+<footer>@san_iota · growth plan · built with Claude</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- storage (per device, best-effort) ---------- */
+const KEY='sanIotaIG.v1';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+S.done=S.done||{}; S.trk=S.trk||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toggle(id){S.done[id]=!S.done[id];save();render()}
+const $=s=>document.querySelector(s);
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Caption copied ✓')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Caption copied ✓')}catch(e){toast('Copy failed')}a.remove()})}
+const IG=p=>'https://www.instagram.com/reel/'+p;
+
+/* ---------- SVG sample-photo sketches ---------- */
+const P=(w)=>`<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${w}</svg>`;
+const grad=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const person=(x,y,s=1,c='#1b1020',pose='stand')=>{
+  const arms={stand:`<path d="M-12 -38 L-22 -12 M12 -38 L22 -12"/>`,up:`<path d="M-10 -40 L-26 -70 M10 -40 L26 -70"/>`,pray:`<path d="M-10 -38 L0 -52 L10 -38"/>`,open:`<path d="M-10 -40 L-40 -50 M10 -40 L40 -50"/>`}[pose];
+  return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="${c}"><circle cx="0" cy="-62" r="11" stroke="none"/><path d="M0 -50 L0 -14 M0 -14 L-10 18 M0 -14 L10 18"/>${arms}</g>`};
+const SC={
+ sunset:()=>P(grad('g1','#f6c177','#e1306c')+`<rect width="400" height="500" fill="url(#g1)"/><circle cx="200" cy="300" r="60" fill="#ffe3a3"/><rect y="320" width="400" height="180" fill="#3b2a5a"/><path d="M0 340 Q100 330 200 345 T400 338" stroke="#ffd59e" stroke-width="3" fill="none" opacity=".6"/>`+person(250,420,1.4,'#140c1a','open')),
+ pool:()=>P(grad('g2','#bfe3f0','#7cc3d6')+`<rect width="400" height="500" fill="url(#g2)"/><path d="M0 180 Q80 150 160 180 T320 175 T400 170 V300 H0Z" fill="#6aa84f"/><path d="M0 220 Q90 200 180 225 T400 215 V300 H0Z" fill="#4c8c3a"/><path d="M0 255 Q100 240 200 262 T400 250 V300 H0Z" fill="#3a7330"/><rect y="300" width="400" height="200" fill="#38b6d6"/><rect y="300" width="400" height="6" fill="#e9fbff"/><rect x="60" y="322" width="120" height="70" rx="10" fill="#f3d9a4"/><circle cx="95" cy="345" r="10" fill="#e8684a"/><circle cx="135" cy="350" r="12" fill="#fff"/>`+person(270,360,1.2,'#2a1a10','stand')),
+ atv:()=>P(grad('g3','#a9d18e','#5f8f3e')+`<rect width="400" height="500" fill="url(#g3)"/><path d="M0 330 Q200 300 400 330 V500 H0Z" fill="#6b4a2b"/><g fill="#5a3a1e" opacity=".85"><circle cx="110" cy="330" r="22"/><circle cx="80" cy="300" r="14"/><circle cx="140" cy="290" r="10"/><circle cx="60" cy="340" r="9"/><circle cx="160" cy="320" r="8"/></g><g transform="translate(150 360)"><rect x="0" y="-40" width="120" height="40" rx="10" fill="#e8684a"/><circle cx="20" cy="8" r="26" fill="#222"/><circle cx="100" cy="8" r="26" fill="#222"/><path d="M40 -40 L60 -70 L80 -70" stroke="#222" stroke-width="7" fill="none"/></g>`+person(215,322,.9,'#1b1020','up')),
+ zip:()=>P(grad('g4','#cfe8f7','#9fd0e6')+`<rect width="400" height="500" fill="url(#g4)"/><path d="M0 300 L80 220 L160 290 L240 200 L330 280 L400 230 V500 H0Z" fill="#3f7a3a"/><path d="M0 380 Q200 330 400 380 V500 H0Z" fill="#2e5d2b"/><line x1="0" y1="90" x2="400" y2="180" stroke="#333" stroke-width="3"/><g transform="translate(220 160) rotate(12)"><line x1="0" y1="-20" x2="0" y2="0" stroke="#333" stroke-width="3"/><ellipse cx="0" cy="12" rx="46" ry="10" fill="#e8684a"/><circle cx="48" cy="10" r="10" fill="#1b1020"/><path d="M48 10 L80 -6 M-40 12 L-70 6" stroke="#1b1020" stroke-width="6" stroke-linecap="round"/></g>`),
+ lake:()=>P(grad('g5','#dfe7ee','#b7c7d3')+`<rect width="400" height="500" fill="url(#g5)"/><path d="M0 250 L90 150 L170 230 L260 130 L400 240 V290 H0Z" fill="#7b8e9a"/><rect y="290" width="400" height="210" fill="#8fb0c2"/><g fill="#3a2a22"><rect x="160" y="250" width="80" height="40"/><polygon points="150,250 250,250 230,236 170,236"/><polygon points="160,236 240,236 225,222 175,222"/><polygon points="170,222 230,222 218,208 182,208"/><polygon points="178,208 222,208 212,194 188,194"/><polygon points="186,194 214,194 206,180 194,180"/><polygon points="192,180 208,180 200,166"/></g><g fill="#3a2a22" opacity=".25" transform="translate(0 580) scale(1 -1)"><rect x="160" y="250" width="80" height="40"/><polygon points="150,250 250,250 200,170"/></g>`+person(70,440,1.1,'#1b1020','stand')),
+ gate:()=>P(`<rect width="400" height="250" fill="#cfd9e6"/><path d="M60 250 L200 70 L340 250Z" fill="#8ea0b4"/><rect y="250" width="400" height="250" fill="#2b2b33"/><g fill="#3d3430"><path d="M0 40 H130 V480 H0Z"/><path d="M270 40 H400 V480 H270Z"/><path d="M130 40 L110 20 H130Z"/><path d="M270 40 L290 20 H270Z"/></g><rect y="250" width="400" height="250" fill="#cfd9e6" opacity=".25"/><path d="M60 250 L200 430 L340 250Z" fill="#8ea0b4" opacity=".45"/>`+person(200,250,1,'#1b1020','pray')+`<g opacity=".35" transform="translate(0 500) scale(1 -1)">${person(200,250,1,'#1b1020','pray')}</g>`),
+ stones:()=>P(`<rect width="400" height="500" fill="#2f6f7a"/><g fill="#e48a3c"><ellipse cx="70" cy="420" rx="14" ry="6"/><ellipse cx="320" cy="140" rx="14" ry="6"/><ellipse cx="300" cy="380" rx="12" ry="5"/><ellipse cx="110" cy="160" rx="12" ry="5" fill="#fff"/></g><g fill="#9a9a8e" stroke="#6f6f65" stroke-width="3">${[[120,120],[200,180],[160,260],[240,320],[200,410]].map(([x,y])=>`<polygon points="${x-34},${y} ${x-24},${y-24} ${x+24},${y-24} ${x+34},${y} ${x+24},${y+24} ${x-24},${y+24}"/>`).join('')}</g>`+person(240,320,1.05,'#f1f1f1','stand')),
+ swing:()=>P(grad('g6','#e3f1d6','#88b86c')+`<rect width="400" height="500" fill="url(#g6)"/><path d="M0 360 Q100 300 200 350 T400 330 V500 H0Z" fill="#3b7d3a"/><path d="M0 410 Q120 370 240 410 T400 400 V500 H0Z" fill="#2c5f2b"/><line x1="200" y1="0" x2="150" y2="250" stroke="#5a4630" stroke-width="3"/><line x1="230" y1="0" x2="180" y2="250" stroke="#5a4630" stroke-width="3"/><rect x="140" y="248" width="52" height="8" fill="#5a4630"/><path d="M168 248 Q120 300 60 330 Q120 320 180 260Z" fill="#e1306c"/>`+person(166,250,1,'#1b1020','up')),
+ flatlay:()=>P(`<rect width="400" height="500" fill="#7a5233"/><rect x="40" y="70" width="320" height="360" rx="16" fill="#a8774d"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${90+c*73}" cy="${140+r*110}" r="26" fill="#fff"/><circle cx="${90+c*73}" cy="${140+r*110}" r="19" fill="${['#3b2416','#6b3d1f','#b57b3a','#5c8a3a'][(r+c)%4]}"/>`).join('')).join('')}<g stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"><path d="M200 20 V60 M180 40 H220"/></g>`),
+ water:()=>P(grad('g7','#a7dcf2','#5cb7dc')+`<rect width="400" height="500" fill="url(#g7)"/><rect y="320" width="400" height="180" fill="#1f86b0"/><path d="M100 120 A110 110 0 0 1 320 120 Z" fill="#e8684a"/><path d="M100 120 A110 110 0 0 1 320 120" stroke="#fcaf45" stroke-width="10" fill="none"/><line x1="110" y1="120" x2="205" y2="240" stroke="#333"/><line x1="310" y1="120" x2="215" y2="240" stroke="#333"/>`+person(210,300,.9,'#1b1020','open')+`<path d="M210 300 L330 400" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><path d="M300 400 h60 l-10 14 h-45z" fill="#fff"/>`),
+ statue:()=>P(grad('g8','#9cc7e6','#e8f3fb')+`<rect width="400" height="500" fill="url(#g8)"/><g fill="#5f7d6e"><rect x="140" y="160" width="120" height="260" rx="20"/><circle cx="200" cy="130" r="40"/><path d="M140 200 L40 120 L60 100 L150 170Z"/><path d="M260 200 L360 120 L340 100 L250 170Z"/></g><rect y="420" width="400" height="80" fill="#c9b79a"/>`+person(200,490,1.5,'#1b1020','open')),
+ cliff:()=>P(grad('g9','#fbd38d','#f08a5d')+`<rect width="400" height="500" fill="url(#g9)"/><circle cx="300" cy="230" r="40" fill="#fff1c9"/><rect y="250" width="400" height="250" fill="#2c6f8f"/><path d="M0 200 L140 210 L160 500 H0Z" fill="#3a2a22"/><rect x="0" y="190" width="150" height="16" fill="#6b5442"/>`+person(110,190,1,'#140c1a','stand')+person(140,190,.95,'#140c1a','stand')),
+ fire:()=>P(grad('g10','#2a1238','#f77737')+`<rect width="400" height="500" fill="url(#g10)"/><ellipse cx="200" cy="420" rx="190" ry="60" fill="#3a2418"/><g>${[...Array(9)].map((_,i)=>{const a=Math.PI*(i/8);return person(200-Math.cos(a)*150,430-Math.sin(a)*40,.7,'#120a10','up')}).join('')}</g><path d="M200 420 C170 380 190 350 200 320 C210 350 235 380 200 420Z" fill="#fcaf45"/><path d="M200 420 C185 395 195 375 200 360 C206 378 215 398 200 420Z" fill="#fff1c9"/>`),
+ trex:()=>P(grad('g11','#bfe6f5','#86cde8')+`<rect width="400" height="500" fill="url(#g11)"/><rect y="230" width="400" height="270" fill="#1a8fb5"/><path d="M60 500 Q90 300 170 240 Q230 200 260 260 Q300 330 280 500Z" fill="#4f8a3c"/><path d="M170 240 Q200 180 240 200 Q230 225 260 260Z" fill="#3f7a30"/><path d="M130 500 Q170 420 230 470 L240 500Z" fill="#f3e2b8"/><rect x="0" y="440" width="400" height="60" fill="#6b5442"/>`+person(330,440,1.1,'#1b1020','open')),
+ arch:()=>P(`<rect width="400" height="500" fill="#2b9bc1"/><path d="M0 0 H400 V500 H330 V260 Q330 150 200 150 Q70 150 70 260 V500 H0Z" fill="#8a6c4d"/><path d="M70 260 Q70 150 200 150 Q330 150 330 260" stroke="#6b5442" stroke-width="10" fill="none"/><path d="M90 420 Q200 380 310 420" stroke="#e9fbff" stroke-width="4" fill="none" opacity=".7"/>`+person(200,145,.9,'#1b1020','up')),
+ group:()=>P(grad('g12','#bfe6f5','#f7d9a8')+`<rect width="400" height="500" fill="url(#g12)"/><rect y="300" width="400" height="200" fill="#1a8fb5"/><rect y="380" width="400" height="120" fill="#6b5442"/>${[60,105,150,195,240,285,330].map((x,i)=>person(x,385+(i%2)*6,.95,['#e1306c','#1b1020','#f77737','#2a1238','#1f7a4d','#833ab4','#1b1020'][i],i==3?'up':'stand')).join('')}`),
+ jeep:()=>P(grad('g13','#fcd28a','#7b5ea7')+`<rect width="400" height="500" fill="url(#g13)"/><circle cx="270" cy="250" r="34" fill="#fff1c9"/><path d="M40 300 L200 160 L330 300Z" fill="#4a3d5c"/><rect y="300" width="400" height="60" fill="#8fa9c9"/><rect y="350" width="400" height="150" fill="#2a2228"/><g transform="translate(90 440)"><rect x="0" y="-60" width="170" height="50" rx="8" fill="#e9e3d0"/><rect x="20" y="-90" width="100" height="32" rx="4" fill="none" stroke="#e9e3d0" stroke-width="6"/><circle cx="35" cy="-8" r="20" fill="#111"/><circle cx="135" cy="-8" r="20" fill="#111"/></g>`+person(170,350,.9,'#140c1a','open')),
+ lava:()=>P(grad('g14','#bfd7ec','#e9eef4')+`<rect width="400" height="500" fill="url(#g14)"/><path d="M60 260 L210 90 L360 260Z" fill="#5b5566"/><path d="M190 110 L210 90 L230 110Z" fill="#fff"/><path d="M0 290 Q100 260 200 300 T400 280 V500 H0Z" fill="#1d1a1e"/><g fill="#2c282d">${[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%400}" cy="${330+(i*41)%160}" r="${12+(i%4)*6}"/>`).join('')}</g><g transform="translate(110 430)"><rect x="0" y="-60" width="170" height="50" rx="8" fill="#f77737"/><circle cx="35" cy="-8" r="20" fill="#111"/><circle cx="135" cy="-8" r="20" fill="#111"/></g>`+person(320,440,1,'#fcaf45','up')),
+ selfie:()=>P(grad('g15','#ffd3e0','#f7a8c4')+`<rect width="400" height="500" fill="url(#g15)"/><rect x="90" y="60" width="220" height="380" rx="30" fill="#1b1020"/><rect x="104" y="80" width="192" height="340" rx="18" fill="#7ec8e3"/><circle cx="200" cy="230" r="40" fill="#ffe3a3"/><rect x="104" y="300" width="192" height="120" fill="#2c5f2b"/>`+person(170,410,.8,'#1b1020','stand')+person(230,410,.8,'#1b1020','stand'))
+};
+
+/* ---------- data ---------- */
+const DAYS=[['all','All'],['19','Sat 19'],['20','Sun 20'],['21','Mon 21'],['22','Tue 22'],['23','Wed 23'],['24','Thu 24']];
+const SHOTS=[
+ {id:'s1',d:'19',spot:'Sunset: Soleil, Suvaya or FINNS',time:'~6:15–6:40pm',fmt:'Story + post',scene:'sunset',shot:'Silhouette with arms open against the sun',pose:'Stand side-on, step one foot forward, open your arms',how:'Shoot against the sun and tap the sky to expose for it. The person goes black, the sky stays orange.',reel:IG('DTVHxfXjI9h/?knvt=MWt6ZnlpaHI5MWI1aw==')},
+ {id:'s2',d:'20',spot:'Cretya Ubud infinity pool',time:'8–9am',fmt:'Carousel',scene:'pool',shot:'Pool edge with the rice terraces behind',pose:'Sit on the edge looking out at the view; shoot from behind and a little above',how:'Put the pool line on the bottom third. A bright outfit pops against the green.',reel:IG('Da0qpuosaPU/?jplx=MWFhc3lneGZtYTJodQ==')},
+ {id:'s3',d:'20',spot:'ATV track',time:'Morning',fmt:'Reel clip',scene:'atv',shot:'Mid-puddle with the mud splashing',pose:'Arms up as you come through the puddle',how:'GoPro or a phone in a waterproof pouch, slow-mo at 120fps. Use 0.5× wide.',reel:IG('DILk6hQtXmU/?avpt=MWxnZzltaWhxMzNvaQ==')},
+ {id:'s4',d:'20',spot:'Superman zipline',time:'Midday',fmt:'Reel hook',scene:'zip',shot:'Face-down "flying" over the valley',pose:'Arms out like Superman',how:'Buy the operator\'s video. Open the Reel on this clip: it\'s the hook.',reel:IG('DKET_YGpWpt/?lqvp=MTE0Y3lqZHh0ZDdtbA==')},
+ {id:'s5',d:'20',spot:'Ulun Danu Beratan Temple',time:'~3:30pm',fmt:'Carousel',scene:'lake',shot:'The tiered shrines "floating" on the lake',pose:'Stand small in the corner of the frame; let the temple be the star',how:'Shoot from the lakeside lawn to the left. Mist makes it moodier, so don\'t wait for it to clear.',reel:IG('DQpRfMojt7f/?dmpr=cGx3cGU2b256Y3Q3')},
+ {id:'s6',d:'21',spot:'Lempuyang: Gate of Heaven',time:'Arrive ~7am',fmt:'Carousel cover',scene:'gate',shot:'The "reflection" shot between the gates',pose:'Prayer hands, a jump, or arms open. Plan 3 poses before your turn',how:'Take a queue number first. The photographer holds a mirror under your lens. Film the mirror trick too for Stories.',reel:IG('C97CR2gy5Zc/?jplx=MW5zaTUwYThuM2ppZw==')},
+ {id:'s7',d:'21',spot:'Tirta Gangga stepping stones',time:'~10:30am',fmt:'Carousel',scene:'stones',shot:'Standing on the stones with koi around your feet',pose:'Mid-step, looking down at the fish',how:'Shoot from straight above, or low across the water. Fish food brings the koi in.',reel:IG('DgG-VQXSkBy/?avpt=cHRxODVuNjl4aTE4')},
+ {id:'s8',d:'21',spot:'Bali Swing',time:'~1:30pm',fmt:'Reel + photo',scene:'swing',shot:'A long dress trailing in the air over the jungle',pose:'Lean back at the top of the swing, legs straight',how:'Burst mode at the highest point. Red, yellow or white stands out against the green.',reel:IG('DcOURLlo1Xd/?hvrq=MWk2Nmh6MzcwMnlhZA==')},
+ {id:'s9',d:'21',spot:'Coffee plantation',time:'~3pm',fmt:'Carousel slide',scene:'flatlay',shot:'Flat-lay of the tasting tray',pose:'Hands in frame holding one cup',how:'Shoot from directly above in soft shade. No flash.',reel:IG('DQ5327Jkmni/?dmpr=YnUxMDU0ZnB3aDVt')},
+ {id:'s10',d:'22',spot:'Tanjung Benoa water sports',time:'Morning',fmt:'Story',scene:'water',shot:'Parasailing or jet ski action',pose:'Arms out in the air',how:'Ask about the operator\'s camera package. Film from the boat for Stories.',reel:''},
+ {id:'s11',d:'22',spot:'GWK Cultural Park',time:'~3pm',fmt:'Story',scene:'statue',shot:'The giant statue, shot from low',pose:'Stand small at the bottom of the frame, arms open',how:'Crouch low and tilt up to show the scale. Use 0.5× wide.',reel:IG('DRSArsukklt/?evlk=MXZjc3l0YXc0bHNuNQ==')},
+ {id:'s12',d:'22',spot:'Uluwatu clifftop',time:'4:45–5:15pm',fmt:'Photo',scene:'cliff',shot:'Golden-hour couple silhouette on the cliff wall',pose:'Side by side, looking out to sea',how:'Keep the horizon straight. Hold your phone tight: the monkeys snatch things.',reel:''},
+ {id:'s13',d:'22',spot:'Kecak fire dance',time:'6pm',fmt:'Reel (27 Dec)',scene:'fire',shot:'Dancers and fire with the sunset behind',pose:'— (no pose: capture the show)',how:'Upper seats facing the sea. Burst mode, no flash. Record the chant with sound on: it\'s the Reel audio.',reel:IG('DVT5Sv4AS3C/?lqvp=MTExaDFsc2g4YTYwZQ==')},
+ {id:'s14',d:'23',spot:'Kelingking (T-Rex) Beach',time:'Before 10am',fmt:'Reel hook',scene:'trex',shot:'Wide reveal with the T-Rex headland behind',pose:'Back to camera, arms open toward the view',how:'Start the clip on your back, then walk the camera around to reveal the cliff. Viewpoint only: don\'t go down the path.',reel:''},
+ {id:'s15',d:'23',spot:'Broken Beach arch',time:'Late morning',fmt:'Reel clip',scene:'arch',shot:'The natural arch framing the sea',pose:'Stand on top of the arch, arms up',how:'Shoot from the cliff path opposite so the arch makes a frame.',reel:''},
+ {id:'s16',d:'23',spot:'BBI group shot',time:'Any stop',fmt:'Collab post',scene:'group',shot:'The whole group on the platform',pose:'Mix poses: one jump, one arms-up, the rest natural',how:'Ask the guide to shoot on 2–3 phones. Tag everyone, and invite 1–2 as collaborators.',reel:''},
+ {id:'s17',d:'24',spot:'Mount Batur sunrise',time:'~5:50am',fmt:'Carousel cover',scene:'jeep',shot:'Sitting on the jeep with the sunrise over the volcano',pose:'Sitting on the bonnet or roof, arms open',how:'The tour photographer is included, so plan 2–3 poses. Bring a bright layer: it pops at dawn.',reel:IG('DVDAzRYiNzO/?fqnt=ODk4YW43enp3azQ2')},
+ {id:'s18',d:'24',spot:'Batur black lava fields',time:'~7am',fmt:'Carousel slide',scene:'lava',shot:'Jeep on the black lava with the volcano behind',pose:'Standing beside the jeep, arms up',how:'Bright outfit colours stand out against black rock.',reel:''}
+];
+// posts: time with explicit offset (Bali +08:00, Sydney +11:00)
+const POSTS=[
+ {id:'p1',at:'2026-12-19T18:15:00+08:00',fmt:'story',title:'Stories: arrival + sunset',when:'Sat 19 · 6:15pm Bali',cap:''},
+ {id:'p2',at:'2026-12-20T17:30:00+08:00',fmt:'reel',title:'Ubud adventure Reel',when:'Sun 20 · 5:30pm Bali (8:30pm Syd)',cap:`Mud, speed and flying over the jungle 🏍️🪂\nBali day 1 didn't ease us in.\n.\nATV through the rice fields ✅\nBali's longest Superman zipline ✅\nBreakfast above the terraces at Cretya ✅\n.\nWhich one would you try first? 👇\n.\n#bali #ubud #balitravel #atvbali #travelcouple`},
+ {id:'p3',at:'2026-12-21T16:00:00+08:00',fmt:'car',title:'Gate of Heaven carousel',when:'Mon 21 · 4pm Bali (7pm Syd)',cap:`Woke up at 4am for this view 🙏⛩️\nGate of Heaven → Tirta Gangga → Bali Swing → coffee tasting.\nWorth every minute of lost sleep.\n.\nSlide 5 is the real story 😄 Which slide is your favourite?\n.\n#lempuyang #gateofheaven #bali #tirtagangga #balitravel`},
+ {id:'p4',at:'2026-12-22T19:30:00+08:00',fmt:'story',title:'Stories: water sports + Kecak',when:'Tue 22 · 7:30pm Bali',cap:''},
+ {id:'p5',at:'2026-12-23T17:00:00+08:00',fmt:'reel',title:'Nusa Penida Reel (collab)',when:'Wed 23 · 5pm Bali (8pm Syd)',cap:`Nusa Penida doesn't look real 🦖🌊\nKelingking, Broken Beach and Angel's Billabong, all in one day with the BBI family.\n.\nTag the person you'd bring here 👇\n.\n#nusapenida #kelingkingbeach #bali #islandlife #travelwithfriends`},
+ {id:'p6',at:'2026-12-24T15:30:00+08:00',fmt:'car',title:'Mount Batur sunrise carousel',when:'Thu 24 · 3:30pm Bali (6:30pm Syd)',cap:`Christmas Eve started at 2am on a volcano 🌋🌅\nSunrise over Mount Batur. The best alarm I've ever set.\n.\nWould you wake up at 2am for this? Yes or no 👇\n.\n#mountbatur #sunrise #bali #christmaseve #kintamani`},
+ {id:'p7',at:'2026-12-25T18:30:00+11:00',fmt:'photo',title:'Merry Christmas from Bali',when:'Fri 25 · 6:30pm Sydney',cap:`Merry Christmas from us 🎄❤️\nNew places, big goals and the best company. 2026 was a good one.\n.\nWhat was your best moment this year? 👇\n.\n#merrychristmas #bali #grateful #couplegoals #sydney`},
+ {id:'p8',at:'2026-12-27T19:30:00+11:00',fmt:'reel',title:'Kecak fire dance Reel',when:'Sun 27 · 7:30pm Sydney',cap:`100 voices, fire and a cliff-top sunset 🔥\nThe Kecak fire dance at Uluwatu gave me goosebumps.\n.\nSound on 🔊 Have you seen it live?\n.\n#kecakdance #uluwatu #bali #balineseculture #balitravel`},
+ {id:'p9',at:'2026-12-29T19:30:00+11:00',fmt:'car',title:'"6 days in Bali" guide carousel',when:'Tue 29 · 7:30pm Sydney',cap:`6 days in Bali: the full itinerary 📌 Save this for your trip.\n.\nDay 1: Nusa Dua sunset\nDay 2: Ubud: ATV, zipline, Ulun Danu temple\nDay 3: Gate of Heaven, Tirta Gangga, Bali Swing\nDay 4: Water sports, GWK, Kecak at Uluwatu\nDay 5: Nusa Penida\nDay 6: Mount Batur sunrise\n.\nTip: start every day early. December afternoons bring rain.\n.\nSend this to the person you're going with 🌴\n.\n#balitravel #baliitinerary #balitips #travelguide #nusadua`},
+ {id:'p10',at:'2026-12-31T18:30:00+11:00',fmt:'car',title:'New Year: 2027 goals',when:'Thu 31 · 6:30pm Sydney',cap:`2026 taught me a lot. 2027, let's build. 📈\n.\n3 goals I'm taking into the new year:\n1. ___\n2. ___\n3. ___\n.\nWhat's one goal you're chasing in 2027? 👇\n.\n#newyear #2027goals #growthmindset #sydney #nepaliinaustralia`}
+];
+const FMT={reel:['reel','Reel'],car:['car','Carousel'],story:['story','Stories'],photo:['','Photo']};
+const PHASES=[
+ {m:'Dec',name:'Launch',start:'2026-12-01',goal:'10 holiday posts, daily Stories, no gap longer than 3 days',acts:['Film 3–5 sec clips at every spot on the shot list','Post the 8 feed posts on the schedule','Reply to every comment within the first hour','Hide the spam "send this post" comments on old posts','Write the baseline row in the Tracker on 31 Dec']},
+ {m:'Jan',name:'Foundation',start:'2027-01-01',goal:'12 posts; every comment answered',acts:['Update name field: "Santosh | Sydney life + 9–5 / 5–9"','Rewrite the bio (who you are · what you post · call to action)','Add the website link','Make Highlights: Bali, Gym, Journey, Sydney (matching covers)','Pin the 3 best posts (start with the Bali guide)','Post leftover Bali content: zipline Reel, "what Bali cost" carousel, Tirta Gangga Reel','Start the Tue/Thu/Sun rhythm and the Sunday batch session']},
+ {m:'Feb',name:'Find what works',start:'2027-02-01',goal:'12 posts; know your top format',acts:['Test 3 hook styles on Reels: question, bold claim, POV','Post one talking-to-camera Reel each week','Compare reach of Reels vs carousels vs photos at month end']},
+ {m:'Mar',name:'Reach',start:'2027-03-01',goal:'Reach up 50% on January',acts:['Do 2 collab posts with friends who have their own audience','Comment daily on Sydney and Nepali-in-Australia pages','Try one trending audio Reel a week']},
+ {m:'Apr',name:'Series',start:'2027-04-01',goal:'4 series episodes; saves and shares rising',acts:['Pick one weekly series ("5–9 diaries" or "Sunday reset")','Design a series cover template in Canva','Post 4 episodes on the same day each week']},
+ {m:'May',name:'Double down',start:'2027-05-01',goal:'Reach up 2× on January',acts:['Drop the lowest-performing format','Make more of your top 2 formats','Repost the best Reels as YouTube Shorts']},
+ {m:'Jun',name:'Review',start:'2027-06-01',goal:'75+ posts since January',acts:['Compare June with January in the Tracker','Write down what worked and what didn\'t','Set goals for July–December 2027']}
+];
+const IDEAS={
+ 'Grow (the 5–9)':['A day in my life: 9–5 data job + 5–9 side projects (Reel)','5 things I wish I knew when I moved to Australia (carousel)','Gym progress: month 1 vs month 3 (Reel)','How I plan my week in 30 minutes every Sunday (Reel)','3 habits that changed 2026 for me (carousel)','Morning routine before work (Reel)','What 5 years in Sydney taught me (talking Reel)','Monthly goal check-in (Stories, then a carousel)'],
+ 'Explore':['What 6 days in Bali cost us (carousel)','Superman zipline POV (Reel)','Gate of Heaven: the mirror trick behind the photo (Reel)','5 things to know before you go to Bali (carousel)','Best sunset spots in Sydney (carousel)','A hidden café or Nepali restaurant review (Reel)','Weekend road trip: Blue Mountains or Kiama (Reel)','Sydney summer bucket list (carousel)'],
+ 'Life':['Couple photo dump from the month (carousel)','Cooking a Nepali dish at home (Reel)','A community or festival event (photos + Reel)','Things my parents taught me (carousel)','Behind-the-scenes outtakes (Reel)','A gratitude post for a milestone','Q&A from a Stories question box (Reel)','Throwback: then vs now (carousel)']
+};
+const MONTHS=['Baseline (31 Dec)','Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027'];
+
+/* ---------- render ---------- */
+let dayF='all';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chk=(id)=>`<button class="chk ${S.done[id]?'on':''}" data-t="${id}" aria-label="Mark done">${S.done[id]?'✓':''}</button>`;
+
+function nextPost(now){
+  const p=POSTS.find(p=>new Date(p.at).getTime()>now-60*60*1000 && !S.done[p.id]);
+  if(p) return {title:p.title,when:p.when,t:new Date(p.at),cap:p.cap,id:p.id,fmt:p.fmt};
+  // recurring Tue/Thu/Sun 7:30pm from 5 Jan 2027
+  const d=new Date(Math.max(now,new Date('2027-01-05T00:00:00+11:00').getTime()));
+  for(let i=0;i<8;i++){const c=new Date(d);c.setDate(d.getDate()+i);c.setHours(19,30,0,0);const w=c.getDay();
+    if((w===2||w===4||w===0)&&c.getTime()>now){const lbl={2:'Reel · Grow (the 5–9)',4:'Carousel · built to be saved',0:'Reel or photo · Explore / Life'}[w];
+      return {title:lbl,when:c.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+' · 7:30pm',t:c,cap:'',id:null}}}
+}
+function fmtLeft(ms){if(ms<=0)return 'Now';const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return d?`${d}<small>d</small> ${h}<small>h</small>`:`${h}<small>h</small> ${mm}<small>m</small>`}
+
+function render(){
+  const now=Date.now();
+  // stats
+  const pd=POSTS.filter(p=>S.done[p.id]).length, sd=SHOTS.filter(s=>S.done[s.id]).length;
+  const allActs=PHASES.flatMap((p,i)=>p.acts.map((_,j)=>`a${i}_${j}`)), ad=allActs.filter(a=>S.done[a]).length, ap=Math.round(ad/allActs.length*100);
+  const fol=MONTHS.map((_,i)=>+((S.trk[i]||{}).f||0)).filter(Boolean);
+  $('#sPosts').textContent=`${pd}/${POSTS.length}`;$('#sShots').textContent=`${sd}/${SHOTS.length}`;$('#sPlan').textContent=ap+'%';$('#sFoll').textContent=fol.length?fol[fol.length-1].toLocaleString():'–';
+  $('#kPosts').textContent=`${pd} / ${POSTS.length}`;$('#mPosts').style.width=(pd/POSTS.length*100)+'%';
+  $('#kPlan').textContent=ap+'%';$('#mPlan').style.width=ap+'%';$('#kPlanNote').textContent=`${ad} of ${allActs.length} actions done`;
+
+  // next post
+  const bali=new Date('2026-12-19T14:45:00+08:00').getTime();
+  const n=nextPost(now);
+  let h=`<div class="k">${now<bali?'Next post · Bali in '+Math.ceil((bali-now)/864e5)+' days':'Next post'}</div>`;
+  if(n){h+=`<h3>${esc(n.title)}</h3><div class="when">${esc(n.when)}</div><div class="cd">${fmtLeft(n.t-now)} <small>to go</small></div><div class="row">`;
+    if(n.cap)h+=`<button class="btn ig" data-copy="${n.id}">Copy caption</button>`;
+    if(n.id)h+=`<button class="btn ghost" data-t="${n.id}">Mark posted ✓</button>`;
+    h+=`<button class="btn ghost" data-go="sched">Full schedule</button></div>`}
+  $('#nextCard').innerHTML=h;
+
+  // timeline
+  const today=new Date(now);let cur=0;PHASES.forEach((p,i)=>{if(today>=new Date(p.start))cur=i});
+  if(today<new Date('2026-12-01'))cur=0;
+  $('#tl').innerHTML=PHASES.map((p,i)=>`<div class="ph ${i===cur?'now':i<cur?'done':''}"><small>${p.m}</small><b>${p.name}</b></div>`).join('');
+
+  // this week: next 7 days of posts
+  const wk=POSTS.filter(p=>{const t=new Date(p.at).getTime();return t>now-864e5&&t<now+7*864e5});
+  $('#weekList').innerHTML=wk.length?wk.map(schedLi).join(''):`<li><div class="t"><b>Tue, Thu, Sun · 7:30pm</b><span>Weekly rhythm: see Post schedule</span></div></li>`;
+
+  // schedule
+  $('#schedList').innerHTML=POSTS.map(schedLi).join('');
+
+  // shots
+  $('#dayFilter').innerHTML=DAYS.map(([k,l])=>`<button data-day="${k}" aria-selected="${k===dayF}">${l}</button>`).join('');
+  $('#shotGrid').innerHTML=SHOTS.filter(s=>dayF==='all'||s.d===dayF).map(s=>`
+   <article class="shot ${S.thirds?'thirds':''}">
+    <div class="pic">${SC[s.scene]()}<span class="badge">${DAYS.find(d=>d[0]===s.d)[1]} · ${esc(s.time)}</span><span class="fmt">${esc(s.fmt)}</span><span class="done">${chk(s.id)}</span></div>
+    <div class="body"><div class="meta">${esc(s.spot)}</div><h4>${esc(s.shot)}</h4>
+     <dl><dt>Pose</dt><dd>${esc(s.pose)}</dd><dt>How</dt><dd>${esc(s.how)}</dd></dl>
+     <div class="acts">${s.reel?`<a class="btn ig" href="${s.reel}" target="_blank" rel="noopener">See example ↗</a>`:''}<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.spot.split(':')[0]+' Bali')}" target="_blank" rel="noopener">📍 Map</a></div>
+    </div></article>`).join('');
+
+  // plan
+  $('#planList').innerHTML=PHASES.map((p,i)=>`<div class="phase ${i===cur?'now':''}"><h4>${p.m} · ${p.name}</h4><div class="goal">Target: ${esc(p.goal)}</div><ul class="todo">${p.acts.map((a,j)=>`<li class="${S.done['a'+i+'_'+j]?'isdone':''}">${chk('a'+i+'_'+j)}<span>${esc(a)}</span></li>`).join('')}</ul></div>`).join('');
+
+  // ideas
+  $('#ideaList').innerHTML=Object.entries(IDEAS).map(([k,arr],i)=>`<div class="card"><h4 style="font-family:Fraunces,serif;font-size:19px;margin-bottom:4px">${k}</h4><ul class="todo">${arr.map((a,j)=>`<li class="${S.done['i'+i+'_'+j]?'isdone':''}">${chk('i'+i+'_'+j)}<span>${esc(a)}</span></li>`).join('')}</ul></div>`).join('');
+
+  renderTracker();
+}
+function schedLi(p){const d=new Date(p.at);const [cls,lbl]=FMT[p.fmt];
+  return `<li class="${S.done[p.id]?'isdone':''}">${chk(p.id)}<div class="d">${d.toLocaleDateString('en-AU',{weekday:'short',timeZone:p.at.endsWith('+08:00')?'Asia/Makassar':'Australia/Sydney'})}<b>${p.at.slice(8,10)} Dec</b></div><div class="t"><b><span class="tag ${cls}">${lbl}</span>${esc(p.title)}</b><span>${esc(p.when)}</span>${p.cap?`<div class="row" style="margin-top:6px"><button class="btn ghost" data-copy="${p.id}" style="padding:6px 11px;font-size:13px">Copy caption</button></div>`:''}</div></li>`}
+
+function renderTracker(){
+  const t=$('#trk');
+  if(!t.dataset.built){
+    t.innerHTML=`<tr><th>Month</th><th>Followers</th><th>Reach (30d)</th><th>Posts</th><th>Top post</th></tr>`+MONTHS.map((m,i)=>`<tr><td style="white-space:nowrap;font-weight:600">${m}</td>${['f','r','p','top'].map(k=>`<td><input data-m="${i}" data-k="${k}" ${k==='top'?'':'inputmode="numeric"'} value="${esc((S.trk[i]||{})[k]||'')}"></td>`).join('')}</tr>`).join('');
+    t.dataset.built=1;
+  }
+  const pts=MONTHS.map((m,i)=>({m,f:+((S.trk[i]||{}).f||0),r:+((S.trk[i]||{}).r||0)})).filter(p=>p.f);
+  const W=640,H=220,pad=36;
+  if(pts.length<2){$('#chart').innerHTML=`<b>Followers over time</b><p class="note" style="margin-top:6px">Enter at least two months of follower numbers below and the growth line appears here.</p>`;return}
+  const mx=Math.max(...pts.map(p=>p.f)),mn=Math.min(...pts.map(p=>p.f)),span=Math.max(1,mx-mn);
+  const X=i=>pad+i*(W-2*pad)/(MONTHS.length-1), Y=v=>H-pad-(v-mn)/span*(H-2*pad);
+  const idx=MONTHS.map((m,i)=>i).filter(i=>+((S.trk[i]||{}).f||0));
+  const line=idx.map((i,k)=>`${k?'L':'M'}${X(i)} ${Y(+S.trk[i].f)}`).join(' ');
+  const growth=pts[pts.length-1].f-pts[0].f, pct=Math.round(growth/pts[0].f*100);
+  $('#chart').innerHTML=`<b>Followers over time</b> <span class="note">· ${growth>=0?'+':''}${growth.toLocaleString()} (${pct>=0?'+':''}${pct}%) since ${pts[0].m}</span>
+   <svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#f77737"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs>
+   <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#e8e1ea"/>
+   ${MONTHS.map((m,i)=>`<text x="${X(i)}" y="${H-12}" font-size="11" text-anchor="middle" fill="#6a6172">${i?m.slice(0,3):'Base'}</text>`).join('')}
+   <path d="${line}" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+   ${idx.map(i=>`<circle cx="${X(i)}" cy="${Y(+S.trk[i].f)}" r="5" fill="#fff" stroke="#e1306c" stroke-width="3"/><text x="${X(i)}" y="${Y(+S.trk[i].f)-12}" font-size="12" font-weight="700" text-anchor="middle" fill="#1c1424">${(+S.trk[i].f).toLocaleString()}</text>`).join('')}
+   </svg>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-go]');if(!b)return;
+  if(b.dataset.t){toggle(b.dataset.t);return}
+  if(b.dataset.copy){const p=POSTS.find(p=>p.id===b.dataset.copy);if(p)copy(p.cap);return}
+  if(b.dataset.day){dayF=b.dataset.day;render();return}
+  const v=b.dataset.v||b.dataset.go;
+  if(v){document.querySelectorAll('nav.views button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));window.scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'','#'+v)}catch(e){}}
+});
+document.addEventListener('input',e=>{const i=e.target;if(i.dataset&&i.dataset.m!==undefined){(S.trk[i.dataset.m]=S.trk[i.dataset.m]||{})[i.dataset.k]=i.value.trim();save();render()}});
+$('#thirds').addEventListener('change',e=>{S.thirds=e.target.checked;save();render()});
+$('#thirds').checked=!!S.thirds;
+const h0=location.hash.slice(1);if(h0&&document.getElementById('v-'+h0)){document.querySelector(`nav.views button[data-v="${h0}"]`).click()}
+render();setInterval(render,60000);
+</script>
+</body>
+</html>

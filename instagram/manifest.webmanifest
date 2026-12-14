@@ -1,0 +1,13 @@
+{
+  "name": "@san_iota Instagram Growth",
+  "short_name": "IG Growth",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f5",
+  "theme_color": "#2a1238",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
