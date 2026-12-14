@@ -126,6 +126,14 @@ li.isdone .t b{text-decoration:line-through;opacity:.55}
 
 .story916 .pic{aspect-ratio:9/16;max-height:520px}
 .stk{font:700 15px Inter}
+.ph{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#4b1f5e,#2a1238)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .fb{position:absolute;inset:0}.ph .fb svg{width:100%;height:100%;display:block}
+.ph .ov{position:absolute;inset:0;width:100%;height:100%}
+.ratio45 .pic{aspect-ratio:4/5}
+.credit{font-size:11px;color:var(--muted)}.credit a{color:var(--muted)}
+.capbox{white-space:pre-wrap;font:13px/1.45 Inter;background:#f7f3f8;border-radius:10px;padding:8px 10px;color:#3b3342;max-height:140px;overflow:auto}
+.pill2{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#f3eef5;color:var(--plum-2);margin-right:4px}
 /* plan */
 .phase{border-left:4px solid var(--line);padding-left:14px;margin-bottom:18px}
 .phase.now{border-color:var(--pink)}
@@ -206,8 +214,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
       <p class="note" style="margin-top:4px">Send the photos to Claude to get the checklist rendered on your photo as a 1080×1920 Story.</p>
     </div>
 
+    <h3 class="sub">🍽️ Tonight's food Story ideas</h3>
+    <p class="note" style="margin-bottom:10px">Real photo examples with the text and stickers placed where they go. Photos: Unsplash (free to use).</p>
+    <div class="shots" id="foodGrid"></div>
+
     <h3 class="sub">☕ Coffee Story ideas: what gets replies and shares</h3>
-    <p class="note" style="margin-bottom:10px">Each mock-up shows the frame, plus where the text and sticker go. Pick 2–3 for tonight. <b>Add Yours</b> spreads furthest, because everyone who joins in shows your Story to their own followers.</p>
+    <p class="note" style="margin-bottom:10px">Real photo examples with the text and sticker placed where they go. Pick 2–3 for tonight. <b>Add Yours</b> spreads furthest, because everyone who joins in shows your Story to their own followers.</p>
     <div class="shots" id="coffeeGrid"></div>
 
     <h3 class="sub">The Story formula for any outing</h3>
@@ -244,7 +256,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
   <!-- SHOTS -->
   <section class="view" id="v-shots">
     <h2 class="sec">Bali shot list</h2>
-    <p class="lead">One card per photo idea, with a sketch of the frame, the pose and when to shoot. Tap <b>See example</b> to open the Reel you saved for that spot. Tick a card once you've got the shot.</p>
+    <p class="lead">One card per photo idea, with a real photo of a similar spot (or a sketch of the frame), the pose and when to shoot. Tap <b>See example</b> to open the Reel you saved for that spot. Tick a card once you've got the shot.</p>
     <label class="toggle"><input type="checkbox" id="thirds"> Show rule-of-thirds grid on the sketches</label>
     <div class="filters" id="dayFilter"></div>
     <div class="shots" id="shotGrid"></div>
@@ -275,7 +287,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
   <!-- IDEAS -->
   <section class="view" id="v-ideas">
     <h2 class="sec">Idea bank</h2>
-    <p class="lead">24 ideas across three pillars: <b>Grow</b> 40% · <b>Explore</b> 35% · <b>Life</b> 25%. Tick an idea once it's posted.</p>
+    <p class="lead">24 ideas across three pillars: <b>Grow</b> 40% · <b>Explore</b> 35% · <b>Life</b> 25%. Each card shows a real photo example with the on-screen text, how to shoot it and a ready caption in your style. Tick an idea once it's posted.</p>
     <div id="ideaList"></div>
   </section>
 
@@ -291,6 +303,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
 <footer>@san_iota · growth plan · built with Claude</footer>
 <div class="toast" id="toast"></div>
 
+<script src="mocks.js"></script>
+<script src="ideas.js"></script>
 <script>
 /* ---------- storage (per device, best-effort) ---------- */
 const KEY='sanIotaIG.v1';
@@ -403,21 +417,19 @@ function renderStory(){
 }
 
 
-const SV=(w)=>`<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">${w}</svg>`;
-const cup=(x,y,s=1,c='#f4efe8',coffee='#7a4a2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 -50 H40 L32 40 Q30 52 18 52 H-18 Q-30 52 -32 40Z" fill="${c}"/><rect x="-44" y="-58" width="88" height="12" rx="5" fill="#2b1d14"/><rect x="-36" y="-18" width="72" height="26" fill="#c79a6b"/></g>`;
-const hand=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#c98f6a"><rect x="-46" y="-6" width="92" height="40" rx="18"/><rect x="-50" y="-30" width="22" height="40" rx="10"/><rect x="-22" y="30" width="60" height="110" rx="24"/></g>`;
-const stickerPoll=(y,q,a,b)=>`<g transform="translate(180 ${y})"><rect x="-130" y="-34" width="260" height="120" rx="18" fill="#fff"/><text x="0" y="-6" text-anchor="middle" class="stk" fill="#1c1424">${q}</text><rect x="-116" y="18" width="110" height="52" rx="12" fill="#f3eef5"/><rect x="6" y="18" width="110" height="52" rx="12" fill="#f3eef5"/><text x="-61" y="50" text-anchor="middle" class="stk" fill="#833ab4">${a}</text><text x="61" y="50" text-anchor="middle" class="stk" fill="#833ab4">${b}</text></g>`;
-const caption=(y,t,c='#fff',sz=26)=>`<text x="180" y="${y}" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="${sz}" fill="${c}">${t}</text>`;
-const COFFEE=[
- {id:'c1',name:'POV: cup in hand, the street behind',when:'Frame 1 · arrival',why:'It\'s quick to make and everyone recognises it. It also gives your location sticker and @mention a natural place.',how:'Hold the cup at arm\'s length, centre it and keep the café front or the street out of focus behind. Use portrait mode, or tap the cup to focus.',text:'Coffee first. Then the world. ☕',sticker:'Location + @café',scene:()=>SV(`<rect width="360" height="640" fill="#b9c6cf"/><rect x="0" y="120" width="360" height="300" fill="#8a7a6a" opacity=".6"/><rect x="30" y="150" width="120" height="180" fill="#5c4a3a" opacity=".6"/><rect x="200" y="140" width="130" height="200" fill="#e9d9b8" opacity=".6"/><rect y="420" width="360" height="220" fill="#6f6f6f"/>`+hand(180,420,1.2)+cup(180,360,1.3)+caption(140,'Coffee first. Then the world. ☕','#fff',21)+`<rect x="110" y="560" width="140" height="34" rx="10" fill="#fff"/><text x="180" y="583" text-anchor="middle" class="stk" fill="#e1306c">📍 the café</text>`)},
- {id:'c2',name:'Latte art pour, slowed down',when:'Frame 2 · hero video',why:'A pour in slow motion holds attention, and people watch it to the end. Instagram notices when viewers watch the whole Story.',how:'Ask the barista if you can film the pour. Record in slow-mo from just above the cup and keep it 4–6 seconds.',text:'Rate the art 1–10 👇',sticker:'Emoji slider ☕',scene:()=>SV(`<rect width="360" height="640" fill="#3b2a20"/><circle cx="180" cy="380" r="120" fill="#f4efe8"/><circle cx="180" cy="380" r="104" fill="#a86b3c"/><path d="M180 320 C140 330 140 380 180 420 C220 380 220 330 180 320Z" fill="#f7efe2"/><path d="M180 345 C160 350 160 375 180 395 C200 375 200 350 180 345Z" fill="#a86b3c"/><path d="M240 120 L300 80 L320 110 L262 150Z" fill="#c9c9c9"/><path d="M262 150 Q220 230 188 330" stroke="#f7efe2" stroke-width="10" fill="none"/>`+caption(130,'Rate the art 1–10 👇','#fff',23)+`<g transform="translate(180 560)"><rect x="-130" y="-30" width="260" height="60" rx="16" fill="#fff"/><rect x="-100" y="-3" width="200" height="6" rx="3" fill="#ddd"/><rect x="-100" y="-3" width="120" height="6" rx="3" fill="url(#ig)"/><text x="20" y="10" font-size="26" text-anchor="middle">☕</text></g><defs><linearGradient id="ig"><stop stop-color="#f77737"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs>`)},
- {id:'c3',name:'"Add Yours": your coffee order?',when:'Best for reach',why:'This is the sticker that spreads furthest. Everyone who adds their own coffee shows your prompt to their followers too.',how:'Use any coffee photo and add the Add Yours sticker with your own order as the first answer.',text:'My order: flat white, no sugar ☕',sticker:'Add Yours: "Your coffee order?"',scene:()=>SV(`<rect width="360" height="640" fill="#d9c3a5"/><rect y="400" width="360" height="240" fill="#8a5a3a"/>`+cup(180,400,1.6)+`<g transform="translate(180 190)"><rect x="-130" y="-60" width="260" height="130" rx="20" fill="#fff"/><text x="0" y="-26" text-anchor="middle" font-size="12" font-weight="700" fill="#e1306c" font-family="Inter" letter-spacing="2">ADD YOURS</text><text x="0" y="6" text-anchor="middle" class="stk" fill="#1c1424">Your coffee order? ☕</text><rect x="-60" y="24" width="120" height="30" rx="15" fill="#f3eef5"/><text x="0" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#833ab4" font-family="Inter">Add yours →</text></g>`+caption(560,'Flat white, no sugar ☕','#fff',22))},
- {id:'c4',name:'Laptop and coffee from above: "5–9 starts now"',when:'Your brand frame',why:'It fits your 9–5 / 5–9 story, and people who are building something relate to it and reply.',how:'Shoot from directly above: laptop or notebook, cup and phone at angles. Keep the screen dark or blurred.',text:'9–5 done. 5–9 starts now. ☕💻',sticker:'Music sticker (lo-fi)',scene:()=>SV(`<rect width="360" height="640" fill="#c8a27c"/><rect x="40" y="160" width="220" height="150" rx="10" fill="#2c2c2e" transform="rotate(-8 150 235)"/><rect x="52" y="172" width="196" height="122" rx="4" fill="#3a3a3c" transform="rotate(-8 150 235)"/><rect x="60" y="320" width="200" height="40" rx="8" fill="#9a9a9a" transform="rotate(-8 160 340)"/><circle cx="270" cy="440" r="56" fill="#f4efe8"/><circle cx="270" cy="440" r="44" fill="#7a4a2a"/><path d="M270 418 C255 422 255 440 270 456 C285 440 285 422 270 418Z" fill="#f7efe2"/><rect x="60" y="420" width="120" height="160" rx="6" fill="#fffaf0" transform="rotate(6 120 500)"/><g stroke="#ccc" stroke-width="3"><line x1="74" y1="450" x2="166" y2="460"/><line x1="72" y1="475" x2="164" y2="485"/><line x1="70" y1="500" x2="150" y2="508"/></g>`+caption(135,'9–5 done. 5–9 starts now.','#1c1424',22)+`<rect x="100" y="590" width="160" height="30" rx="15" fill="#fff"/><text x="180" y="610" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1424" font-family="Inter">♫ lo-fi beats</text>`)},
- {id:'c5',name:'Cheers: two cups together',when:'With your partner',why:'Couple moments get warm replies, and tagging your partner lets them reshare it with one tap.',how:'Clink the cups at eye level with the café behind, a little off-centre. Use burst mode and keep the sharpest one.',text:'Coffee dates > everything ❤️',sticker:'@mention your partner',scene:()=>SV(`<rect width="360" height="640" fill="#e8d5c0"/><rect y="380" width="360" height="260" fill="#9a6b45"/>`+hand(110,420,1)+cup(130,350,1.1)+`<g transform="scale(-1 1) translate(-360 0)">${hand(110,420,1)+cup(130,350,1.1)}</g><path d="M180 280 l-8 -20 M190 276 l4 -22 M200 282 l14 -16" stroke="#fcaf45" stroke-width="5" stroke-linecap="round"/>`+caption(140,'Coffee dates &gt; everything ❤️','#1c1424',24)+`<rect x="120" y="560" width="120" height="34" rx="10" fill="#fff"/><text x="180" y="583" text-anchor="middle" class="stk" fill="#e1306c">@partner</text>`)},
- {id:'c6',name:'Quiz: "Guess my order"',when:'Frame 3 · interaction',why:'A quiz is a game people want to win. Every tap counts as interaction, which helps your next Stories get seen.',how:'Use a close-up where the drink is half hidden. Add the Quiz sticker with 3–4 options and mark yours as the right answer.',text:'Guess my order 👀',sticker:'Quiz sticker',scene:()=>SV(`<rect width="360" height="640" fill="#5b3a29"/>`+cup(180,200,1.4,'#fff')+`<g transform="translate(180 430)"><rect x="-130" y="-70" width="260" height="210" rx="18" fill="#fff"/><text x="0" y="-36" text-anchor="middle" class="stk" fill="#1c1424">Guess my order 👀</text>${['Flat white','Long black','Chai latte','Iced latte'].map((o,i)=>`<rect x="-112" y="${-18+i*36}" width="224" height="28" rx="14" fill="#f3eef5"/><text x="-98" y="${1+i*36}" font-size="13" font-weight="600" fill="#1c1424" font-family="Inter">${'ABCD'[i]}  ${o}</text>`).join('')}</g>`)}
-];
+
+const credit=ph=>`<div class="credit">Photo: <a href="${ph.page}" target="_blank" rel="noopener">${esc(ph.by)}</a> / <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></div>`;
+function storyCard(c){
+ return `<article class="shot story916"><div class="pic">${PHOTOPIC({r:'916',photo:c.photo,o:c.o,kind:c.kind})}<span class="badge">${esc(c.when)}</span><span class="done">${chk(c.id)}</span></div><div class="body"><h4>${esc(c.name)}</h4><dl><dt>Why</dt><dd>${esc(c.why)}</dd><dt>How</dt><dd>${esc(c.how)}</dd><dt>Sticker</dt><dd>${esc(c.sticker)}</dd></dl><div class="acts"><button class="btn ig" data-ctext="${esc(c.text)}">Copy text</button></div>${credit(c.photo)}</div></article>`}
 function renderCoffee(){const g=document.getElementById('coffeeGrid');if(!g)return;
- g.innerHTML=COFFEE.map(c=>`<article class="shot story916"><div class="pic">${c.scene()}<span class="badge">${esc(c.when)}</span><span class="done">${chk(c.id)}</span></div><div class="body"><h4>${esc(c.name)}</h4><dl><dt>Why</dt><dd>${esc(c.why)}</dd><dt>How</dt><dd>${esc(c.how)}</dd><dt>Sticker</dt><dd>${esc(c.sticker)}</dd></dl><div class="acts"><button class="btn ig" data-ctext="${esc(c.text)}">Copy text</button></div></div></article>`).join('')}
+ g.innerHTML=COFFEE_IDEAS.map(storyCard).join('');
+ const f=document.getElementById('foodGrid');if(f)f.innerHTML=FOOD_IDEAS.map(storyCard).join('');}
+function renderIdeaCards(){
+ const pillars=['Grow','Explore','Life'],lab={Grow:'Grow (the 5–9) · 40%',Explore:'Explore · 35%',Life:'Life · 25%'};
+ document.getElementById('ideaList').innerHTML=pillars.map((pl,pi)=>{const arr=IDEA_CARDS.filter(c=>c.pillar===pl);
+  return `<h3 class="sub">${lab[pl]}</h3><div class="shots">${arr.map((c,j)=>{const id='i'+pi+'_'+j;
+   return `<article class="shot ${c.r==='45'?'ratio45':'story916'} ${S.done[id]?'isdone':''}"><div class="pic">${PHOTOPIC({r:c.r,photo:c.photo,o:c.o,kind:c.kind})}<span class="badge">${esc(c.fmt)}</span><span class="done">${chk(id)}</span></div><div class="body"><h4>${esc(c.name)}</h4><dl><dt>How</dt><dd>${esc(c.how)}</dd></dl><div class="capbox">${esc(c.cap)}</div><div class="acts"><button class="btn ig" data-ctext="${esc(c.cap)}">Copy caption</button></div>${credit(c.photo)}</div></article>`}).join('')}</div>`}).join('');
+}
 
 /* ---------- render ---------- */
 let dayF='all';
@@ -472,17 +484,17 @@ function render(){
   $('#dayFilter').innerHTML=DAYS.map(([k,l])=>`<button data-day="${k}" aria-selected="${k===dayF}">${l}</button>`).join('');
   $('#shotGrid').innerHTML=SHOTS.filter(s=>dayF==='all'||s.d===dayF).map(s=>`
    <article class="shot ${S.thirds?'thirds':''}">
-    <div class="pic">${SC[s.scene]()}<span class="badge">${DAYS.find(d=>d[0]===s.d)[1]} · ${esc(s.time)}</span><span class="fmt">${esc(s.fmt)}</span><span class="done">${chk(s.id)}</span></div>
+    <div class="pic">${BALI_PHOTOS[s.id]?`<div class="ph"><div class="fb">${SC[s.scene]()}</div><img loading="lazy" src="${UNS(BALI_PHOTOS[s.id].id,'45')}" alt="" onerror="this.remove()"></div>`:SC[s.scene]()}<span class="badge">${DAYS.find(d=>d[0]===s.d)[1]} · ${esc(s.time)}</span><span class="fmt">${esc(s.fmt)}</span><span class="done">${chk(s.id)}</span></div>
     <div class="body"><div class="meta">${esc(s.spot)}</div><h4>${esc(s.shot)}</h4>
      <dl><dt>Pose</dt><dd>${esc(s.pose)}</dd><dt>How</dt><dd>${esc(s.how)}</dd></dl>
-     <div class="acts">${s.reel?`<a class="btn ig" href="${s.reel}" target="_blank" rel="noopener">See example ↗</a>`:''}<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.spot.split(':')[0]+' Bali')}" target="_blank" rel="noopener">📍 Map</a></div>
+     <div class="acts">${s.reel?`<a class="btn ig" href="${s.reel}" target="_blank" rel="noopener">See example ↗</a>`:''}<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.spot.split(':')[0]+' Bali')}" target="_blank" rel="noopener">📍 Map</a></div>${BALI_PHOTOS[s.id]?`<div class="credit">Similar spot. Photo: <a href="${BALI_PHOTOS[s.id].page}" target="_blank" rel="noopener">${esc(BALI_PHOTOS[s.id].by)}</a> / Unsplash</div>`:'<div class="credit">Sketch of the frame. Tap See example for the real spot.</div>'}
     </div></article>`).join('');
 
   // plan
   $('#planList').innerHTML=PHASES.map((p,i)=>`<div class="phase ${i===cur?'now':''}"><h4>${p.m} · ${p.name}</h4><div class="goal">Target: ${esc(p.goal)}</div><ul class="todo">${p.acts.map((a,j)=>`<li class="${S.done['a'+i+'_'+j]?'isdone':''}">${chk('a'+i+'_'+j)}<span>${esc(a)}</span></li>`).join('')}</ul></div>`).join('');
 
   // ideas
-  $('#ideaList').innerHTML=Object.entries(IDEAS).map(([k,arr],i)=>`<div class="card"><h4 style="font-family:Fraunces,serif;font-size:19px;margin-bottom:4px">${k}</h4><ul class="todo">${arr.map((a,j)=>`<li class="${S.done['i'+i+'_'+j]?'isdone':''}">${chk('i'+i+'_'+j)}<span>${esc(a)}</span></li>`).join('')}</ul></div>`).join('');
+  renderIdeaCards();
 
   renderTracker();
   renderStory();
