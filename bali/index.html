@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bali 2026 · Trip</title>
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10231f; --muted:#5d6f69; --line:#e4ddd0; --paper:#fbf7ef; --card:#ffffff;
+  --jungle:#0f3d3e; --jungle-2:#1d5c57; --sun:#f2a541; --coral:#e8684a; --sea:#2b8a9e; --lime:#cfe6b8;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* Hero */
+header.hero{background:radial-gradient(120% 90% at 90% 0%,#2f7d6f 0%,var(--jungle) 55%,#0b2c2d 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 0 26px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0%,rgba(242,165,65,.0) 70%);opacity:.55}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:38px;line-height:1.05;margin:6px 0 8px;letter-spacing:-.01em}
+.hero p{opacity:.85;max-width:46ch}
+.stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;min-width:96px}
+.stat b{display:block;font-size:18px;font-family:Fraunces,serif}
+.stat span{font-size:12px;opacity:.8}
+
+/* Tabs */
+nav.views{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.views .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.views button{flex:0 0 auto;border:0;background:transparent;font:600 14px Inter;padding:8px 14px;border-radius:999px;color:var(--muted);cursor:pointer}
+nav.views button[aria-selected=true]{background:var(--jungle);color:#fff}
+
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}
+.daychip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 12px;text-align:left;cursor:pointer;min-width:74px;font:inherit;color:var(--ink)}
+.daychip small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.daychip b{font-family:Fraunces,serif;font-size:20px}
+.daychip[aria-selected=true]{background:var(--sun);border-color:var(--sun)}
+.daychip[aria-selected=true] small{color:var(--ink)}
+.daychip.today{box-shadow:0 0 0 2px var(--coral) inset}
+
+section.view{display:none;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+section.view.on{display:block}
+
+.dayhead{margin:14px 0 6px}
+.dayhead h2{font-family:Fraunces,serif;font-size:26px;line-height:1.15}
+.dayhead .where{color:var(--muted);font-weight:500;margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.pill{font-size:12px;font-weight:600;background:var(--lime);color:var(--jungle);border-radius:999px;padding:4px 10px}
+.pill.warn{background:#fde3c6;color:#8a4b08}
+.pill.bbi{background:#d9ecf0;color:#155e6d}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:14px}
+
+/* Timeline */
+.tl{list-style:none;margin:14px 0 0;position:relative}
+.tl:before{content:"";position:absolute;left:76px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:18px;padding:6px 0;position:relative}
+.tl .t{font-weight:700;font-size:13px;color:var(--jungle-2);text-align:right;padding-top:13px;line-height:1.2}
+.tl li:before{content:"";position:absolute;left:68px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--jungle-2)}
+.tl li.star:before{border-color:var(--coral);background:var(--coral)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-left:12px}
+.card h3{font-size:15.5px;font-weight:700;line-height:1.3}
+.card p{color:var(--muted);font-size:14px;margin-top:3px}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.links a{font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px}
+.links a.ig{background:linear-gradient(90deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;border:0}
+.bring{margin-top:16px;background:var(--jungle);color:#e9f3ee;border-radius:var(--r);padding:14px 16px}
+.bring h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.bring ul{padding-left:18px}
+.bring li{margin:2px 0}
+
+/* Generic */
+h2.sec{font-family:Fraunces,serif;font-size:26px;margin:22px 0 4px}
+.lead{color:var(--muted);margin-bottom:12px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden}
+.group h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 14px 6px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer}
+.check input{appearance:none;flex:0 0 22px;height:22px;border:2px solid var(--jungle-2);border-radius:7px;margin-top:1px;display:grid;place-content:center;cursor:pointer}
+.check input:checked{background:var(--jungle-2)}
+.check input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--jungle-2));width:0;transition:width .3s}
+.done{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 0;margin:12px 0}
+.done div{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.done div:first-child{border-top:0}
+.done em{font-style:normal;color:var(--jungle-2);font-weight:700;white-space:nowrap}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:12px 0}
+th,td{padding:9px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:0;background:#f6f1e6}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--muted);font-size:12px}
+tr.total td{font-weight:800;background:#f6f1e6}
+.big{display:flex;gap:10px;margin:12px 0}
+.big div{flex:1;background:var(--jungle);color:#fff;border-radius:var(--r);padding:14px}
+.big b{font-family:Fraunces,serif;font-size:26px;display:block}
+.big span{font-size:12px;opacity:.8}
+
+.spot{display:grid;grid-template-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:10px 0}
+.spot .d{font-size:12px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.08em}
+.spot h3{font-size:15.5px}
+.spot .when{font-size:13px;color:var(--jungle-2);font-weight:600}
+.spot p{font-size:14px;color:var(--muted)}
+.filter{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.filter button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:600 13px Inter;cursor:pointer;color:var(--ink)}
+.filter button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.info h3{font-size:16px;margin:18px 0 6px}
+.info ul{padding-left:18px}
+.info li{margin:4px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 0 40px}
+@media (min-width:640px){h1{font-size:48px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">BBI family trip · Conrad Bali, Nusa Dua</div>
+    <h1>Bali 2026</h1>
+    <p>Sat 19 – Thu 24 December. Adventure in Ubud, Gate of Heaven, Kecak at sunset, Nusa Penida and a Mount Batur sunrise.</p>
+    <div class="stats">
+      <div class="stat"><b id="countdown">–</b><span id="countLabel">days to go</span></div>
+      <div class="stat"><b>2:45pm</b><span>Land Sat 19 Dec</span></div>
+      <div class="stat"><b>10:00pm</b><span>Fly Thu 24 Dec</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="views" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-view="plan" aria-selected="true">Itinerary</button>
+    <button role="tab" data-view="check" aria-selected="false">Checklist</button>
+    <button role="tab" data-view="budget" aria-selected="false">Budget</button>
+    <button role="tab" data-view="photos" aria-selected="false">Photo spots</button>
+    <button role="tab" data-view="info" aria-selected="false">Good to know</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="view on" id="plan">
+    <div class="days" id="dayChips" role="tablist" aria-label="Days"></div>
+    <div id="dayBody"></div>
+  </section>
+
+  <section class="view" id="check">
+    <h2 class="sec">Checklist</h2>
+    <p class="lead">Ticks are saved on this phone.</p>
+    <div class="progress"><i id="progBar"></i></div>
+    <p class="lead" id="progText" style="font-size:13px"></p>
+    <div class="done" id="booked"></div>
+    <div id="checkGroups"></div>
+  </section>
+
+  <section class="view" id="budget">
+    <h2 class="sec">Budget</h2>
+    <p class="lead">For two people, excluding flights, hotel, visa, GWK and Kecak (already paid). Tour prices are estimates — update them as you book. IDR 10,800 ≈ AUD 1.</p>
+    <div class="big" id="budgetBig"></div>
+    <div class="tbl"><table id="budgetTbl"></table></div>
+  </section>
+
+  <section class="view" id="photos">
+    <h2 class="sec">Photo spots</h2>
+    <p class="lead">Best light is about 6–8am and 5:30–6:40pm. Mornings are clearest in December.</p>
+    <div class="filter" id="photoFilter"></div>
+    <div id="photoList"></div>
+    <div class="note"><b>Outfits:</b> a flowing long dress (red, white or yellow) for the swing and the Gate of Heaven; bright colours against green fields and black lava. Temples need shoulders and knees covered. <b>Etiquette:</b> don't climb on shrines or temple walls, and no drones near temples.</div>
+  </section>
+
+  <section class="view info" id="info">
+    <h2 class="sec">Good to know</h2>
+    <h3>Stay</h3>
+    <p>Conrad Bali, Jalan Pratama No. 168, Tanjung Benoa, Nusa Dua — 5 nights, 19–24 Dec. BBI group trip runs 20–24 Dec.</p>
+    <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=Conrad+Bali+Nusa+Dua" target="_blank" rel="noopener">📍 Map</a></div>
+    <h3>Weather in December</h3>
+    <p>Wet season: warm (about 26–30°C) and humid, with heavy showers that usually pass quickly in the afternoon or evening. Mornings are clearest. Bedugul and Mount Batur are much cooler (15–20°C at dawn). Boats to Nusa Penida can be cancelled in rough seas.</p>
+    <h3>What to wear and pack</h3>
+    <ul>
+      <li><b>Temples</b> (Ulun Danu Beratan, Lempuyang, SJKC temples, Uluwatu): shoulders and knees covered. Sarongs are provided.</li>
+      <li><b>Sun 20</b> (ATV, zipline, Bedugul): old shoes or strapped sandals, a full change of clothes, a plastic bag for muddy clothes, a light jacket.</li>
+      <li><b>Mon 21</b> (Instagramable Tour): a photo outfit that covers shoulders and knees.</li>
+      <li><b>Nusa Penida:</b> sneakers or grippy sandals, a hat with a strap, swimwear underneath.</li>
+      <li><b>Thu 24</b> (Mount Batur): a warm layer and sneakers.</li>
+      <li><b>Every day:</b> sunscreen SPF 50, mosquito repellent, sunglasses, power bank, motion-sickness tablets for the boat.</li>
+      <li><b>Adapters:</b> round two-pin plugs (Type C/F, 230V) — Australian plugs need an adapter.</li>
+    </ul>
+    <h3>Christmas Eve airport timing</h3>
+    <p>Leave Nusa Dua by 5:45pm for the 10:00pm flight. It's a public holiday period, so the usual 25–35 min drive can stretch to 45–75 min, and up to 90 min in gridlock or heavy rain. Take the Bali Mandara Toll Road, not the Jl. By Pass Ngurah Rai through Jimbaran, and make sure the driver has an e-toll card or small IDR cash.</p>
+    <h3>Money</h3>
+    <p>Carry IDR 2–3 million cash for entry fees, tips and warungs. Uluwatu Temple entry is cash at the gate.</p>
+  </section>
+</main>
+
+<footer>Bali 2026 · made for the BBI trip</footer>
+
+<script>
+const IG = id => "https://www.instagram.com/reel/" + id;
+const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+const DAYS = [
+ { key:"19", dow:"Sat", date:"2026-12-19", title:"Arrive, Nusa Dua", where:"Nusa Dua · beach club if possible",
+   pills:[["Arrival",""],["Optional beach club","warn"]],
+   items:[
+    ["2:45pm","Land at Bali (DPS)","Allow about 1 hour for immigration, the levy check and bags. The e-VOA is already done, which saves time."],
+    ["3:45pm","SIM, rupiah, meet driver","Buy a SIM or eSIM and get some rupiah in arrivals, then meet the pre-booked driver."],
+    ["4:00pm","Drive to Conrad Bali","25–35 min via the Bali Mandara Toll Road. Late afternoon is peak, so allow 45–75 min, especially in rain.",[["📍 Map",MAP("Conrad Bali Nusa Dua")]]],
+    ["4:45pm","Check in and freshen up",""],
+    ["5:15pm","FINNS Beach Club, Canggu (if possible)","About 1 hr 1 min from the hotel. Entry is free; beds have a minimum spend. Sunset around 6:30pm.",[["Reel",IG("DauSOZWMYyY/?dmpr=MWczZm5qNzhzZjV1dQ=="),"ig"],["📍 Map",MAP("FINNS Beach Club Canggu")]],true],
+    ["or","Suvaya (closer option)","About 38 min from the hotel — easier after a flight.",[["Reel",IG("CpourDwvwev/?fqnt=OWJvdG1uc2xmb3Ny"),"ig"],["📍 Map",MAP("Suvaya Bali")]],true],
+    ["10:00pm","Back at the hotel","Sunday's pickup is early. If you're tired, skip the beach club and eat at the resort or Bali Collection."]
+   ]},
+ { key:"20", dow:"Sun", date:"2026-12-20", title:"Ubud adventure day", where:"Ubud + Bedugul · Transport: Riana (driver)",
+   pills:[["Adventure",""],["BBI group arrives","bbi"]],
+   note:"Four stops make this a long day. If it runs late, Ulun Danu Beratan is the one to drop — it adds about 3 hours of driving.",
+   items:[
+    ["6:30am","Leave the Conrad","About 1.5 hours to Cretya Ubud (Alas Harum, Tegallalang)."],
+    ["8:00am","Breakfast at Cretya Ubud","Infinity pools over the rice terraces.",[["Reel",IG("Da0qpuosaPU/?jplx=MWFhc3lneGZtYTJodQ=="),"ig"],["📍 Map",MAP("Cretya Ubud")]],true],
+    ["9:30am","Ubud Ultimate ATV Quad Bike Adventure","With optional Bali tour. About 1.5–2 hours through jungle, rice fields, mud and river tracks, with a shower after. Runs in the rain.",[["Reel",IG("DILk6hQtXmU/?avpt=MWxnZzltaWhxMzNvaQ=="),"ig"]],true],
+    ["12:00pm","Bali's Longest Superman Zipline + Rice Terrace Culture Tour","Fly face-down over the valley, then the rice-terrace walk. Lunch nearby.",[["Reel",IG("DKET_YGpWpt/?lqvp=MTE0Y3lqZHh0ZDdtbA=="),"ig"]],true],
+    ["2:00pm","Drive to Bedugul","About 1.5 hours north into the mountains."],
+    ["3:30pm","Ulun Danu Beratan Temple","The \"floating\" lake temple. Cooler up here (about 18–22°C) — bring a light layer.",[["Reel",IG("DQpRfMojt7f/?dmpr=cGx3cGU2b256Y3Q3"),"ig"],["📍 Map",MAP("Ulun Danu Beratan Temple")]],true],
+    ["4:30pm","Leave Bedugul","About 2–2.5 hours back to Nusa Dua."],
+    ["7:00pm","Back at the Conrad","Meet the BBI family as they arrive; relaxed dinner. Early night — Monday's pickup is 4:00–4:30am."]
+   ],
+   bring:["Old shoes or strapped sandals","Full change of clothes + plastic bag (ATV)","Swimwear for the Cretya pool","Light jacket for Bedugul","Cash for entry fees and tips"]},
+ { key:"21", dow:"Mon", date:"2026-12-21", title:"Bali Instagramable Tour", where:"Gate of Heaven + Ubud · with Jyoti (Aayush TBC) · Transport: Santosh Dai",
+   pills:[["Package B",""],["Night Owl tonight","bbi"]],
+   note:"The package lists pickup 4:00–4:30am and back 5:00–5:30pm. Ask the driver to aim for 5:00pm because of the Night Owl session.",
+   items:[
+    ["4:00am","Hotel pickup","With breakfast boxes (ask the Conrad the night before). About 2.5 hours to Lempuyang."],
+    ["7:00am","Lempuyang Temple — Gate of Heaven","Take a photo queue number first thing. Entry about IDR 150,000 per person; sarongs provided; shuttle from the official car park.",[["Reel",IG("C97CR2gy5Zc/?jplx=MW5zaTUwYThuM2ppZw=="),"ig"],["📍 Map",MAP("Lempuyang Temple Gate of Heaven")]],true],
+    ["10:30am","Tirta Gangga Water Palace","Stepping stones, koi ponds and fountains. Entry about IDR 90,000 per adult.",[["Reel",IG("DgG-VQXSkBy/?avpt=cHRxODVuNjl4aTE4"),"ig"],["📍 Map",MAP("Tirta Gangga Water Palace")]],true],
+    ["12:00pm","Lunch on the way",""],
+    ["1:30pm","Bali Swing","Over the jungle; long-dress hire is usually on site.",[["Reel",IG("DcOURLlo1Xd/?hvrq=MWk2Nmh6MzcwMnlhZA=="),"ig"]],true],
+    ["3:00pm","Coffee Plantation","Luwak coffee and tea tasting.",[["Reel",IG("DQ5327Jkmni/?dmpr=YnUxMDU0ZnB3aDVt"),"ig"]],true],
+    ["5:00pm","Back at the hotel","Rest and get ready."],
+    ["Evening","Night Owl session + dinner","With Going Crown Rashmi and Smita Jyotiprakash (time and venue to be confirmed)."]
+   ]},
+ { key:"22", dow:"Tue", date:"2026-12-22", title:"Water, culture & Kecak", where:"Nusa Dua / Uluwatu · Transport: Riana (driver), Grab as backup",
+   pills:[["GWK booked",""],["Kecak booked",""],["BBI cultural day","bbi"]],
+   items:[
+    ["Morning","Water activity at Tanjung Benoa","Next to the hotel: parasailing, jet ski, banana boat, flyboard or the glass-bottom boat to Turtle Island. Back by about 12pm to shower and change.",[["📍 Map",MAP("Tanjung Benoa water sports")]]],
+    ["Day","BBI temples (SJKC) and cultural day","With the group."],
+    ["3:00pm","Garuda Wisnu Kencana (GWK) Cultural Park","Booked (booked 11 Dec). About 30 min from Nusa Dua. Allow 1.5–2 hours for the giant statue and cultural performances.",[["Reel",IG("DRSArsukklt/?evlk=MXZjc3l0YXc0bHNuNQ=="),"ig"],["📍 Map",MAP("Garuda Wisnu Kencana Cultural Park")]],true],
+    ["4:45pm","Drive to Uluwatu Temple","20–25 min. Temple entry isn't in the Kecak ticket: IDR 50,000 per adult at the gate, cash.",[["📍 Map",MAP("Uluwatu Temple")]]],
+    ["5:15pm","Take your seats","Upper rows facing the sea get the sunset behind the stage."],
+    ["6:00pm","Kecak & Fire Dance at Uluwatu Temple","Booked (booked 11 Dec). About 1 hour.",[["Instagram reference",IG("DVT5Sv4AS3C/?lqvp=MTExaDFsc2g4YTYwZQ=="),"ig"]],true],
+    ["7:15pm","Back to Nusa Dua","Riana back to the hotel, or an optional seafood dinner at Jimbaran Bay (about 25 min).",[["📍 Jimbaran",MAP("Jimbaran Bay seafood")]]]
+   ],
+   bring:["Both ticket QR codes (screenshot them) + photo ID","Cash for Uluwatu entry","Shoulders and knees covered","Keep sunglasses and phones away from the monkeys"]},
+ { key:"23", dow:"Wed", date:"2026-12-23", title:"Nusa Penida west island tour", where:"Nusa Penida · whole day with BBI",
+   pills:[["BBI","bbi"],["Ticket link to come","warn"],["Cost split 50/50",""]],
+   note:"Final times come with the ticket link. This is the expected shape of the day.",
+   items:[
+    ["6:00am","Pickup to Sanur harbour","30–40 min. Ask the hotel for a breakfast box."],
+    ["7:30am","Fast boat to Nusa Penida","About 40 min. Sit near the back; take motion-sickness tablets 30 min before."],
+    ["9:15am","Kelingking Beach (T-Rex cliff)","First, before the crowds. Stay at the viewpoint at the top — the path down is steep and dangerous.",[["📍 Map",MAP("Kelingking Beach Nusa Penida")]],true],
+    ["11:00am","Broken Beach & Angel's Billabong","Side by side. Only go near Angel's Billabong when the sea is calm.",[["📍 Map",MAP("Broken Beach Nusa Penida")]],true],
+    ["12:30pm","Lunch",""],
+    ["2:00pm","Crystal Bay","Swim or snorkel.",[["📍 Map",MAP("Crystal Bay Nusa Penida")]]],
+    ["4:30pm","Boat back to Sanur","Hotel around 6pm. Early night — Thursday's Batur pickup is at 2am."]
+   ],
+   bring:["Swimwear under clothes + towel","Reef shoes or grippy sandals","Hat with a strap (windy)","Dry bag for phones","About IDR 200,000 cash each"]},
+ { key:"24", dow:"Thu", date:"2026-12-24", title:"Batur sunrise & fly home", where:"Nusa Dua → home · Christmas Eve",
+   pills:[["Sunrise tour",""],["Leave by 5:45pm","warn"]],
+   note:"The Batur tour finishes up the mountain around 8am, but the drive back is about 2.5 hours — expect to be at the hotel around 10:00–10:30am.",
+   items:[
+    ["2:00am","Mount Batur Jeep Sunrise Day Tour With Photographer","Private tour with round-trip hotel transfers, English. About 2.5 hours to Kintamani.",[["Reel",IG("DVDAzRYiNzO/?fqnt=ODk4YW43enp3azQ2"),"ig"],["📍 Map",MAP("Mount Batur jeep sunrise")]],true],
+    ["5:50am","Sunrise over Mount Batur","Jeep viewpoint over the volcano and lake, then the black lava fields and breakfast, with the photographer."],
+    ["8:00am","Leave Batur","Back at the hotel about 10:00–10:30am."],
+    ["11:00am","Massage","Conrad spa couples treatment or a local spa in Nusa Dua — book ahead."],
+    ["12:00pm","Check out","Ask for late check-out, or store bags and keep using the pool. Rest after the 2am start."],
+    ["Afternoon","Last swim and pack",""],
+    ["4:00pm","Early Christmas Eve dinner","At the resort with the BBI family (if the group dinner is later, have an early bite)."],
+    ["5:45pm","Leave for the airport","Normally 25–35 min via the toll road, but Christmas Eve: allow 45–75 min, up to 90 in gridlock or rain.",null,true],
+    ["7:00pm","Arrive at DPS","About 3 hours before the 10:00pm flight."]
+   ],
+   bring:["Warm layer and sneakers for Batur","Dry change of clothes","Passports and boarding passes"]}
+];
+
+const BOOKED = [
+ ["Flights (19 & 24 Dec)","Done"],["Conrad Bali, 19–24 Dec","Done"],["e-VOA visa","Done"],
+ ["GWK Cultural Park entrance, 22 Dec","Booked 11 Dec"],["Kecak & Fire Dance, Uluwatu, 22 Dec 6pm","Booked 11 Dec"]
+];
+
+const CHECKS = [
+ ["Entry",[
+  "Bali tourist levy: IDR 150,000 each at lovebali.baliprov.go.id — save the QR",
+  "All Indonesia arrival card from 16 Dec (within 72 hours of landing)",
+  "Passports valid 6+ months from 19 Dec",
+  "Travel insurance covering boats, ATV and zipline"]],
+ ["Bookings still to do",[
+  "Airport pickup Sat 19 Dec 2:45pm — send flight number; e-toll card for the toll road",
+  "Sat 19 (optional): FINNS or Suvaya table/bed",
+  "Sun 20: Riana (driver), 6:30am pickup, Ubud + Bedugul",
+  "Sun 20: Cretya Ubud breakfast (check booking / minimum spend)",
+  "Sun 20: Ubud Ultimate ATV Quad Bike Adventure, ~9:30am",
+  "Sun 20: Superman Zipline + Rice Terrace Culture Tour, ~12pm",
+  "Mon 21: Package B – Bali Instagramable Tour (Santosh/Jyoti; transport Santosh Dai); ask back by 5pm",
+  "Confirm with Aayush for Mon 21 (sets car size)",
+  "Tue 22: Riana (driver) + morning water activity",
+  "Thu 24: Mount Batur Jeep Sunrise Tour With Photographer, private, 2am pickup",
+  "Thu 24: massage ~11am",
+  "Thu 24: airport transfer 5:45pm via the toll road"]],
+ ["Check with the BBI group",[
+  "Nusa Penida ticket link, 50/50 split and pickup time",
+  "SJKC temples plan and meeting time on 22 Dec",
+  "Night Owl time and venue on 21 Dec",
+  "Group Christmas Eve dinner time (need to leave by 5:45pm)"]],
+ ["Ask the Conrad",[
+  "Breakfast boxes for Mon 21 (4am) and Wed 23 (6am)",
+  "Late check-out or bag storage on 24 Dec"]],
+ ["Last week before flying",[
+  "Screenshot + print passports, e-Visa, levy QR, arrival card, e-tickets, hotel, GWK & Kecak tickets, tour vouchers, insurance",
+  "Tell the bank; check card fees; IDR 2–3 million cash",
+  "Roaming or eSIM",
+  "Apps: Grab, WhatsApp, Google Maps offline, Google Translate",
+  "Save Riana's WhatsApp number"]],
+ ["Pack",[
+  "Temple outfits (shoulders + knees covered)","Old shoes + change of clothes for the ATV","Light jacket (Bedugul) + warm layer (Batur)",
+  "Swimwear ×2, reef shoes","Sunscreen SPF 50, repellent, sunglasses","Motion-sickness tablets","Power bank, dry bag","Type C/F plug adapter"]]
+];
+
+const BUDGET = [
+ ["Bali tourist levy",28,28,"IDR 150k each"],
+ ["Airport transfers (19 & 24 Dec)",50,60,""],
+ ["FINNS or Suvaya, Sat 19 (optional)",0,200,"Transport + food & drinks"],
+ ["Riana (driver), Sun 20 + tip",75,100,"~12.5 h incl. Bedugul"],
+ ["Cretya Ubud breakfast",40,80,""],
+ ["ATV Quad Bike Adventure",110,160,"Tandem for two"],
+ ["Superman Zipline + Rice Terrace Tour",100,200,"Estimate"],
+ ["Ulun Danu Beratan entry",15,15,"Estimate"],
+ ["Package B – Instagramable Tour (your share)",150,350,"Check what's included"],
+ ["Water activity, Tue 22",50,200,"Depends on rides"],
+ ["Riana (driver), Tue 22 + tip",50,75,"Grab is cheaper"],
+ ["Uluwatu Temple entry",9,9,"IDR 50k each, cash"],
+ ["Nusa Penida (your 50/50 share)",100,220,"Confirm with ticket link"],
+ ["Mount Batur Jeep Sunrise + Photographer",200,320,"Estimate"],
+ ["Massage, Thu 24",60,400,"Local spa low, Conrad high"],
+ ["Food: lunches, dinners, Christmas Eve",400,900,""],
+ ["SIM cards, snacks, small tips",50,100,""]
+];
+
+const PHOTOS = [
+ ["Sat 19","FINNS or Suvaya","Sunset, ~6:30pm","Silhouette against the sunset from the beach or a daybed","Arrive before 6pm for a good spot"],
+ ["Sun 20","Cretya Ubud infinity pools","8–9am","Pool-edge shot with the rice terraces behind","Mornings are quietest"],
+ ["Sun 20","ATV track","Morning","Action shot mid-puddle with mud splash","Waterproof pouch or GoPro chest mount; parks sell photo packages"],
+ ["Sun 20","Superman zipline","Midday","Face-down \"flying\" shot over the valley","Ask about the video package"],
+ ["Sun 20","Ulun Danu Beratan Temple","Afternoon","Tiered shrines \"floating\" on the lake, mountains behind","Shoot from the lakeside lawn left of the temple"],
+ ["Mon 21","Lempuyang — Gate of Heaven","~7am","Mirror \"reflection\" shot — prayer hands, jump or arms open, Mt Agung behind","Queue number first; ~3–4 poses; tip IDR 10–20k; cloud often covers Agung after 8am"],
+ ["Mon 21","Tirta Gangga stepping stones","Late morning","On the octagonal stones with koi around your feet","Fish food costs a few thousand rupiah"],
+ ["Mon 21","Bali Swing","Early afternoon","Flowing long dress trailing in the air; tandem or \"bird nest\"","Red, yellow or white pops against green"],
+ ["Mon 21","Coffee Plantation","Afternoon","Flat-lay of the tasting tray","Shoot from directly above"],
+ ["Tue 22","Tanjung Benoa water sports","Morning","Parasailing or jet ski action shot","Ask about a camera package"],
+ ["Tue 22","GWK Cultural Park","Afternoon","Wide shot of the giant statue from the plaza","Shoot from low down to show scale"],
+ ["Tue 22","Uluwatu cliff walk","4:45–5:15pm","Clifftop wall with the ocean below; golden-hour silhouettes","Hold sunglasses and phones tight — monkeys"],
+ ["Tue 22","Kecak Fire Dance","6pm","Dancers and fire with the sunset behind","Upper seats facing the sea; burst mode, no flash"],
+ ["Wed 23","Kelingking (T-Rex cliff)","Before 10am","Wide shot from the top platform","Viewpoint only"],
+ ["Wed 23","Broken Beach & Angel's Billabong","Late morning","Arch framing the sea; edge of the clear pool","Billabong only when the sea is calm"],
+ ["Wed 23","BBI group shot","Any stop","Whole group on the Kelingking platform","Ask the guide to shoot on several phones"],
+ ["Thu 24","Mount Batur sunrise","~5:50am","On the jeep with sunrise over the volcano and lake","Photographer included — plan 2–3 poses"],
+ ["Thu 24","Batur lava fields","~7am","Jeep on black lava, volcano behind","Bright colours stand out"]
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* Bali date (UTC+8) */
+function baliToday(){
+  const d = new Date(Date.now() + 8*3600*1000);
+  return d.toISOString().slice(0,10);
+}
+
+/* Countdown */
+(function(){
+  const start = new Date("2026-12-19T14:45:00+08:00").getTime();
+  const end = new Date("2026-12-24T22:00:00+08:00").getTime();
+  const now = Date.now();
+  if (now < start){
+    const days = Math.ceil((start - now)/86400000);
+    $("#countdown").textContent = days; $("#countLabel").textContent = days === 1 ? "day to go" : "days to go";
+  } else if (now <= end){
+    $("#countdown").textContent = "Now"; $("#countLabel").textContent = "we're in Bali";
+  } else { $("#countdown").textContent = "✓"; $("#countLabel").textContent = "trip done"; }
+})();
+
+/* View tabs */
+document.querySelectorAll("nav.views button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav.views button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === b.dataset.view));
+  window.scrollTo({top: document.querySelector("header.hero").offsetHeight, behavior:"smooth"});
+}));
+
+/* Days */
+function renderDay(k){
+  const d = DAYS.find(x => x.key === k);
+  document.querySelectorAll(".daychip").forEach(c => c.setAttribute("aria-selected", c.dataset.k === k));
+  let h = `<div class="dayhead"><h2>${esc(d.dow)} ${esc(d.key)} Dec · ${esc(d.title)}</h2><div class="where">${esc(d.where)}</div></div>`;
+  h += `<div class="pills">${d.pills.map(p => `<span class="pill ${p[1]}">${esc(p[0])}</span>`).join("")}</div>`;
+  if (d.note) h += `<div class="note">${esc(d.note)}</div>`;
+  h += `<ol class="tl">` + d.items.map(it => {
+    const [t, title, body, links, star] = it;
+    const l = (links||[]).map(x => `<a class="${x[2]||""}" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("");
+    return `<li class="${star?"star":""}"><div class="t">${esc(t)}</div><div class="card"><h3>${esc(title)}</h3>${body?`<p>${esc(body)}</p>`:""}${l?`<div class="links">${l}</div>`:""}</div></li>`;
+  }).join("") + `</ol>`;
+  if (d.bring) h += `<div class="bring"><h4>Bring</h4><ul>${d.bring.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
+  $("#dayBody").innerHTML = h;
+  store.set("bali-day", k);
+}
+(function(){
+  const today = baliToday();
+  $("#dayChips").innerHTML = DAYS.map(d =>
+    `<button class="daychip ${d.date===today?"today":""}" role="tab" data-k="${d.key}"><small>${d.dow}</small><b>${d.key}</b></button>`).join("");
+  document.querySelectorAll(".daychip").forEach(c => c.addEventListener("click", () => renderDay(c.dataset.k)));
+  const t = DAYS.find(d => d.date === today);
+  renderDay(t ? t.key : (store.get("bali-day") || "19"));
+})();
+
+/* Checklist */
+(function(){
+  $("#booked").innerHTML = BOOKED.map(b => `<div><span>${esc(b[0])}</span><em>✓ ${esc(b[1])}</em></div>`).join("");
+  const saved = store.get("bali-checks") || {};
+  let html = "", n = 0;
+  CHECKS.forEach(([g, items], gi) => {
+    html += `<div class="group"><h3>${esc(g)}</h3>`;
+    items.forEach((t, i) => { const id = gi+"-"+i; n++;
+      html += `<label class="check"><input type="checkbox" data-id="${id}" ${saved[id]?"checked":""}><span>${esc(t)}</span></label>`; });
+    html += `</div>`;
+  });
+  $("#checkGroups").innerHTML = html;
+  function prog(){
+    const s = store.get("bali-checks") || {}; const done = Object.values(s).filter(Boolean).length;
+    $("#progBar").style.width = (100*done/n) + "%"; $("#progText").textContent = `${done} of ${n} done`;
+  }
+  document.querySelectorAll(".check input").forEach(cb => cb.addEventListener("change", () => {
+    const s = store.get("bali-checks") || {}; s[cb.dataset.id] = cb.checked; store.set("bali-checks", s); prog();
+  }));
+  prog();
+})();
+
+/* Budget */
+(function(){
+  const lo = BUDGET.reduce((a,r)=>a+r[1],0), hi = BUDGET.reduce((a,r)=>a+r[2],0);
+  const f = v => "$" + v.toLocaleString("en-AU");
+  $("#budgetBig").innerHTML = `<div><span>Low</span><b>${f(lo)}</b><span>AUD for two</span></div><div style="background:var(--coral)"><span>High</span><b>${f(hi)}</b><span>AUD for two</span></div>`;
+  $("#budgetTbl").innerHTML = `<tr><th>Item</th><th class="n">Low</th><th class="n">High</th></tr>` +
+    BUDGET.map(r => `<tr><td>${esc(r[0])}${r[3]?`<small>${esc(r[3])}</small>`:""}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join("") +
+    `<tr class="total"><td>Total</td><td class="n">${f(lo)}</td><td class="n">${f(hi)}</td></tr>`;
+})();
+
+/* Photos */
+(function(){
+  const days = ["All", ...new Set(PHOTOS.map(p => p[0]))];
+  let cur = "All";
+  function draw(){
+    $("#photoFilter").innerHTML = days.map(d => `<button aria-pressed="${d===cur}" data-d="${d}">${d}</button>`).join("");
+    document.querySelectorAll("#photoFilter button").forEach(b => b.onclick = () => { cur = b.dataset.d; draw(); });
+    $("#photoList").innerHTML = PHOTOS.filter(p => cur==="All" || p[0]===cur).map(p =>
+      `<div class="spot"><div class="d">${esc(p[0])}</div><h3>${esc(p[1])}</h3><div class="when">⏰ ${esc(p[2])}</div><p><b style="color:var(--ink)">Shot:</b> ${esc(p[3])}</p><p>💡 ${esc(p[4])}</p></div>`).join("");
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
