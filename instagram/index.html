@@ -126,10 +126,10 @@ li.isdone .t b{text-decoration:line-through;opacity:.55}
 
 .story916 .pic{aspect-ratio:9/16;max-height:520px}
 .stk{font:700 15px Inter}
-.ph{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#4b1f5e,#2a1238)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ph .fb{position:absolute;inset:0}.ph .fb svg{width:100%;height:100%;display:block}
-.ph .ov{position:absolute;inset:0;width:100%;height:100%}
+.phx{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#4b1f5e,#2a1238)}
+.phx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.phx .fb{position:absolute;inset:0}.phx .fb svg{width:100%;height:100%;display:block}
+.phx .ov{position:absolute;inset:0;width:100%;height:100%}
 .ratio45 .pic{aspect-ratio:4/5}
 .credit{font-size:11px;color:var(--muted)}.credit a{color:var(--muted)}
 .capbox{white-space:pre-wrap;font:13px/1.45 Inter;background:#f7f3f8;border-radius:10px;padding:8px 10px;color:#3b3342;max-height:140px;overflow:auto}
@@ -303,8 +303,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
 <footer>@san_iota · growth plan · built with Claude</footer>
 <div class="toast" id="toast"></div>
 
-<script src="mocks.js"></script>
-<script src="ideas.js"></script>
+<script src="mocks.js?v=3"></script>
+<script src="ideas.js?v=3"></script>
 <script>
 /* ---------- storage (per device, best-effort) ---------- */
 const KEY='sanIotaIG.v1';
@@ -460,7 +460,7 @@ function render(){
   // next post
   const bali=new Date('2026-12-19T14:45:00+08:00').getTime();
   const n=nextPost(now);
-  let h=`<div class="k">${now<bali?'Next post · Bali in '+Math.ceil((bali-now)/864e5)+' days':'Next post'}</div>`;
+  let h=`<div class="k">${now<bali?'Next post · Bali in '+Math.floor((bali-now)/864e5)+' days':'Next post'}</div>`;
   if(n){h+=`<h3>${esc(n.title)}</h3><div class="when">${esc(n.when)}</div><div class="cd">${fmtLeft(n.t-now)} <small>to go</small></div><div class="row">`;
     if(n.cap)h+=`<button class="btn ig" data-copy="${n.id}">Copy caption</button>`;
     if(n.id)h+=`<button class="btn ghost" data-t="${n.id}">Mark posted ✓</button>`;
@@ -484,7 +484,7 @@ function render(){
   $('#dayFilter').innerHTML=DAYS.map(([k,l])=>`<button data-day="${k}" aria-selected="${k===dayF}">${l}</button>`).join('');
   $('#shotGrid').innerHTML=SHOTS.filter(s=>dayF==='all'||s.d===dayF).map(s=>`
    <article class="shot ${S.thirds?'thirds':''}">
-    <div class="pic">${BALI_PHOTOS[s.id]?`<div class="ph"><div class="fb">${SC[s.scene]()}</div><img loading="lazy" src="${UNS(BALI_PHOTOS[s.id].id,'45')}" alt="" onerror="this.remove()"></div>`:SC[s.scene]()}<span class="badge">${DAYS.find(d=>d[0]===s.d)[1]} · ${esc(s.time)}</span><span class="fmt">${esc(s.fmt)}</span><span class="done">${chk(s.id)}</span></div>
+    <div class="pic">${BALI_PHOTOS[s.id]?`<div class="phx"><div class="fb">${SC[s.scene]()}</div><img loading="lazy" src="${UNS(BALI_PHOTOS[s.id].id,'45')}" alt="" onerror="this.remove()"></div>`:SC[s.scene]()}<span class="badge">${DAYS.find(d=>d[0]===s.d)[1]} · ${esc(s.time)}</span><span class="fmt">${esc(s.fmt)}</span><span class="done">${chk(s.id)}</span></div>
     <div class="body"><div class="meta">${esc(s.spot)}</div><h4>${esc(s.shot)}</h4>
      <dl><dt>Pose</dt><dd>${esc(s.pose)}</dd><dt>How</dt><dd>${esc(s.how)}</dd></dl>
      <div class="acts">${s.reel?`<a class="btn ig" href="${s.reel}" target="_blank" rel="noopener">See example ↗</a>`:''}<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.spot.split(':')[0]+' Bali')}" target="_blank" rel="noopener">📍 Map</a></div>${BALI_PHOTOS[s.id]?`<div class="credit">Similar spot. Photo: <a href="${BALI_PHOTOS[s.id].page}" target="_blank" rel="noopener">${esc(BALI_PHOTOS[s.id].by)}</a> / Unsplash</div>`:'<div class="credit">Sketch of the frame. Tap See example for the real spot.</div>'}

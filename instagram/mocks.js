@@ -92,7 +92,7 @@ window.UNS=(id,r)=>`https://images.unsplash.com/${id}?w=540&h=${r==='45'?675:960
 /* A photo card picture: real photo + overlay, with a drawn fallback if the photo can't load */
 window.PHOTOPIC=function(spec){
   const fb=spec.fallback?window.MOCK({r:spec.r,bg:spec.fallback.bg,draw:spec.fallback.draw,kind:spec.kind}):'';
-  return `<div class="ph">${fb?`<div class="fb">${fb}</div>`:''}<img loading="lazy" alt="${X(spec.alt||'')}" src="${UNS(spec.photo.id,spec.r)}" onerror="this.remove()">${window.MOCKO(spec)}</div>`;
+  return `<div class="phx">${fb?`<div class="fb">${fb}</div>`:''}<img loading="lazy" alt="${X(spec.alt||'')}" src="${UNS(spec.photo.id,spec.r)}" onerror="this.remove()">${window.MOCKO(spec)}</div>`;
 };
 
 window.MP=P; window.MT=T;
