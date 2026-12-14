@@ -14,15 +14,17 @@ const daysBetween=(a,b)=>Math.round((day(b)-day(a))/864e5);
 const iso=d=>d.toISOString().slice(0,10);
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const median=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const org=a=>a.filter(p=>!isB(p));
 const fmt1=x=>(Math.round(x*10)/10).toString();
 
 function stories(){const own=(S.slog||[]);const hidden=S.slogHide||{};return [...SEED_STORIES.filter(s=>!hidden[s.id]),...own].sort((a,b)=>(a.d+a.time)<(b.d+b.time)?-1:1)}
+function isB(p){return !!(S.boost||{})[p.u||p.id]}
 function feedAll(){return [...FEED,...(S.flog||[]).map(p=>({d:p.d,t:p.t,c:p.title,n:+p.comments||0,u:'',mine:true,id:p.id}))].sort((a,b)=>a.d<b.d?-1:1)}
 
 /* ---------- KPI tiles ---------- */
 function kpis(){
  const today=iso(new Date()), F=feedAll(), last=F[F.length-1], since=daysBetween(last.d,today);
- const y=+today.slice(0,4), thisY=F.filter(p=>+p.d.slice(0,4)===y), prevY=F.filter(p=>+p.d.slice(0,4)===y-1);
+ const y=+today.slice(0,4), thisY=org(F).filter(p=>+p.d.slice(0,4)===y), prevY=org(F).filter(p=>+p.d.slice(0,4)===y-1);
  const avgY=mean(thisY.map(p=>p.n)), avgP=mean(prevY.map(p=>p.n));
  const st=stories(), lastS=st[st.length-1], prevS=st[st.length-2];
  const wkStart=new Date();wkStart.setDate(wkStart.getDate()-((wkStart.getDay()+6)%7));const ws=iso(wkStart);
@@ -31,7 +33,7 @@ function kpis(){
  return `<div class="kgrid">
   ${tile('Latest Story views',lastS?lastS.views:'–',lastS?(prevS&&prevS.views!=null?`${lastS.views>=prevS.views?'▲':'▼'} ${Math.abs(lastS.views-prevS.views)} vs previous`:'Baseline set '+lastS.d.slice(8)+' Dec'):'Log a Story below','')}
   ${tile('Days since last feed post',since,since>7?'⚠ Plan: max 3 days':'✓ On track',since>7?'bad':'good')}
-  ${tile(`Avg comments / post (${y})`,fmt1(avgY),avgP?`${avgY>=avgP?'▲':'▼'} from ${fmt1(avgP)} in ${y-1}`:'',avgY>=avgP?'good':'bad')}
+  ${tile(`Avg comments / organic post (${y})`,fmt1(avgY),avgP?`${avgY>=avgP?'▲':'▼'} from ${fmt1(avgP)} in ${y-1}`:'',avgY>=avgP?'good':'bad')}
   ${tile('This week',`${wkPosts}/3`,`feed posts · ${wkStories} Stories`,wkPosts>=3?'good':'')}
  </div>`;
 }
@@ -41,14 +43,16 @@ function insights(){
  const today=iso(new Date()), F=feedAll(), out=[];
  const since=daysBetween(F[F.length-1].d,today);
  const gaps=[];for(let i=1;i<F.length;i++)gaps.push(daysBetween(F[i-1].d,F[i].d));
- const y=+today.slice(0,4), thisY=F.filter(p=>+p.d.slice(0,4)===y), prevY=F.filter(p=>+p.d.slice(0,4)===y-1);
- const best=[...F].sort((a,b)=>b.n-a.n)[0];
+ const O=org(F), nb=F.length-O.length;
+ const y=+today.slice(0,4), thisY=O.filter(p=>+p.d.slice(0,4)===y), prevY=O.filter(p=>+p.d.slice(0,4)===y-1);
+ const best=[...O].sort((a,b)=>b.n-a.n)[0];
  const yGaps=[];for(let i=1;i<F.length;i++)if(+F[i].d.slice(0,4)===y)yGaps.push(daysBetween(F[i-1].d,F[i].d));
  if(since>7)out.push(['bad','⏳',`<b>${since} days since your last feed post.</b> The algorithm shows new posts mainly to people who engaged recently, so a long gap restarts you from a smaller audience. Your Bali Reel on Sun 20 Dec ends this gap.`]);
  if(prevY.length)out.push([mean(thisY.map(p=>p.n))>=mean(prevY.map(p=>p.n))?'good':'bad','📈',`<b>${y} is your best year so far:</b> ${thisY.length} posts averaging ${fmt1(mean(thisY.map(p=>p.n)))} comments each, vs ${prevY.length} posts and ${fmt1(mean(prevY.map(p=>p.n)))} in ${y-1}. Without the one ${best.n}-comment post it's ${fmt1(mean(thisY.filter(p=>p!==best).map(p=>p.n)))}, still up.`]);
+ out.unshift(nb?['','💸',`<b>${nb} boosted post${nb>1?'s':''} left out of the averages.</b> Paid reach isn't organic growth, so these numbers show only what your content earns by itself.`]:['bad','💸','<b>Did you boost any posts?</b> Tick them under "Your posts" below so the averages only count organic engagement.']);
  out.push(['','🗓️',`<b>You usually post about once a month.</b> The middle gap between posts in ${y} is ${median(yGaps)} days; the plan is every 2–3 days. Posting more often is the biggest lever you have.`]);
- out.push(['good','🏆',`<b>Best post: "${E(best.c)}"</b> (${best.t}, ${day(best.d).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})}) with ${best.n} comments, ${fmt1(best.n/median(F.map(p=>p.n)))}× your typical post. It's bright, outdoors and confident, so make more like it.`]);
- const fm={};F.forEach(p=>{(fm[p.t]=fm[p.t]||[]).push(p.n)});
+ out.push(['good','🏆',`<b>Best organic post: "${E(best.c)}"</b> (${best.t}, ${day(best.d).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})}) with ${best.n} comments, ${fmt1(best.n/median(O.map(p=>p.n)))}× your typical organic post. It's bright, outdoors and confident, so make more like it.`]);
+ const fm={};O.forEach(p=>{(fm[p.t]=fm[p.t]||[]).push(p.n)});
  const fr=Object.entries(fm).map(([t,v])=>[t,median(v),v.length]).sort((a,b)=>b[1]-a[1]);
  out.push(['','🎞️',`<b>By format, the differences are small:</b> ${fr.map(([t,m,n])=>`${t}s ${fmt1(m)} (n=${n})`).join(', ')} comments per post (median). Comments alone don't separate them yet. Reels are still the format that reaches non-followers, so keep Reels as your Tuesday slot.`]);
  const st=stories();
@@ -64,16 +68,16 @@ function chartEngagement(W){
  const t0=day('2022-01-01').getTime(), t1=Date.now(), X=d=>L+(day(d).getTime()-t0)/(t1-t0)*(W-L-R);
  const max=Math.max(...F.map(p=>p.n)), Y=v=>T+(H-T-B)*(1-v/Math.ceil(max/5)/5);
  const ticks=[0,5,10,15,20,25].filter(v=>v<=Math.ceil(max/5)*5);
- const best=[...F].sort((a,b)=>b.n-a.n)[0];
+ const best=[...org(F)].sort((a,b)=>b.n-a.n)[0];
  const yrs=[2022,2023,2024,2025,2026];
- const yAvg=yrs.map(y=>{const v=F.filter(p=>+p.d.slice(0,4)===y).map(p=>p.n);return v.length?[y,mean(v)]:null}).filter(Boolean);
+ const yAvg=yrs.map(y=>{const v=org(F).filter(p=>+p.d.slice(0,4)===y).map(p=>p.n);return v.length?[y,mean(v)]:null}).filter(Boolean);
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Comments per feed post, 2022 to now">
   ${ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.grid}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${C.muted}">${v}</text>`).join('')}
   ${yrs.map(y=>`<text x="${X(y+'-07-01')}" y="${H-10}" text-anchor="middle" font-size="11" fill="${C.muted}">${y}</text>`).join('')}
   ${yAvg.map(([y,a])=>{const x1=Math.max(L,X(y+'-01-01')),x2=Math.min(W-R,X(y+'-12-31'));return `<line x1="${x1}" x2="${x2}" y1="${Y(a)}" y2="${Y(a)}" stroke="${C.plum}" stroke-width="2" stroke-dasharray="5 4" opacity=".55"><title>${y} average: ${fmt1(a)} comments/post</title></line>`}).join('')}
-  ${F.map(p=>{const isB=p===best;return `<g><line x1="${X(p.d)}" x2="${X(p.d)}" y1="${Y(0)}" y2="${Y(p.n)}" stroke="${isB?C.accent:C.bar}" stroke-width="2"/><circle cx="${X(p.d)}" cy="${Y(p.n)}" r="${isB?6:4.5}" fill="${isB?C.accent:C.plum}" stroke="#fff" stroke-width="2"/><circle cx="${X(p.d)}" cy="${Y(p.n)}" r="12" fill="transparent"><title>${p.d} · ${p.t} · ${p.n} comments\n${p.c}</title></circle></g>`}).join('')}
+  ${F.map(p=>{const isBest=p===best;return `<g><line x1="${X(p.d)}" x2="${X(p.d)}" y1="${Y(0)}" y2="${Y(p.n)}" stroke="${isBest?C.accent:C.bar}" stroke-width="2"/>${isB(p)?`<circle cx="${X(p.d)}" cy="${Y(p.n)}" r="4.5" fill="#fff" stroke="${C.warn}" stroke-width="2.5"/>`:`<circle cx="${X(p.d)}" cy="${Y(p.n)}" r="${isBest?6:4.5}" fill="${isBest?C.accent:C.plum}" stroke="#fff" stroke-width="2"/>`}<circle cx="${X(p.d)}" cy="${Y(p.n)}" r="12" fill="transparent"><title>${p.d} · ${p.t}${isB(p)?' · BOOSTED':''} · ${p.n} comments\n${p.c}</title></circle></g>`}).join('')}
   <text x="${X(best.d)-8}" y="${Y(best.n)+4}" text-anchor="end" font-size="12" font-weight="700" fill="${C.ink}">${best.n} · best post</text>
- </svg><div class="leg"><span><i style="background:${C.plum}"></i>Each post (hover for details)</span><span><i class="dash"></i>Year average</span></div>`;
+ </svg><div class="leg"><span><i style="background:${C.plum}"></i>Each post (hover for details)</span><span><i style="background:#fff;border:2px solid ${C.warn};border-radius:50%"></i>Boosted (not in averages)</span><span><i class="dash"></i>Year average (organic)</span></div>`;
 }
 function chartGaps(W){W=W||680;
  const F=feedAll(), y=new Date().getFullYear(), rows=[];
@@ -113,7 +117,14 @@ function storyForm(){
  <label class="ck"><input type="checkbox" name="mention"> @mention</label><label class="ck"><input type="checkbox" name="location"> Location</label></div>
  <button class="btn ig" type="submit">Save</button> <span class="note">Find the numbers: open the Story → swipe up.</span></form></details>`;
 }
+function postList(){
+ const F=feedAll().slice().reverse();
+ return `<details class="card plist"><summary><b>Your posts</b> · tick the ones you boosted (${F.filter(isB).length} ticked)</summary>
+ <div class="pl">${F.map(p=>`<label class="pr"><input type="checkbox" data-boost="${E(p.u||p.id)}" ${isB(p)?'checked':''}><span class="pd">${p.d.slice(8)}/${p.d.slice(5,7)}/${p.d.slice(2,4)}</span><span class="pt ${p.t.toLowerCase()}">${p.t}</span><span class="pc">${E(p.c)}</span><span class="pn">${p.n} 💬</span>${p.u?`<a href="${p.u}" target="_blank" rel="noopener" title="Open on Instagram">↗</a>`:''}</label>`).join('')}</div>
+ <p class="note">Ticked = paid boost. It's left out of the averages and shown as a hollow dot on the chart. Saved on this device.</p></details>`;
+}
 const CHANGES=[
+ ['15 Dec','Boosted posts: tick them under "Your posts" so averages and insights count only organic engagement.'],
  ['15 Dec','Dashboard redesigned around your real Instagram data: KPI tiles, automatic insights, an engagement chart, posting gaps, an activity heatmap and a Story log (first entry: 49 views).'],
  ['14 Dec','Stories & reach tab: tonight\'s coffee → food plan, reach and hashtag rules, settings, caption templates, a Story log + review.'],
  ['14 Dec','Real-photo idea cards: 6 coffee, 6 food, all 24 idea-bank posts, and 9 Bali shots, each with text, sticker placement and a caption in your style.'],
@@ -125,6 +136,7 @@ window.renderDash=function(){
  host.innerHTML=`${kpis()}
  <h3 class="sub">What the data says</h3><div class="card">${insights()}</div>
  <h3 class="sub">Comments per feed post since 2022</h3><div class="card chart">${chartEngagement(CW)}<p class="note">Comments include your own replies. Data from Instagram, ${FEED_ASOF}. Ask Claude to refresh it.</p></div>
+${postList()}
  <h3 class="sub">Days between posts this year</h3><div class="card chart">${chartGaps(CW)}</div>
  <h3 class="sub">Activity: last 16 weeks</h3><div class="card chart">${heatmap()}</div>
  <h3 class="sub">Story log</h3><div class="card">${storyTable()}${storyForm()}</div>
@@ -135,10 +147,11 @@ window.renderDash=function(){
   (S.slog=S.slog||[]).push({id:'s'+Date.now(),d:fd.get('d'),time:new Date().toTimeString().slice(0,5),title:fd.get('title'),views:n('views'),likes:n('likes'),replies:n('replies'),sticker:fd.get('sticker'),mention:!!fd.get('mention'),location:!!fd.get('location')});
   save();render();toast('Story logged ✓')});
 };
+document.addEventListener('change',e=>{const c=e.target.closest('[data-boost]');if(!c)return;S.boost=S.boost||{};if(c.checked)S.boost[c.dataset.boost]=1;else delete S.boost[c.dataset.boost];save();const op=document.querySelector('details.plist')?.open;render();if(op)document.querySelector('details.plist').open=true;});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sdel]');if(!b)return;S.slog=(S.slog||[]).filter(s=>s.id!==b.dataset.sdel);save();render();});
 /* hero stats */
 window.heroStats=function(){const st=stories(),F=feedAll(),since=daysBetween(F[F.length-1].d,iso(new Date()));
- const y=new Date().getFullYear();return {views:st.length?st[st.length-1].views:'–',since,avg:fmt1(mean(F.filter(p=>+p.d.slice(0,4)===y).map(p=>p.n)))}};
+ const y=new Date().getFullYear();return {views:st.length?st[st.length-1].views:'–',since,avg:fmt1(mean(org(F).filter(p=>+p.d.slice(0,4)===y).map(p=>p.n)))}};
 })();
 /* redraw charts at the new width when the screen size changes */
 (function(){let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(window.renderDash)window.renderDash()},200)})})();
