@@ -131,6 +131,7 @@ function postList(){
  <p class="note">Ticked = paid boost. It's left out of the averages and shown as a hollow dot on the chart. Saved on this device.</p></details>`;
 }
 const CHANGES=[
+ ['15 Dec','Today\'s action plan at the top of the Dashboard: a day-by-day checklist (pre-trip, Bali, then a weekly routine), with ‹ › to look ahead and a streak counter. Daily 9pm reminder in Google Calendar.'],
  ['15 Dec','Views added from your grid (5 posts + 3 others). Pinned #2 and #3 marked as boosted (174K and 119K views) and left out of the benchmarks.'],
  ['15 Dec','Boosted posts: tick them under "Your posts" so averages and insights count only organic engagement.'],
  ['15 Dec','Dashboard redesigned around your real Instagram data: KPI tiles, automatic insights, an engagement chart, posting gaps, an activity heatmap and a Story log (first entry: 49 views).'],
