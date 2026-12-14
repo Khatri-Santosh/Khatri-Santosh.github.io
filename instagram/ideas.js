@@ -217,6 +217,15 @@ window.IDEA_CARDS=[
 
 /* ---------- Real photos for the Bali shot list (similar spots; your saved Reel shows the exact one) ---------- */
 window.BALI_PHOTOS={
+ s3:ph('photo-1584660042073-f22ae92b1c05','Kevin Wiegand','man-riding-red-atv-on-brown-field-during-daytime-XkOe8RoW3s0'),
+ s4:ph('photo-1693878658414-42bed08fc192','Roger Ce','a-man-riding-a-zip-line-over-a-lush-green-forest-MfvSYKy6Fls'),
+ s6:ph('photo-1537953773345-d172ccf13cf1','Road Trip with Raj','person-at-lempuyang-temple-split-gates-sELcHR_bGVs'),
+ s7:ph('photo-1761565655572-55d5fc2174e0','Jayde Keroi','water-palace-with-statues-and-lush-greenery-2GyhO8mAlPA'),
+ s8:ph('photo-1736259762030-69d6ccff5cca','Kristijan Arsov','a-woman-in-a-blue-dress-swinging-from-a-rope-8P4Y3lulKp8'),
+ s10:ph('photo-1632904074880-b77f02b6d01e','Nabit Photos','a-person-is-parasailing-over-the-ocean-with-a-boat-GFORPUwDshI'),
+ s11:ph('photo-1735611687262-242fff168cb6','Michael Stevanus Hartono','a-large-statue-of-a-god-on-top-of-a-mountain-XBPmoKavdeM'),
+ s17:ph('photo-1727335333476-8aa180978ff6','Suzana Pra','a-man-jumping-off-of-a-jeep-into-the-air-YahTXyewbb0'),
+ s18:ph('photo-1508591086314-d7deb00cede9','Hugo Villegas','mountain-over-bed-of-clouds-gJiG3zJZmr8'),
  s1:ph('photo-1616484173745-07f25fd0547f','Muhammad Novrijal','silhouette-of-palm-trees-near-body-of-water-during-sunset-G7Ch00h8Ong'),
  s2:ph('photo-1555400038-63f5ba517a47','Niklas Weiss','rice-terraces-in-tegelalang-bali--2WlTWZLnRc'),
  s5:ph('photo-1711609110590-5ad5c4599e56','Katarzyna Zygnerska','pura-ulun-danu-bratan-temple-bali-Y0UUhY1V7Po'),
