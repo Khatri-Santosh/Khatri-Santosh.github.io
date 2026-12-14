@@ -197,10 +197,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
     <h2 class="sec">Stories &amp; reach</h2>
     <p class="lead">Your Story playbook for any day out, plus the hashtag, tag and settings rules that still work. Tick the frames as you post them.</p>
 
-    <h3 class="sub">Tonight · Mon 14 Dec · food outing</h3>
+    <h3 class="sub">Tonight · Mon 14 Dec · coffee, then food</h3>
     <div class="card"><ul class="todo" id="tonight"></ul>
       <div class="row"><button class="btn ig" data-ct="foodcheck">Copy checklist story text</button></div>
-      <p class="note" style="margin-top:8px">Send the photos to Claude to get the checklist rendered on your photo as a 1080×1920 Story.</p>
+      <p class="note" style="margin-top:8px">Timing: post the coffee frames as they happen, then wait at least 30–60 min before the first food frame. Spreading them out puts you back at the front of the Story bar.</p>
+      <p class="note" style="margin-top:4px">Send the photos to Claude to get the checklist rendered on your photo as a 1080×1920 Story.</p>
     </div>
 
     <h3 class="sub">The Story formula for any outing</h3>
@@ -378,10 +379,10 @@ const IDEAS={
 const MONTHS=['Baseline (31 Dec)','Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027'];
 
 
-const TONIGHT=['Arrival: sign or entrance + location sticker + @mention the restaurant','Food close-up: 5–8 sec video near warm light','Poll or emoji slider ("Momo or burger?" / "How hungry am I? 🤤")','Building Daily checklist frame (copy the text below)','Close: "Rate this place 1–10" slider or "Best place to eat in Sydney? 👇"'];
+const TONIGHT=['☕ Café arrival: sign or cup in hand + location sticker + @mention the café','☕ Coffee hero: 5 sec video of the pour or latte art close-up + music sticker','☕ Poll: "Coffee after 5pm: yes or no?"','🍽️ Restaurant arrival: sign or table + location sticker + @mention the restaurant','🍽️ Food close-up: 5–8 sec video near warm light (steam, first bite)','✅ Building Daily checklist frame (copy the text below)','🍽️ Close: "Rate this place 1–10" slider or "Best place to eat in Sydney? 👇"'];
 const SETTINGS=['Story replies from Everyone (Settings → Messages and story replies)','Allow sharing Stories to messages (Settings → Sharing and reuse)','Professional account Insights checked weekly','Spam comments hidden on old posts'];
 const CT={
- foodcheck:"9–5 done ✅\nGym done ✅\nGood food done ✅\n\nWork hard. Eat well. Repeat.\n\nBuilding Daily ┃ Work\n┃ Rest\n┃ Repeat",
+ foodcheck:"9–5 done ✅\nCoffee done ✅\nGood food done ✅\n\nWork hard. Refuel. Repeat.\n\nBuilding Daily ┃ Work\n┃ Refuel\n┃ Repeat",
  long:"[One-line opening statement]\n\n[One reflective motivational paragraph: growth, restart, never too late, keep moving forward.]\n\n[Optional: one short question 👇]\n\n#grow #restart #sydney #nepal #life",
  medium:"[One flowing sentence about building the life of your dreams: health, growth, success, balance.]\n.",
  short:"[One or two short poetic lines, e.g. Blessed. Eternity in a moment.]\n.",
@@ -437,7 +438,7 @@ function render(){
   $('#tl').innerHTML=PHASES.map((p,i)=>`<div class="ph ${i===cur?'now':i<cur?'done':''}"><small>${p.m}</small><b>${p.name}</b></div>`).join('');
 
   // this week: next 7 days of posts
-  const tonightLi=(new Date(now)).toDateString()===new Date('2026-12-14T12:00:00+11:00').toDateString()?`<li><div class="d">Mon<b>14 Dec</b></div><div class="t"><b><span class="tag story">Stories</span>Food outing: 5-frame Story plan</b><span>Open the Stories &amp; reach tab</span><div class="row" style="margin-top:6px"><button class="btn ghost" data-go="story" style="padding:6px 11px;font-size:13px">Open plan</button></div></div></li>`:'';
+  const tonightLi=(new Date(now)).toDateString()===new Date('2026-12-14T12:00:00+11:00').toDateString()?`<li><div class="d">Mon<b>14 Dec</b></div><div class="t"><b><span class="tag story">Stories</span>Coffee, then food: 7-frame Story plan</b><span>Open the Stories &amp; reach tab</span><div class="row" style="margin-top:6px"><button class="btn ghost" data-go="story" style="padding:6px 11px;font-size:13px">Open plan</button></div></div></li>`:'';
   const wk=POSTS.filter(p=>{const t=new Date(p.at).getTime();return t>now-864e5&&t<now+7*864e5});
   $('#weekList').innerHTML=tonightLi+(wk.length?wk.map(schedLi).join(''):`<li><div class="t"><b>Tue, Thu, Sun · 7:30pm</b><span>Weekly rhythm: see Post schedule</span></div></li>`);
 
