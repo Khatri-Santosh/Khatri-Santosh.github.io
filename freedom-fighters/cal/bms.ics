@@ -6,15 +6,15 @@ METHOD:PUBLISH
 X-WR-CALNAME:BMS — Business Mindset Session
 BEGIN:VEVENT
 UID:e-bms@freedom-fighters
-DTSTAMP:20261215T101756Z
+DTSTAMP:20261215T104600Z
 SUMMARY:BMS — Business Mindset Session
 DTSTART:20270109T183000
 DTEND:20270109T220000
 LOCATION:Sydney\, venue TBA
 DESCRIPTION:Sydney session with Santosh & Jyoti (also running in Canberra
  \, Perth\, Adelaide\, Melbourne and Darwin). Cost $35. Business attire on
- ly. Scan the QR code on the flyer for tickets.\nMore: https://khatri-sant
- osh.github.io/freedom-fighters/
+ ly. Get your ticket with the button below (or scan the QR code on the fly
+ er).\nMore: https://khatri-santosh.github.io/freedom-fighters/
 URL:https://khatri-santosh.github.io/freedom-fighters/
 BEGIN:VALARM
 ACTION:DISPLAY
