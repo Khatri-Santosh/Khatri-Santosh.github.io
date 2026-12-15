@@ -9,7 +9,8 @@ const BOOSTED_PINNED=[{slot:'Pinned #2',views:174000},{slot:'Pinned #3',views:11
 const GRID_OTHER=[{what:'Pinned #1 (photo, two people seated)',views:2418},{what:'Summit carousel',views:1731},{what:'"I Love You Forever" Reel',views:1224}];
 const FEED=[["2026-11-03","Carousel","Smile is free, confidence is earned.",6,"p/DfS69x5E5IB"],["2026-09-24","Reel","Life when I'm offline 🌅",2,"reel/Ddql6dMz9Ss"],["2026-07-24","Carousel","Standing tall, no matter what's behind me 😎",4,"p/DbK9-H_k9C-"],["2026-07-03","Photo","Wifey ❤️",5,"p/DaVLYadzoLy"],["2026-06-06","Carousel","Shift happens. Better when the sun is out.",21,"p/DZPh1nEE2iF"],["2026-05-10","Reel","Discipline > Motivation 🧠⚡",7,"reel/DYKGGEOzT5Z"],["2026-04-08","Reel","9-5 pays the bills. 5-9 builds the dream.",8,"reel/DW31uEwkxVx"],["2026-02-20","Photo","In love, and working on dreams together",6,"p/DU-NotliUT8"],["2026-01-24","Carousel","Another casual click 📸",8,"p/DT5GdZtkwzL"],["2025-09-29","Carousel","Vision without execution is delusion.",6,"p/DPLw9OyE8-i"],["2025-09-10","Reel","Don't limit yourself ✨",6,"reel/DObNo3Hk0ob"],["2025-08-24","Reel","From different ships to same boat now 📈",4,"reel/DNumOpG5lMH"],["2025-08-17","Reel","The only way to do great work is to love what you do",3,"reel/DNb8e0ETDM8"],["2025-05-17","Carousel","💚 ✨",1,"p/DJwkNLuTk2O"],["2024-08-22","Reel","Blessed 😇",5,"reel/C--Xy1CyVFm"],["2024-08-18","Reel","Retirement is a choice ✨",0,"reel/C-zJtuaSSZF"],["2023-11-23","Reel","Everyday Everywhere a little bit better",8,"reel/Cz-mkGwLxyh"],["2023-10-29","Photo","💫✨",3,"p/Cy-Fg1eL9QS"],["2023-07-16","Reel","✅ Got ✍️",4,"reel/Cuvzg6LOWtI"],["2023-03-25","Reel","Tick Tick BOOM 💥",2,"reel/CqM0lPQs5A8"],["2023-02-23","Reel","Consistency is the key!",5,"reel/CpBhVajtb0X"],["2022-07-03","Photo","🕴😇😉",6,"p/Cfib_BiLjX-"],["2022-06-30","Carousel","❄️ ⛄️",3,"p/CfbgZJeJxWo"],["2022-06-01","Carousel","(no caption)",3,"p/CeP5zrdL1Ms"],["2022-05-09","Carousel","To travel is to take a journey into yourself 🍀",0,"p/CdVQKJSLLQE"]]
  .map(([d,t,c,n,u])=>({d,t,c,n,u:'https://www.instagram.com/'+u+'/',v:VIEWS[u]??null})).sort((a,b)=>a.d<b.d?-1:1);
-const SEED_STORIES=[{id:'seed1',d:'2026-12-14',time:'19:13',title:'Coffee at Oliver Brown: "9-5 done / 5-9 starts now"',views:49,likes:8,likesPlus:true,replies:null,sticker:'none',mention:false,location:true,music:true}];
+const SEED_STORIES=[{id:'seed1',d:'2026-12-14',time:'19:13',title:'Coffee at Oliver Brown: "9-5 done / 5-9 starts now"',views:49,likes:8,likesPlus:true,replies:null,sticker:'none',mention:false,location:true,music:true},
+ {id:'seed2',d:'2026-12-15',time:'21:40',title:'EW seminar: "Thinking is the hardest work. Learning is the best investment." (crowd shot, text + hashtags)',views:null,likes:null,replies:null,sticker:'none',mention:false,location:false,music:true}];
 
 const C={ink:'#1c1424',muted:'#6a6172',grid:'#ece6ef',bar:'#b9a6c9',accent:'#e1306c',plum:'#4b1f5e',good:'#1f7a4d',warn:'#b45309'};
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -22,6 +23,7 @@ const org=a=>a.filter(p=>!isB(p));
 const fmt1=x=>(Math.round(x*10)/10).toString();
 
 function stories(){const own=(S.slog||[]);const hidden=S.slogHide||{};return [...SEED_STORIES.filter(s=>!hidden[s.id]),...own].sort((a,b)=>(a.d+a.time)<(b.d+b.time)?-1:1)}
+function storiesV(){return stories().filter(s=>s.views!=null)}
 function isB(p){return !!(S.boost||{})[p.u||p.id]}
 function feedAll(){return [...FEED,...(S.flog||[]).map(p=>({d:p.d,t:p.t,c:p.title,n:+p.comments||0,u:'',mine:true,id:p.id}))].sort((a,b)=>a.d<b.d?-1:1)}
 
@@ -30,7 +32,7 @@ function kpis(){
  const today=iso(new Date()), F=feedAll(), last=F[F.length-1], since=daysBetween(last.d,today);
  const y=+today.slice(0,4), thisY=org(F).filter(p=>+p.d.slice(0,4)===y), prevY=org(F).filter(p=>+p.d.slice(0,4)===y-1);
  const avgY=mean(thisY.map(p=>p.n)), avgP=mean(prevY.map(p=>p.n));
- const st=stories(), lastS=st[st.length-1], prevS=st[st.length-2];
+ const st=stories(), sv=storiesV(), lastS=sv[sv.length-1], prevS=sv[sv.length-2];
  const wkStart=new Date();wkStart.setDate(wkStart.getDate()-((wkStart.getDay()+6)%7));const ws=iso(wkStart);
  const wkPosts=F.filter(p=>p.d>=ws).length, wkStories=st.filter(s=>s.d>=ws).length;
  const tile=(label,val,sub,tone)=>`<div class="kt"><span class="kl">${label}</span><b class="kv">${val}</b><span class="ks ${tone||''}">${sub}</span></div>`;
@@ -62,7 +64,8 @@ function insights(){
  const fm={};O.forEach(p=>{(fm[p.t]=fm[p.t]||[]).push(p.n)});
  const fr=Object.entries(fm).map(([t,v])=>[t,median(v),v.length]).sort((a,b)=>b[1]-a[1]);
  out.push(['','🎞️',`<b>By format, the differences are small:</b> ${fr.map(([t,m,n])=>`${t}s ${fmt1(m)} (n=${n})`).join(', ')} comments per post (median). Comments alone don't separate them yet. Reels are still the format that reaches non-followers, so keep Reels as your Tuesday slot.`]);
- const st=stories();
+ const st=storiesV(), stAll=stories(), pend=stAll.filter(s=>s.views==null);
+ if(pend.length){const s=pend[pend.length-1];out.push(['','⏱️',`<b>Waiting on numbers: "${E(s.title.split(':')[0])}" Story</b> (${day(s.d).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}, ${s.time}). Check Activity after 24 hours and add its views. ${s.sticker==='none'?'It has no sticker, so it\'s another no-sticker data point for the test.':''}`]);}
  if(st.length){const s=st[st.length-1];out.push(['good','👀',`<b>Your latest Story reached ${s.views} people</b>${s.likes?`, and at least ${s.likes} liked it`:''}. ${!s.mention?'It had no @mention, so the café couldn\'t reshare it. ':''}${s.sticker==='none'?'It had no sticker to tap. Add a poll or Add Yours next time and compare the views.':''}`]);}
  if(st.length>=2){const w=st.filter(s=>s.sticker&&s.sticker!=='none'),wo=st.filter(s=>!s.sticker||s.sticker==='none');
   if(w.length&&wo.length)out.push(['','🧪',`<b>Stickers test:</b> Stories with a sticker average ${Math.round(mean(w.map(s=>s.views)))} views (${w.length}) vs ${Math.round(mean(wo.map(s=>s.views)))} without (${wo.length}).`]);}
@@ -134,6 +137,7 @@ const CHANGES=[
  ['15 Dec','All 18 Bali shot cards now show a real photo: added Gate of Heaven, Tirta Gangga, Bali Swing, ATV, zipline, parasailing, GWK and Mount Batur.'],
  ['15 Dec','FF events: content kit on the Stories & reach tab (6 formats + captions). EW/FNH/NBH capture tasks added to the daily plan, with a reminder before each function.'],
  ['15 Dec','Today\'s action plan at the top of the Dashboard: a day-by-day checklist (pre-trip, Bali, then a weekly routine), with ‹ › to look ahead and a streak counter. Daily 9pm reminder in Google Calendar.'],
+ ['15 Dec','Tonight\'s EW seminar Story logged (posted 9:40pm with music, text and hashtags). Views to be added after 24 hours.'],
  ['15 Dec','Views added from your grid (5 posts + 3 others). Pinned #2 and #3 marked as boosted (174K and 119K views) and left out of the benchmarks.'],
  ['15 Dec','Boosted posts: tick them under "Your posts" so averages and insights count only organic engagement.'],
  ['15 Dec','Dashboard redesigned around your real Instagram data: KPI tiles, automatic insights, an engagement chart, posting gaps, an activity heatmap and a Story log (first entry: 49 views).'],
@@ -162,7 +166,7 @@ document.addEventListener('change',e=>{const c=e.target.closest('[data-boost]');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sdel]');if(!b)return;S.slog=(S.slog||[]).filter(s=>s.id!==b.dataset.sdel);save();render();});
 /* hero stats */
 window.heroStats=function(){const st=stories(),F=feedAll(),since=daysBetween(F[F.length-1].d,iso(new Date()));
- const y=new Date().getFullYear();return {views:st.length?st[st.length-1].views:'–',since,avg:fmt1(mean(org(F).filter(p=>+p.d.slice(0,4)===y).map(p=>p.n)))}};
+ const sv=storiesV(), y=new Date().getFullYear();return {views:sv.length?sv[sv.length-1].views:'–',since,avg:fmt1(mean(org(F).filter(p=>+p.d.slice(0,4)===y).map(p=>p.n)))}};
 })();
 /* redraw charts at the new width when the screen size changes */
 (function(){let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(window.renderDash)window.renderDash()},200)})})();
