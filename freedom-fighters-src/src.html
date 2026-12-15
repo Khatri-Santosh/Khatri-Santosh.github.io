@@ -739,7 +739,7 @@ function qRender(){const el=$('qual');if(!el)return;const p=S.promo||{};
   return `<div class="qm"><h3>${MF[i]} ${i?'2027':'2026'}<small>${fut?'Opens '+MF[i].slice(0,3)+' 1':q.length+' qualified'}</small></h3>
   ${q.length?`<div class="gl">🏆 Qualified (PV + 2MG1)</div>${chips(q,'g')}`:fut?'<p class="em">Coming up. Keep building!</p>':'<p class="em">No one fully qualified yet this month. Who’s first?</p>'}
   ${g.length?`<div class="gl">✅ MG1 done · PV to go</div>${chips(g,'h')}`:''}${v.length?`<div class="gl">✅ PV done · MG1 to go</div>${chips(v,'')}`:''}</div>`};
- const share=()=>{const L=[`🏆 Kianniny qualifiers: ${MF[mi]}`,...by(r=>ok(r,mi)).map(n=>'✅ '+n)];const g=by(r=>mg(r,mi));if(g.length)L.push('','MG1 done, PV to go: '+g.join(', '));L.push('','Keep fighting, team! 🔥');return L.join('\n')};
+ const share=()=>{const L=[`🏆 Kianniny qualifiers: ${MF[mi]}`,...by(r=>ok(r,mi)).map(n=>'✅ '+n)];const g=by(r=>mg(r,mi));if(g.length)L.push('','MG1 done, PV to go: '+g.join(', '));const pv2=by(r=>pv(r,mi));if(pv2.length)L.push('','PV done, MG1 to go: '+pv2.join(', '));L.push('','Keep fighting, team! 🔥');return L.join('\n')};
  el.innerHTML=`<div class="qh"><span class="lb">${esc(p.title||'Promotion')}</span><h2>Qualifiers 🏆</h2><p>${esc((p.criteria||[]).join(' · '))}</p></div>
  <div class="qct">${[0,1,2].map(i=>`<div class="${i===mi?'now':''}"><b>${i>mi?'–':TR.filter(r=>ok(r,i)).length}</b><span>${MF[i]}</span></div>`).join('')}</div>
  ${full.length||three.length?`<div class="qm full"><h3>Fully qualified<small>all 3 months</small></h3>${full.length?`<div class="gl">Verified by upline</div>${chips(full,'g')}`:''}${three.length?`<div class="gl">All 3 months · awaiting check</div>${chips(three,'h')}`:''}</div>`:''}
