@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freedom Fighters//Upcoming Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kianniny Bush Cottage trip
+BEGIN:VEVENT
+UID:e-kiantrip@freedom-fighters
+DTSTAMP:20261215T091356Z
+SUMMARY:Kianniny Bush Cottage trip
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270316
+LOCATION:Kianniny Bush Cottage
+DESCRIPTION:Back to our favourite Kianniny Bush Cottage! Dates confirmed:
+  Fri 13 – Sun 15 March 2027. Qualify in December\, January and February
+  — Single: 100 PV + 2MG1\, Couple: 150 PV + 2MG1\, for 3 consecutive mo
+ nths.\nMore: https://khatri-santosh.github.io/freedom-fighters/
+URL:https://khatri-santosh.github.io/freedom-fighters/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kianniny Bush Cottage trip is tomorrow
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
