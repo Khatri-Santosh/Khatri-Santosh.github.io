@@ -483,12 +483,14 @@ function cal(){
  const k=sel,es=k?S.events.filter(e=>k>=e.date&&k<=(e.end||e.date)):[],wks=k?(S.weekly||[]).filter(w=>occurs(w,pd(k))):[];
  $('dayl').innerHTML=k?(`<h3 style="margin:12px 0 0">${fmt(k)}</h3>`+(es.length||wks.length?wks.map(wkRow).join('')+es.map(evRow).join(''):'<p class="note">Nothing on this day.</p>')):'<p class="note">Tap a day to see what’s on.</p>';
 }
-function flyUntil(f){if(f.until)return f.until;const d=[];
- S.events.forEach(e=>{if(e.flyer===f.id)d.push(e.end||e.date)});
- (S.weekly||[]).forEach(w=>{if(w.week&&w.week.flyer===f.id)d.push(w.week.date)});
- if(S.promo&&S.promo.flyer===f.id&&S.promo.qEnd)d.push(S.promo.qEnd);
- return d.length?d.sort().pop():null}
-const visFly=()=>S.flyers.filter(f=>{const u=flyUntil(f);return !u||u>=T});
+function endAt(date,time){const d=pd(date),t=tms(time);if(!t.length){d.setHours(23,59,59);return d}const e=t.length>1&&t[1]>t[0]?t[1]:t[0]+120;d.setMinutes(e);return d}
+function flyEnd(f){if(f.until)return endAt(f.until,'');const d=[];
+ S.events.forEach(e=>{if(e.flyer===f.id)d.push(e.end?endAt(e.end,''):endAt(e.date,e.time))});
+ (S.weekly||[]).forEach(w=>{if(w.week&&w.week.flyer===f.id)d.push(endAt(w.week.date,w.week.time||w.time))});
+ if(S.promo&&S.promo.flyer===f.id&&S.promo.qEnd)d.push(endAt(S.promo.qEnd,''));
+ return d.length?new Date(Math.max(...d)):null}
+const flyUntil=f=>{const e=flyEnd(f);return e?iso(e):null};
+const visFly=()=>{const now=new Date();return S.flyers.filter(f=>{const e=flyEnd(f);return !e||e>now})};
 function fly(){const FL=visFly();
  $('fly').innerHTML=FL.length?FL.map(f=>`<figure data-open="f:${esc(f.id)}" tabindex="0" role="button"><img src="${/^(data:image\/|f\/[\w-]+\.jpg$)/.test(f.img)?esc(f.img):''}" alt="${esc(f.title)}" loading="lazy"><figcaption><span><b>${esc(f.title)}</b><br><span class="note">Posted ${esc(fmt(f.date))}</span></span>${delBtn('flyers',f.id)}</figcaption></figure>`).join(''):'<div class="empty" style="flex:1">No flyers yet.</div>';
 }
