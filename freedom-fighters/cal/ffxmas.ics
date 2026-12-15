@@ -3,18 +3,21 @@ VERSION:2.0
 PRODID:-//Freedom Fighters//Upcoming Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Freedom Fighters Christmas Celebration
+X-WR-CALNAME:Freedom Fighters Christmas Celebrations
 BEGIN:VEVENT
 UID:e-ffxmas@freedom-fighters
-DTSTAMP:20261215T091709Z
-SUMMARY:Freedom Fighters Christmas Celebration
-DTSTART:20261226T180000
-DTEND:20261226T200000
-DESCRIPTION:More: https://khatri-santosh.github.io/freedom-fighters/
+DTSTAMP:20261215T092613Z
+SUMMARY:Freedom Fighters Christmas Celebrations
+DTSTART:20261226T170000
+DTEND:20261226T190000
+LOCATION:5A McCoy Street\, Toongabbie NSW 2146
+DESCRIPTION:Kris Kringle — bring a gift under $25. Food\, games and fun
+  — let’s join!\nMore: https://khatri-santosh.github.io/freedom-fighte
+ rs/
 URL:https://khatri-santosh.github.io/freedom-fighters/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Freedom Fighters Christmas Celebration starts in 45 minutes
+DESCRIPTION:Freedom Fighters Christmas Celebrations starts in 45 minutes
 TRIGGER:-PT45M
 END:VALARM
 END:VEVENT
