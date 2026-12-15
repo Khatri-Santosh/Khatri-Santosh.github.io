@@ -6,7 +6,7 @@
  * Members add/update their own row from the app. Only someone with the PIN can mark "Verified".
  * CHANGE THE PIN BELOW before deploying, and share it only with uplines.
  */
-const SHEET_ID = '1gmDUw1h0rHfwqoi_vo8ROU-GfaThfST99_sCWD7JI8U';
+const SHEET_ID = '182a3W2WIBLTMVn9cq2-9g_5mN5w9NMcp883oHCyBEOs';
 const PIN = 'CHANGE-ME';            // ← set your own upline PIN
 const FIRST = 6, LAST = 105;        // data rows on the Tracker tab
 const OK = ['✅', '❌', ''];
