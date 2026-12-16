@@ -6,10 +6,10 @@ METHOD:PUBLISH
 X-WR-CALNAME:Fight for Kianniny
 BEGIN:VEVENT
 UID:kian-daily-7@freedom-fighters
-DTSTAMP:20261215T120052Z
+DTSTAMP:20261216T011826Z
 SUMMARY:🔥 Good morning\, fighter — Fight for Kianniny!
-DTSTART:20261215T070000
-DTEND:20261215T071000
+DTSTART:20261216T070000
+DTEND:20261216T071000
 RRULE:FREQ=DAILY;UNTIL=20270228T235959
 DESCRIPTION:Today counts. Lock in your PV + 2MG1 and get one step closer 
  to Kianniny.\nSingle: 100 PV + 2MG1 for 3 consecutive months | Couple: 15
