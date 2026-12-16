@@ -135,6 +135,7 @@ function postList(){
  <p class="note">Ticked = paid boost. It's left out of the averages and shown as a hollow dot on the chart. Saved on this device.</p></details>`;
 }
 const CHANGES=[
+ ['17 Dec','Redesign + daily tracking: new Overview with KPI row, a 30-second daily check-in, follower and Story-view trends, a consistency calendar with a daily score, and a Daily log tab with export/import and "Copy for Claude".'],
  ['15 Dec','All 18 Bali shot cards now show a real photo: added Gate of Heaven, Tirta Gangga, Bali Swing, ATV, zipline, parasailing, GWK and Mount Batur.'],
  ['15 Dec','FF events: content kit on the Stories & reach tab (6 formats + captions). EW/FNH/NBH capture tasks added to the daily plan, with a reminder before each function.'],
  ['15 Dec','Today\'s action plan at the top of the Dashboard: a day-by-day checklist (pre-trip, Bali, then a weekly routine), with ‹ › to look ahead and a streak counter. Daily 9pm reminder in Google Calendar.'],
@@ -150,7 +151,7 @@ const CHANGES=[
 ];
 window.renderDash=function(){
  const host=document.getElementById('dashInsights');if(!host)return;const CW=Math.max(320,Math.min(680,(host.clientWidth||680)-34));
- host.innerHTML=`${kpis()}
+ host.innerHTML=`
  <h3 class="sub">What the data says</h3><div class="card">${insights()}</div>
  <h3 class="sub">Comments per feed post since 2022</h3><div class="card chart">${chartEngagement(CW)}<p class="note">Comments include your own replies. Data from Instagram, ${FEED_ASOF}. Ask Claude to refresh it.</p></div>
 ${postList()}
@@ -167,6 +168,7 @@ ${postList()}
 document.addEventListener('change',e=>{const c=e.target.closest('[data-boost]');if(!c)return;S.boost=S.boost||{};if(c.checked)S.boost[c.dataset.boost]=1;else delete S.boost[c.dataset.boost];save();const op=document.querySelector('details.plist')?.open;render();if(op)document.querySelector('details.plist').open=true;});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sdel]');if(!b)return;S.slog=(S.slog||[]).filter(s=>s.id!==b.dataset.sdel);save();render();});
 /* hero stats */
+window.storyList=()=>stories();window.feedList=()=>feedAll();
 window.heroStats=function(){const st=stories(),F=feedAll(),since=daysBetween(F[F.length-1].d,iso(new Date()));
  const sv=storiesV(), y=new Date().getFullYear();return {views:sv.length?sv[sv.length-1].views:'–',since,avg:fmt1(mean(org(F).filter(p=>+p.d.slice(0,4)===y).map(p=>p.n)))}};
 })();

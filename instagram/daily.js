@@ -37,6 +37,8 @@ function planFor(d){const k=iso(d);if(DATED[k])return {k,...DATED[k]};if(k<'2026
  const w=WEEK[d.getDay()];return {k,t:w.t,a:w.a};}
 function streak(){let n=0;const d=new Date();for(let i=0;i<120;i++){const x=new Date(d);x.setDate(d.getDate()-i);const k=iso(x);const p=planFor(x);const tot=p.a.length+EVERY.length;const done=[...Array(tot)].filter((_,j)=>S.done['d:'+k+':'+j]).length;
   if(done>=Math.ceil(tot/2))n++;else if(i>0)break;}return n}
+window.planProgress=function(k){const d=new Date(k+'T12:00:00');const p=planFor(d);const tot=p.a.length+EVERY.length;const done=[...Array(tot)].filter((_,j)=>S.done['d:'+k+':'+j]).length;return {done,tot,pct:tot?Math.round(done/tot*100):0}};
+window.planStreak=()=>streak();
 window.renderDaily=function(){const host=document.getElementById('dailyPlan');if(!host)return;
  const d=new Date();d.setDate(d.getDate()+off);const p=planFor(d);const items=[...p.a.map(x=>[x,'today']),...EVERY.map(x=>[x,'every'])];
  const done=items.filter((_,j)=>S.done['d:'+p.k+':'+j]).length;const pct=Math.round(done/items.length*100);
