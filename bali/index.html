@@ -74,6 +74,7 @@ section.view.on{display:block}
 .links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .links a{font-size:12.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px}
 .links a.ig{background:linear-gradient(90deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;border:0}
+.card img.mem{display:block;width:100%;border-radius:12px;margin-top:10px}
 .bring{margin-top:16px;background:var(--jungle);color:#e9f3ee;border-radius:var(--r);padding:14px 16px}
 .bring h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
 .bring ul{padding-left:18px}
@@ -211,15 +212,15 @@ const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIC
 
 const DAYS = [
  { key:"19", dow:"Sat", date:"2026-12-19", title:"Arrive, Nusa Dua", where:"Nusa Dua · FINNS, Suvaya or Soleil if possible",
-   pills:[["Arrival",""],["Optional: FINNS, Suvaya or Soleil","warn"]],
+   pills:[["Arrival",""],["✓ Done — dinner at Soleil",""]],
    items:[
     ["2:45pm","Land at Bali (DPS)","Allow about 1 hour for immigration, the levy check and bags. The e-VOA is already done, which saves time."],
     ["3:45pm","SIM, rupiah, meet driver","Buy a SIM or eSIM and get some rupiah in arrivals, then meet the pre-booked driver."],
     ["4:00pm","Drive to Conrad Bali","25–35 min via the Bali Mandara Toll Road. Late afternoon is peak, so allow 45–75 min, especially in rain.",[["📍 Map",MAP("Conrad Bali Nusa Dua")]]],
     ["4:45pm","Check in and freshen up",""],
-    ["5:15pm","FINNS Beach Club, Canggu (if possible)","About 1 hr 1 min from the hotel. Entry is free; beds have a minimum spend. Sunset around 6:30pm.",[["Reel",IG("DauSOZWMYyY/?dmpr=MWczZm5qNzhzZjV1dQ=="),"ig"],["📍 Map",MAP("FINNS Beach Club Canggu")]],true],
-    ["or","Suvaya (closer option)","About 38 min from the hotel — easier after a flight.",[["Reel",IG("CpourDwvwev/?fqnt=OWJvdG1uc2xmb3Ny"),"ig"],["📍 Map",MAP("Suvaya Bali")]],true],
-    ["or","Soleil at The Mulia Bali (closest option)","Beachfront restaurant at The Mulia in Nusa Dua — about 10 min from the Conrad, so the easiest choice after the flight. Book a table for sunset dinner.",[["Reel",IG("DTVHxfXjI9h/?knvt=MWt6ZnlpaHI5MWI1aw=="),"ig"],["📍 Map",MAP("Soleil The Mulia Bali Nusa Dua")]],true],
+    ["5:15pm","FINNS Beach Club, Canggu (skipped)","About 1 hr 1 min from the hotel. Entry is free; beds have a minimum spend. Sunset around 6:30pm.",[["Reel",IG("DauSOZWMYyY/?dmpr=MWczZm5qNzhzZjV1dQ=="),"ig"],["📍 Map",MAP("FINNS Beach Club Canggu")]],true],
+    ["or","Suvaya (skipped)","About 38 min from the hotel — easier after a flight.",[["Reel",IG("CpourDwvwev/?fqnt=OWJvdG1uc2xmb3Ny"),"ig"],["📍 Map",MAP("Suvaya Bali")]],true],
+    ["Evening","✓ Dinner at Soleil, The Mulia Bali","We went here on our first night — poolside dinner and a coconut dessert under the lights. About 10 min from the Conrad.",[["Reel",IG("DTVHxfXjI9h/?knvt=MWt6ZnlpaHI5MWI1aw=="),"ig"],["📍 Map",MAP("Soleil The Mulia Bali Nusa Dua")]],true,"photos/soleil-19dec.jpg"],
     ["10:00pm","Back at the hotel","Sunday's pickup is early. If you're tired, skip the beach club and eat at the resort or Bali Collection."]
    ]},
  { key:"20", dow:"Sun", date:"2026-12-20", title:"Ubud adventure day", where:"Ubud + Bedugul · Transport: Riana (driver)",
@@ -337,7 +338,7 @@ const CHECKS = [
 const BUDGET = [
  ["Bali tourist levy",28,28,"IDR 150k each"],
  ["Airport transfers (19 & 24 Dec)",50,60,""],
- ["FINNS, Suvaya or Soleil, Sat 19 (optional)",0,200,"Transport + food & drinks"],
+ ["Soleil dinner, Sat 19 (done)",0,200,"Update with the actual bill"],
  ["Riana (driver), Sun 20 + tip",75,100,"~12.5 h incl. Bedugul"],
  ["Cretya Ubud breakfast",40,80,""],
  ["ATV Quad Bike Adventure",110,160,"Tandem for two"],
@@ -417,9 +418,9 @@ function renderDay(k){
   h += `<div class="pills">${d.pills.map(p => `<span class="pill ${p[1]}">${esc(p[0])}</span>`).join("")}</div>`;
   if (d.note) h += `<div class="note">${esc(d.note)}</div>`;
   h += `<ol class="tl">` + d.items.map(it => {
-    const [t, title, body, links, star] = it;
+    const [t, title, body, links, star, img] = it;
     const l = (links||[]).map(x => `<a class="${x[2]||""}" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("");
-    return `<li class="${star?"star":""}"><div class="t">${esc(t)}</div><div class="card"><h3>${esc(title)}</h3>${body?`<p>${esc(body)}</p>`:""}${l?`<div class="links">${l}</div>`:""}</div></li>`;
+    return `<li class="${star?"star":""}"><div class="t">${esc(t)}</div><div class="card"><h3>${esc(title)}</h3>${body?`<p>${esc(body)}</p>`:""}${l?`<div class="links">${l}</div>`:""}${img?`<img class="mem" src="${esc(img)}" alt="${esc(title)}" loading="lazy">`:""}</div></li>`;
   }).join("") + `</ol>`;
   if (d.bring) h += `<div class="bring"><h4>Bring</h4><ul>${d.bring.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`;
   $("#dayBody").innerHTML = h;
