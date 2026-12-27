@@ -6,10 +6,10 @@ METHOD:PUBLISH
 X-WR-CALNAME:Freedom Fighters events
 BEGIN:VEVENT
 UID:w-ew@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:Entrepreneurship Workshop (EW)
-DTSTART:20261222T200000
-DTEND:20261222T220000
+DTSTART:20270105T200000
+DTEND:20270105T220000
 RRULE:FREQ=MONTHLY;BYDAY=TU;BYSETPOS=1,2,3,-2
 LOCATION:Merrylands
 DESCRIPTION:Dress: Business formal\nLearn the business overview\nSpecial 
@@ -26,10 +26,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:w-fnh@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:Friday Night Hangout (FNH)
-DTSTART:20261218T200000
-DTEND:20261218T220000
+DTSTART:20270101T200000
+DTEND:20270101T220000
 RRULE:FREQ=WEEKLY;BYDAY=FR
 EXDATE:20261211T200000
 LOCATION:Homebush
@@ -45,10 +45,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:w-nbh@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:Network Building Hangout (NBH)
-DTSTART:20261220T183000
-DTEND:20261220T203000
+DTSTART:20261227T183000
+DTEND:20261227T203000
 RRULE:FREQ=WEEKLY;BYDAY=SU
 LOCATION:Upline Platinum's place
 DESCRIPTION:Use your learnings to build your network\nPractise public spe
@@ -62,25 +62,8 @@ TRIGGER:-PT45M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e-bali@freedom-fighters
-DTSTAMP:20261216T011826Z
-SUMMARY:Bronze Trip Bali
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261225
-LOCATION:Bali
-DESCRIPTION:For all Bronze qualifiers (qualifying period Jan–Nov 2026).
-  Special guests: Rashmi & Smita Jyotiprakash.\nMore: https://khatri-santo
- sh.github.io/freedom-fighters/
-URL:https://khatri-santosh.github.io/freedom-fighters/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Bronze Trip Bali is tomorrow
-TRIGGER:-PT15H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:e-bms@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:BMS — Business Mindset Session
 DTSTART:20270109T183000
 DTEND:20270109T220000
@@ -98,7 +81,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-conv@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:T1G Summer Entrepreneurship Convention 2027
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270215
@@ -118,25 +101,8 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e-ffxmas@freedom-fighters
-DTSTAMP:20261216T011826Z
-SUMMARY:Freedom Fighters Christmas Celebrations
-DTSTART:20261226T170000
-DTEND:20261226T190000
-LOCATION:5A McCoy Street\, Toongabbie NSW 2146
-DESCRIPTION:Kris Kringle — bring a gift under $25. Food\, games and fun
-  — let’s join!\nMore: https://khatri-santosh.github.io/freedom-fighte
- rs/
-URL:https://khatri-santosh.github.io/freedom-fighters/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Freedom Fighters Christmas Celebrations starts in 45 minutes
-TRIGGER:-PT45M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:e-ham1@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:HAM / SAM
 DTSTART:20261229T200000
 DTEND:20261229T220000
@@ -151,7 +117,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:e-go615@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:Go 6/15 Leadership weekend
 DTSTART;VALUE=DATE:20270416
 DTEND;VALUE=DATE:20270419
@@ -166,28 +132,8 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e-chcheer@freedom-fighters
-DTSTAMP:20261216T011826Z
-SUMMARY:Amway Christmas Cheer at Castle Hill
-DTSTART:20261219T100000
-DTEND:20261219T140000
-LOCATION:Castle Hill Experience Centre
-DESCRIPTION:Celebrate the festive season! Lucky door prize\, Deluxe Chris
- tmas Hamper giveaway\, complimentary sample bag with any 100 PV spend (wh
- ile stocks last)\, festive refreshments incl. XS mocktails and a hydratio
- n station\, festive beauty tips and foundation matching\, and a Christmas
-  colouring-in station for the kids. Bring the family!\nMore: https://khat
- ri-santosh.github.io/freedom-fighters/
-URL:https://khatri-santosh.github.io/freedom-fighters/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Amway Christmas Cheer at Castle Hill starts in 45 minutes
-TRIGGER:-PT45M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:e-kiantrip@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:Kianniny Bush Cottage trip
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270316
@@ -205,10 +151,10 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kian-daily-7@freedom-fighters
-DTSTAMP:20261216T011826Z
+DTSTAMP:20261227T072256Z
 SUMMARY:🔥 Good morning\, fighter — Fight for Kianniny!
-DTSTART:20261216T070000
-DTEND:20261216T071000
+DTSTART:20261227T070000
+DTEND:20261227T071000
 RRULE:FREQ=DAILY;UNTIL=20270228T235959
 DESCRIPTION:Today counts. Lock in your PV + 2MG1 and get one step closer 
  to Kianniny.\nSingle: 100 PV + 2MG1 for 3 consecutive months | Couple: 15
