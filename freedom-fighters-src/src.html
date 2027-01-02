@@ -582,10 +582,17 @@ document.addEventListener('click',async e=>{const id=e.target.id;
 function badge(){try{if(!('setAppBadge' in navigator))return;const end=new Date(today);end.setDate(end.getDate()+7);let n=0;
  for(let d=new Date(today);d<end;d.setDate(d.getDate()+1)){const k=iso(d);n+=(S.weekly||[]).filter(w=>occurs(w,d)).length+S.events.filter(e=>!e.span&&e.date===k).length}
  n>0?navigator.setAppBadge(n).catch(()=>{}):navigator.clearAppBadge().catch(()=>{})}catch{}}
-function links(){const L=(S.links||[]).filter(l=>/^(https:\/\/|#[a-z-]+$)/.test(l.url||''));
- const row=l=>`<div class="lr"><a href="${esc(l.url)}"${l.url[0]==='#'?'':' target="_blank" rel="noopener"'}><span class="i">${esc(l.ic||'🔗')}</span><span><b>${esc(l.title)}</b><span>${esc(l.sub||'')}</span></span></a><button class="cp" data-copy="${esc(l.url)}" aria-label="Copy link for ${esc(l.title)}">${ic('copy',18)}<span>Copy</span></button></div>`;
- $('lks').innerHTML=L.length?L.map(row).join(''):'<div class="empty">No links yet.</div>';
+function links(){const L=(S.links||[]).filter(l=>l.lock||/^(https:\/\/|#[a-z-]+$)/.test(l.url||''));
+ const row=(l,i)=>{if(l.lock){const u=LK[i];return u?`<div class="lr"><a href="${esc(u)}" target="_blank" rel="noopener"><span class="i">${esc(l.ic||'🔗')}</span><span><b>${esc(l.title)}</b><span>Unlocked on this phone</span></span></a><button class="cp" data-copy="${esc(u)}" aria-label="Copy link for ${esc(l.title)}">${ic('copy',18)}<span>Copy</span></button></div>`
+  :`<div class="lr"><a href="#topics" data-lk="${i}"><span class="i">${esc(l.ic||'🔗')}</span><span><b>${esc(l.title)}</b><span>🔒 Tap and enter the PIN</span></span></a><button class="cp" data-lk="${i}" aria-label="Unlock ${esc(l.title)}">🔒<span>PIN</span></button></div>`}
+  return`<div class="lr"><a href="${esc(l.url)}"${l.url[0]==='#'?'':' target="_blank" rel="noopener"'}><span class="i">${esc(l.ic||'🔗')}</span><span><b>${esc(l.title)}</b><span>${esc(l.sub||'')}</span></span></a><button class="cp" data-copy="${esc(l.url)}" aria-label="Copy link for ${esc(l.title)}">${ic('copy',18)}<span>Copy</span></button></div>`};
+ LKL=L;$('lks').innerHTML=L.length?L.map(row).join(''):'<div class="empty">No links yet.</div>';
+ L.forEach((l,i)=>{if(l.lock&&!LK[i]){let pn='';try{pn=localStorage.getItem('ffL:'+l.title)||''}catch{};if(pn)qOpen(pn,l.lock).then(u=>{if(typeof u==='string'){LK[i]=u;links()}})}});
 }
+let LK={},LKL=[];
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-lk]');if(!b)return;e.preventDefault();e.stopPropagation();const i=+b.dataset.lk,l=LKL[i];if(!l)return;
+ const pin=prompt('Enter the PIN for “'+l.title+'”');if(!pin)return;const u=await qOpen(pin.trim(),l.lock);
+ if(typeof u!=='string'){toast('Wrong PIN');return}LK[i]=u;try{localStorage.setItem('ffL:'+l.title,pin.trim())}catch{};links();toast('Unlocked. Tap it again to open')});
 const IC={copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',video:'<path d="M3 7h12v10H3z"/><path d="M15 10l6-3v10l-6-3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 10"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
 const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 function startOf(k){const[t,id]=k.split(':');if(t==='w'){const w=S.weekly.find(x=>x.id===id),n=nextOcc(w),wx=wkNow(w),tm=tms(wx&&wx.time||w.time)[0]??0;const d=new Date(n);d.setMinutes(tm);return d}
@@ -694,7 +701,7 @@ document.addEventListener('click',e=>{const fb=e.target.closest('[data-fb]');if(
 document.addEventListener('click',e=>{if(e.target.closest('#coachc')){location.hash='coach';return}const a=e.target.closest('[data-ask]');if(a){e.preventDefault();say(a.dataset.ask);return}if(e.target.closest('#chclr')){$('chm').innerHTML='';$('chi').value='';openChat();toast('Chat cleared')}});openChat();
 let TR=[],Q=null;try{localStorage.removeItem('ffTr')}catch{}
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function qOpen(pin){const L=S.lock;if(!L||!pin||!crypto.subtle)return null;try{
+async function qOpen(pin,L=S.lock){if(!L||!pin||!crypto.subtle)return null;try{
  const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.s),iterations:L.n||200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(L.i)},k,b64(L.c))))}catch{return null}}
