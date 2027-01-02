@@ -85,6 +85,12 @@ section>h2{font-size:22px;margin:4px 0 14px}
 
 <style>
 /* qualifiers */
+.qlock{text-align:center;max-width:360px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px}
+.qlock .qli{font-size:34px}.qlock h2{margin:6px 0 6px}.qlock p{color:var(--mut);font-size:14px;margin:0 0 16px}
+.qlock form{display:flex;gap:8px}.qlock input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0b1430;color:var(--ink);padding:0 12px;font-size:16px}
+.qlock button{min-height:44px;border-radius:12px;padding:0 16px;font-weight:700;border:0;background:linear-gradient(180deg,#ecc96f,#d4a93c);color:#1a1405}
+.qlock .err{color:#ff8a8a;margin:10px 0 0;min-height:1em}
+.qh{position:relative}.qlk{position:absolute;right:0;top:0;background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
 .qh .lb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-weight:700}.qh h2{margin:4px 0 4px}.qh p{color:var(--mut);font-size:14px;margin:0 0 14px}
 .qct{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.qct div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .qct div.now{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.qct b{font-family:Sora;font-size:24px;color:var(--gold);display:block;line-height:1.1}.qct span{font-size:12px;color:var(--mut)}
@@ -354,7 +360,6 @@ input,textarea,select{font-size:16px;padding:10px 12px;border-radius:10px;border
   <div id="inst"></div>
   <div id="next"></div>
   <div id="promo"></div>
-  <div id="race"></div>
   <div class="agh"><button id="amp" aria-label="Previous month">‹</button><h2 id="amt"></h2><button id="anm" aria-label="Next month">›</button></div>
   <div id="ag"></div>
   <div class="hide"><div class="qa" id="qa"></div><div id="strip"></div><div id="stripl"></div><div id="car"></div><div class="wk" id="wk"></div><div id="calall"></div><div id="list"></div></div>
@@ -558,7 +563,7 @@ function fight(force){
  <div class="kc"><div><b>${dm}</b><span>days left to hit<br>${MON[today.getMonth()]} PV</span></div><div><b>${dl}</b><span>days left to<br>qualify</span></div></div>
  <div class="kq">${(p.criteria||[]).map(c=>`<div>✅ ${esc(c)}</div>`).join('')}</div>
  <button class="kgo" id="kgo">I’m in — let’s fight! 🔥</button>
- <div class="kl">${PWA?'<a class="rem" href="cal/kianniny.ics" style="min-height:40px">⏰ Remind me every morning</a>':''}<button id="kpd" style="min-height:40px">See the flyer</button><a class="zoom" style="min-height:40px" href="#tracker" data-closepop="1">My tracker</a></div></div>`;
+ <div class="kl">${PWA?'<a class="rem" href="cal/kianniny.ics" style="min-height:40px">⏰ Remind me every morning</a>':''}<button id="kpd" style="min-height:40px">See the flyer</button></div></div>`;
  $('kp').showModal();try{localStorage.setItem('ffFight',T)}catch{}
 }
 function confetti(){const c=document.createElement('div');c.className='conf';const col=['#d4a93c','#f3d98a','#2fb36b','#ffffff','#3b5bdb'];
@@ -607,7 +612,7 @@ function nextUp(){const x=items()[0];
  $('next').innerHTML=`<div class="nx2" data-open="${esc(x.k)}" tabindex="0" role="button"><div><div class="l">Next up · ${esc(DAYS[d.getDay()].slice(0,3))} ${d.getDate()} ${MON[d.getMonth()]}</div><h3>${esc(x.t)}</h3><p>${esc([x.time,x.place].filter(Boolean).join(' · '))}</p><span class="in">${lab}</span></div>${x.img?`<div class="t" style="--timg:url('${esc(x.img)}')"></div>`:'<div></div>'}</div>`;}
 function promo(){const p=S.promo;if(!p||!p.title||!p.qStart||T>p.qEnd){$('promo').innerHTML='';return}
  const left=Math.max(0,Math.round((pd(p.qEnd)-today)/864e5)),ms=kMonths(),img=imgOf(p.flyer);
- $('promo').innerHTML=`<div class="ft" data-fight="1" role="button" tabindex="0"><div class="th" style="--fimg:${img?`url('${esc(img)}')`:'none'}"></div><div><span class="lb">Featured promotion</span><h3>${esc(p.title)}</h3><p>${esc(p.when)}</p><div class="ms">${ms.map(m=>{const end=new Date(m.getFullYear(),m.getMonth()+1,0);return`<span class="${end<today?'done':m<=today?'now':''}">${MON[m.getMonth()]}</span>`}).join('')}</div></div><div class="dl"><b>${left}</b><span>days<br>left</span></div><a href="#tracker" class="trk">Team tracker ›</a></div>`;}
+ $('promo').innerHTML=`<div class="ft" data-fight="1" role="button" tabindex="0"><div class="th" style="--fimg:${img?`url('${esc(img)}')`:'none'}"></div><div><span class="lb">Featured promotion</span><h3>${esc(p.title)}</h3><p>${esc(p.when)}</p><div class="ms">${ms.map(m=>{const end=new Date(m.getFullYear(),m.getMonth()+1,0);return`<span class="${end<today?'done':m<=today?'now':''}">${MON[m.getMonth()]}</span>`}).join('')}</div></div><div class="dl"><b>${left}</b><span>days<br>left</span></div></div>`;}
 let agM=new Date(today.getFullYear(),today.getMonth(),1);
 function agenda(){const y=agM.getFullYear(),m=agM.getMonth();$('amt').textContent=agM.toLocaleString('en-AU',{month:'long',year:'numeric'});
  const last=new Date(y,m+1,0).getDate();let h='';
@@ -687,43 +692,54 @@ function openChat(){const m=$('chm');$('chn').textContent=(S.faq||[]).length;
 $('chf').addEventListener('submit',e=>{e.preventDefault();const v=$('chi').value;$('chi').value='';say(v)});
 document.addEventListener('click',e=>{const fb=e.target.closest('[data-fb]');if(fb){const box=fb.parentElement,fq=box.dataset.fq,v=fb.dataset.fb;logQ(lastQ&&lastQ.m===fq?lastQ.q:fq,fq,'fb',v);box.innerHTML=v==='up'?'<span>Thanks — glad it helped.</span>':'<span>Thanks — noted. Try rephrasing, or pick a related topic.</span>';return}});
 document.addEventListener('click',e=>{if(e.target.closest('#coachc')){location.hash='coach';return}const a=e.target.closest('[data-ask]');if(a){e.preventDefault();say(a.dataset.ask);return}if(e.target.closest('#chclr')){$('chm').innerHTML='';$('chi').value='';openChat();toast('Chat cleared')}});openChat();
-let TR=[];try{TR=JSON.parse(localStorage.getItem('ffTr')||'[]')}catch{}
+let TR=[],Q=null;try{localStorage.removeItem('ffTr')}catch{}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function qOpen(pin){const L=S.lock;if(!L||!pin||!crypto.subtle)return null;try{
+ const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.s),iterations:L.n||200000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(L.i)},k,b64(L.c))))}catch{return null}}
+async function qTry(pin,quiet){const o=await qOpen(pin);if(!o){if(!quiet){const e=$('qperr');if(e)e.textContent='Wrong PIN. Try again.'}return false}
+ Q=o;try{localStorage.setItem('ffQPin',pin)}catch{};TR=trMerge([]);trRender();trLoad();return true}
+function qLock(){Q=null;TR=[];try{localStorage.removeItem('ffQPin')}catch{};qGate();if(location.hash==='#tracker')location.hash='qualifiers'}
+function qGate(){const el=$('qual');if(!el||Q)return;
+ el.innerHTML=`<div class="qlock"><div class="qli">🔒</div><h2>Qualifiers</h2><p>This tab is private to the leadership team. Enter the PIN to view the qualifier list and tracking.</p>
+ <form id="qpf"><input id="qpv" type="password" autocomplete="current-password" placeholder="PIN" aria-label="PIN"><button class="gold" type="submit">Unlock</button></form><p class="err" id="qperr" role="alert"></p></div>`;
+ $('qpf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Checking…';const ok=await qTry($('qpv').value);b.disabled=false;b.textContent='Unlock';if(ok)toast('Unlocked on this phone')}}
 let trPin='';try{trPin=sessionStorage.getItem('ffPin')||''}catch{}
-const trOn=()=>/^https:\/\/script\.google\.com\//.test(S.trackerApi||'');
+const trOn=()=>!!Q&&/^https:\/\/script\.google\.com\//.test(Q.trackerApi||'');
 let trLive=false;
-const trMerge=L=>{const have=new Set(L.map(r=>norm(r.n)));return L.concat((S.raceManual||[]).filter(r=>!have.has(norm(r.n))).map(r=>({...r,m:r.m.slice()})))};
-if(!TR.length)TR=trMerge([]);
-async function trLoad(){trRender();
- if(trOn()){try{const r=await fetch(S.trackerApi+'?t='+Date.now());const j=await r.json();if(Array.isArray(j.rows)){TR=trMerge(j.rows);trLive=true;try{localStorage.setItem('ffTr',JSON.stringify(TR))}catch{};trRender()}}catch{}return}
- if(!S.trackerSheetId)return;
- try{const r=await fetch('https://docs.google.com/spreadsheets/d/'+encodeURIComponent(S.trackerSheetId)+'/gviz/tq?tqx=out:csv&sheet=Tracker&range=A6:M105&headers=0&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();if(/^\s*</.test(t))return;
+const trMerge=L=>{const have=new Set(L.map(r=>norm(r.n)));return L.concat(((Q&&Q.raceManual)||[]).filter(r=>!have.has(norm(r.n))).map(r=>({...r,m:r.m.slice()})))};
+async function trLoad(){if(!Q){qGate();return}trRender();
+ if(trOn()){try{const r=await fetch(Q.trackerApi+'?t='+Date.now());const j=await r.json();if(Array.isArray(j.rows)){TR=trMerge(j.rows);trLive=true;trRender()}}catch{}return}
+ if(!Q.trackerSheetId)return;
+ try{const r=await fetch('https://docs.google.com/spreadsheets/d/'+encodeURIComponent(Q.trackerSheetId)+'/gviz/tq?tqx=out:csv&sheet=Tracker&range=A6:M105&headers=0&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();if(/^\s*</.test(t))return;
   TR=parseCSV(t).filter(r=>r[0]&&r[0].trim()&&!/^example/i.test(r[0])).map(r=>({n:r[0].trim(),t:r[1]||'Single',m:[r[3],r[4],r[5],r[6],r[7],r[8]].map(x=>(x||'').trim()),d:Number(r[9])||0,v:(r[10]||'').trim()==='Verified',s:(r[11]||'').trim()}));
-  TR=trMerge(TR);trLive=true;try{localStorage.setItem('ffTr',JSON.stringify(TR))}catch{};trRender()}catch{}}
-function trPost(o){if(!trOn())return Promise.resolve(false);return fetch(S.trackerApi,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(()=>true).catch(()=>false)}
+  TR=trMerge(TR);trLive=true;trRender()}catch{}}
+function trPost(o){if(!trOn())return Promise.resolve(false);return fetch(Q.trackerApi,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(()=>true).catch(()=>false)}
 const MN=['Dec','Jan','Feb'];
-function raceRender(){const el=$('race');if(!el)return;const p=S.promo||{};if(!p.qEnd||T>p.qEnd&&T>'2027-03-15'){el.innerHTML='';return}
+function raceRender(){const el=$('race');return;if(!el)return;const p=S.promo||{};if(!p.qEnd||T>p.qEnd&&T>'2027-03-15'){el.innerHTML='';return}
  const mo=r=>[0,1,2].map(i=>{const a=r.m[i*2],b=r.m[i*2+1];return a==='✅'&&b==='✅'?'g':(a==='❌'||b==='❌')?'r':''});
  const L=TR.slice().sort((a,b)=>(b.v&&b.d>=3)-(a.v&&a.d>=3)||b.d-a.d||mo(b).filter(x=>x==='g').length-mo(a).filter(x=>x==='g').length||a.n.localeCompare(b.n));
  const q=TR.filter(r=>r.v&&r.d>=3).length,a3=TR.filter(r=>r.d>=3).length,dec=TR.filter(r=>r.m[0]==='✅'&&r.m[1]==='✅').length;
  el.innerHTML=`<div class="race"><div class="rh"><h3>🏆 Kianniny race</h3><a href="#tracker">See all ›</a></div>`+(L.length?`<div class="ct"><span><b>${q}</b>qualified</span><span><b>${a3}</b>all 3 months</span><span><b>${dec}</b>Dec done</span><span><b>${TR.length}</b>racing</span></div>`+L.slice(0,8).map((r,i)=>{const isQ=r.v&&r.d>=3;return`<div class="rr${isQ?' q':''}"><span class="rk">${i+1}</span><span class="nm">${esc(r.n)}</span><span class="dts">${mo(r).map(c=>`<i class="${c}"></i>`).join('')}</span><span class="bd${isQ?' q':''}">${isQ?'Qualified':r.d+'/3'}</span></div>`}).join('')+(L.length>8?`<a class="cta" href="#tracker">+${L.length-8} more fighters ›</a>`:''):`<p class="emp">No one on the board yet. Be the first fighter on the list!</p><a class="cta" href="#tracker">Add yourself ›</a>`)+`</div>`}
-function trRender(){raceRender();qRender();const q=norm($('trq')?$('trq').value:'');const L=TR.filter(r=>!q||norm(r.n).includes(q));
+function trRender(){if(!Q){qGate();return}qRender();const q=norm($('trq')?$('trq').value:'');const L=TR.filter(r=>!q||norm(r.n).includes(q));
  const c=k=>TR.filter(k).length,mo=i=>TR.filter(r=>r.m[i*2]==='✅'&&r.m[i*2+1]==='✅').length;
  $('trs').innerHTML=`<div><b>${TR.length}</b><span>members</span></div><div><b>${mo(0)}</b><span>Dec done</span></div><div><b>${c(r=>r.d>=3)}</b><span>all 3 months</span></div><div><b>${c(r=>r.d>=3&&r.v)}</b><span>qualified</span></div>`;
  const sc=s=>/Qualified/.test(s)?'q':/Awaiting/.test(s)?'a':/attention/.test(s)?'n':'o';
  $('trl').innerHTML=!TR.length?`<div class="empty">Loading the team tracker… If nothing appears, the tracker sheet still needs to be shared (Anyone with the link → Editor).</div>`:L.length?L.map(r=>`<div class="tmc"><div class="hd"><b>${esc(r.n)}</b>${r.t?`<span class="ty">${esc(r.t)}</span>`:''}<span class="st ${sc(r.s)}">${esc(r.s||'On track')}</span></div><div class="mo3">${MN.map((m,i)=>{const p=r.m[i*2],g=r.m[i*2+1];const cl=p==='✅'&&g==='✅'?'ok':(p==='❌'||g==='❌')?'bad':'';return`<div class="${cl}"><b>${m}</b>PV ${esc(p||'–')} · MG1 ${esc(g||'–')}</div>`}).join('')}</div>${trPin?`<div class="vf">Upline check:<button type="button" class="${r.v?'on':''}" data-vf="${esc(r.n)}">${r.v?'✓ Verified':'Mark verified'}</button></div>`:''}</div>`).join(''):`<div class="empty">${q?'No one found with that name.':'No one on the tracker yet — be the first! Tap “Add / update me”.'}</div>`;
  $('trmode').textContent=trPin?'Upline mode is on for this phone.':'';$('trup').textContent=!trOn()?'Upline: verify in sheet':trPin?'Lock upline mode':'Upline: verify members';$('tradd').textContent=trOn()?'Add / update me':'Add / update me ↗';
- const sh=$('trsheet');if(/^https:\/\//.test(S.trackerSheet||''))sh.href=S.trackerSheet;else sh.remove()}
+ const sh=$('trsheet');if(/^https:\/\//.test(Q.trackerSheet||''))sh.href=Q.trackerSheet;else sh.remove()}
 let trT='Single',trM=['','','','','',''];
 function trForm(){let me='';try{me=localStorage.getItem('ffMe')||''}catch{};const r=TR.find(x=>norm(x.n)===norm(me));$('trn').value=me;trT=r&&r.t==='Couple'?'Couple':'Single';trM=r?r.m.slice():['','','','','',''];trFormDraw();$('trd').showModal()}
 function trFormDraw(){for(const b of $('trt').children)b.classList.toggle('on',b.dataset.t===trT);$('trtg').textContent='Target each month: '+(trT==='Couple'?'150 PV couple + 2MG1':'100 PV + 2MG1');
  $('trg').innerHTML=MN.map((m,i)=>`<div class="r"><span>${m}</span><button type="button" class="tri" data-i="${i*2}" data-v="${trM[i*2]}">PV ${trM[i*2]||'–'}</button><button type="button" class="tri" data-i="${i*2+1}" data-v="${trM[i*2+1]}">MG1 ${trM[i*2+1]||'–'}</button></div>`).join('')}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-closepop]')){for(const d of document.querySelectorAll('dialog[open]'))d.close()}});
 document.addEventListener('click',async e=>{const t=e.target;
- if(t.id==='tradd'){if(!trOn()){window.open(S.trackerSheet,'_blank','noopener');toast('Opening the tracker sheet — add your row or update your ticks');return}trForm();return}
+ if(t.id==='tradd'){if(!trOn()){window.open(Q.trackerSheet,'_blank','noopener');toast('Opening the tracker sheet — add your row or update your ticks');return}trForm();return}
  if(t.id==='trx'){$('trd').close();return}if(t.id==='pinx'){$('pind').close();return}
  if(t.closest&&t.closest('#trt button')){trT=t.closest('button').dataset.t;trFormDraw();return}
  const ti=t.closest&&t.closest('.tri');if(ti){const i=+ti.dataset.i,cur=trM[i];trM[i]=cur===''?'✅':cur==='✅'?'❌':'';trFormDraw();return}
- if(t.id==='trup'){if(!trOn()){window.open(S.trackerSheet,'_blank','noopener');toast('Mark “Verified” in column K of the sheet');return}if(trPin){trPin='';try{sessionStorage.removeItem('ffPin')}catch{};trRender()}else{$('pinv').value='';$('pind').showModal()}return}
+ if(t.id==='trup'){if(!trOn()){window.open(Q.trackerSheet,'_blank','noopener');toast('Mark “Verified” in column K of the sheet');return}if(trPin){trPin='';try{sessionStorage.removeItem('ffPin')}catch{};trRender()}else{$('pinv').value='';$('pind').showModal()}return}
  const vf=t.closest&&t.closest('[data-vf]');if(vf){const r=TR.find(x=>x.n===vf.dataset.vf);if(!r)return;r.v=!r.v;trRender();await trPost({a:'verify',n:r.n,pin:trPin,v:r.v});setTimeout(trLoad,1800);toast(r.v?'Marked verified':'Verification removed');return}});
 $('trf').addEventListener('submit',async e=>{e.preventDefault();const n=$('trn').value.trim();if(!n)return;try{localStorage.setItem('ffMe',n)}catch{};
  const r=TR.find(x=>norm(x.n)===norm(n));if(r){r.t=trT;r.m=trM.slice()}else TR.push({n,t:trT,m:trM.slice(),d:0,v:false,s:'On track'});trRender();$('trd').close();
@@ -731,7 +747,7 @@ $('trf').addEventListener('submit',async e=>{e.preventDefault();const n=$('trn')
 $('pinf').addEventListener('submit',e=>{e.preventDefault();trPin=$('pinv').value.trim();try{sessionStorage.setItem('ffPin',trPin)}catch{};$('pind').close();trRender();toast('Upline mode on — a wrong PIN simply won’t save')});
 $('trq').addEventListener('input',trRender);
 function render(){badge();strip();car();agenda();links();nextUp();inst();soon();$('calall').innerHTML=PWA?'<a class="rem" href="cal/all.ics" style="min-height:40px;font-size:14px">⏰ Add all events + reminders to my calendar</a>':'';promo();wk();list();cal();fly();tps();$('upd').textContent=S.updated?fmt(S.updated):'—';$('adm').classList.toggle('hide',!edit);$('edit').textContent=edit?'Done editing':'Admin edit'}
-function qRender(){const el=$('qual');if(!el)return;const p=S.promo||{};
+function qRender(){const el=$('qual');if(!el)return;if(!Q){qGate();return}const p=S.promo||{};
  const mi=T<'2027-01-01'?0:T<'2027-02-01'?1:2,MF=['December','January','February'];
  const ok=(r,i)=>r.m[i*2]==='✅'&&r.m[i*2+1]==='✅',mg=(r,i)=>r.m[i*2+1]==='✅'&&r.m[i*2]!=='✅',pv=(r,i)=>r.m[i*2]==='✅'&&r.m[i*2+1]!=='✅';
  const by=f=>TR.filter(f).map(r=>r.n).sort((a,b)=>a.localeCompare(b));
@@ -742,16 +758,16 @@ function qRender(){const el=$('qual');if(!el)return;const p=S.promo||{};
   ${q.length?`<div class="gl">🏆 Qualified (PV + 2MG1)</div>${chips(q,'g')}`:fut?'<p class="em">Coming up. Keep building!</p>':'<p class="em">No one fully qualified yet this month. Who’s first?</p>'}
   ${g.length?`<div class="gl">✅ MG1 done · PV to go</div>${chips(g,'h')}`:''}${v.length?`<div class="gl">✅ PV done · MG1 to go</div>${chips(v,'')}`:''}</div>`};
  const share=()=>{const L=[`🏆 Kianniny qualifiers: ${MF[mi]}`,...by(r=>ok(r,mi)).map(n=>'✅ '+n)];const g=by(r=>mg(r,mi));if(g.length)L.push('','MG1 done, PV to go: '+g.join(', '));const pv2=by(r=>pv(r,mi));if(pv2.length)L.push('','PV done, MG1 to go: '+pv2.join(', '));L.push('','Keep fighting, team! 🔥');return L.join('\n')};
- el.innerHTML=`<div class="qh"><span class="lb">${esc(p.title||'Promotion')}</span><h2>Qualifiers 🏆</h2><p>${esc((p.criteria||[]).join(' · '))}</p></div>
+ el.innerHTML=`<div class="qh"><button type="button" class="qlk" id="qlk">🔒 Lock</button><span class="lb">${esc(p.title||'Promotion')}</span><h2>Qualifiers 🏆</h2><p>${esc((p.criteria||[]).join(' · '))}</p></div>
  <div class="qct">${[0,1,2].map(i=>`<div class="${i===mi?'now':''}"><b>${i>mi?'–':TR.filter(r=>ok(r,i)).length}</b><span>${MF[i]}</span></div>`).join('')}</div>
  ${full.length||three.length?`<div class="qm full"><h3>Fully qualified<small>all 3 months</small></h3>${full.length?`<div class="gl">Verified by upline</div>${chips(full,'g')}`:''}${three.length?`<div class="gl">All 3 months · awaiting check</div>${chips(three,'h')}`:''}</div>`:''}
  ${[mi,...[0,1,2].filter(i=>i!==mi)].map(month).join('')}
  <div class="qact"><button class="gold" type="button" id="qshare">Copy qualifier list</button><a href="#tracker">Update my progress ›</a></div>
  ${!TR.length?'<p class="note">Loading the team tracker…</p>':''}`;
- $('qshare').onclick=async()=>{const t=share();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}const k=await copyText(t);toast(k?'Qualifier list copied: paste it in WhatsApp or a Story':'Couldn’t copy')}}
+ $('qlk').onclick=qLock;$('qshare').onclick=async()=>{const t=share();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}const k=await copyText(t);toast(k?'Qualifier list copied: paste it in WhatsApp or a Story':'Couldn’t copy')}}
 function route(){const v=(location.hash||'#upcoming').slice(1);const ok=['upcoming','calendar','flyers','qualifiers','coach','topics','tracker'].includes(v)?v:'upcoming';
  for(const s of['upcoming','calendar','flyers','qualifiers','coach','topics','tracker'])$('s-'+s).classList.toggle('hide',s!==ok);
- for(const a of $('nav').children)a.setAttribute('aria-current',a.getAttribute('href')==='#'+ok);document.body.classList.toggle('oncoach',ok==='coach');if(ok==='tracker'||ok==='qualifiers')trLoad();if(ok==='coach')setTimeout(()=>{const m=$('chm');m.scrollTop=m.scrollHeight},50)}
+ for(const a of $('nav').children)a.setAttribute('aria-current',a.getAttribute('href')==='#'+ok);document.body.classList.toggle('oncoach',ok==='coach');if(ok==='tracker'&&!Q){location.hash='qualifiers';return}if(ok==='tracker'||ok==='qualifiers')trLoad();if(ok==='coach')setTimeout(()=>{const m=$('chm');m.scrollTop=m.scrollHeight},50)}
 
 /* saving: rebuild the document from its static parts + new state */
 function docHtml(){
@@ -799,7 +815,7 @@ $('wa').onclick=null;
 const BODY=(()=>{const parts=[];for(const el of document.body.children){if(el.id==='state'||el.id==='app')break;parts.push(el.outerHTML)}return parts.join('')})();
 const PWA=/github\.io$/.test(location.hostname);
 if(PWA&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-addEventListener('hashchange',route);route();render();trLoad();setInterval(()=>{if(!document.hidden)trLoad()},120000);setTimeout(()=>{if(!document.querySelector('dialog[open]'))fight(false)},1200);
+addEventListener('hashchange',route);route();render();{let pn='';try{pn=localStorage.getItem('ffQPin')||''}catch{};if(pn)qTry(pn,true).then(ok=>{if(!ok)try{localStorage.removeItem('ffQPin')}catch{}})}setInterval(()=>{if(!document.hidden&&Q)trLoad()},120000);setTimeout(()=>{if(!document.querySelector('dialog[open]'))fight(false)},1200);
 if(window.claude&&claude.use)claude.use('artifact').then(a=>{artifact=a}).catch(()=>{});
 }
 </script>

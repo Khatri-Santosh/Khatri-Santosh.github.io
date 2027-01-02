@@ -4,6 +4,7 @@ import pathlib
 OUT=str(pathlib.Path(__file__).resolve().parent.parent/'freedom-fighters')+'/'
 U="https://khatri-santosh.github.io/freedom-fighters/"
 S=json.load(open('state.json'));S['url']=U
+S['lock']=json.load(open('qualifiers.enc.json'))  # encrypted qualifier data (PIN-protected)
 import base64
 os.makedirs(OUT+'f',exist_ok=True)
 for f in S['flyers']:
